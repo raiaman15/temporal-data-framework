@@ -1,291 +1,201 @@
 {
-  "v": 3,
-  "createdOnFiles": {
-    "v": 1,
-    "at": "2026-12-16T05:20:00Z"
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-16T05:20:00Z"
+ },
+ "title": "Temporal data framework UI mockup",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "order": [
+  "Main.dc.html",
+  "Runs.dc.html",
+  "RunDetail.dc.html",
+  "Alerts.dc.html",
+  "Jobs.dc.html",
+  "Assets.dc.html",
+  "AssetDetail.dc.html",
+  "Checks.dc.html",
+  "Governance.dc.html",
+  "Workers.dc.html",
+  "InternalJobs.dc.html",
+  "Activity.dc.html",
+  "Settings.dc.html",
+  "MobileMain.dc.html",
+  "SideNav.dc.html",
+  "TopBar.dc.html"
+ ],
+ "notes": {
+  "intro": {
+   "x": 0,
+   "y": -300,
+   "text": "Data UI for Temporal: 13 compact desktop screens for 100+ jobs. Lists have search, filters, paging and bulk changes; only Temporal-native controls. Framework Design System, sample pipelines Salesforce, Clari, CXSMAPI and more flowing RAW \u2192 CLEAN \u2192 SEMANTIC",
+   "kind": "title1",
+   "maxW": 8000
   },
-  "title": "Temporal data framework UI mockup",
-  "launch": {
-    "view": "canvas"
+  "mobile": {
+   "x": 0,
+   "y": 6480,
+   "text": "Phones: every page shows \"Open on a laptop\" below 900 pixels wide",
+   "kind": "title1",
+   "maxW": 12000
+  }
+ },
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 940,
+   "title": "Overview",
+   "expand": "fill",
+   "is_interactive": true
   },
-  "pages": [],
-  "order": [
-    "Main.dc.html",
-    "Runs.dc.html",
-    "RunDetail.dc.html",
-    "Deadlines.dc.html",
-    "Backfills.dc.html",
-    "Assets.dc.html",
-    "AssetDetail.dc.html",
-    "Jobs.dc.html",
-    "Checks.dc.html",
-    "Schedules.dc.html",
-    "Automation.dc.html",
-    "Workers.dc.html",
-    "InternalJobs.dc.html",
-    "InternalJobDetail.dc.html",
-    "Activity.dc.html",
-    "Settings.dc.html",
-    "Migration.dc.html",
-    "Alerts.dc.html",
-    "Credentials.dc.html",
-    "Governance.dc.html",
-    "Cost.dc.html",
-    "SmokeTests.dc.html",
-    "MobileMain.dc.html",
-    "SideNav.dc.html",
-    "TopBar.dc.html"
-  ],
-  "notes": {
-    "intro": {
-      "x": 0,
-      "y": -300,
-      "text": "Data UI for Temporal: 22 compact desktop screens, Framework Design System, one hero image per page, sample pipelines Salesforce, Clari, CXSMAPI and more flowing RAW \u2192 CLEAN \u2192 SEMANTIC",
-      "kind": "title1",
-      "maxW": 8000
-    },
-    "mobile": {
-      "x": 0,
-      "y": 8480,
-      "text": "Phones: every page shows \"Open on a laptop\" below 900 pixels wide",
-      "kind": "title1",
-      "maxW": 12000
-    }
+  "Runs.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 1060,
+   "title": "Runs",
+   "expand": "fill",
+   "is_interactive": true
   },
-  "boards": {
-    "Main.dc.html": {
-      "x": 0,
-      "y": 0,
-      "w": 1440,
-      "h": 940,
-      "title": "Overview",
-      "expand": "fill",
-      "is_interactive": true
-    },
-    "Runs.dc.html": {
-      "x": 1520,
-      "y": 0,
-      "w": 1440,
-      "h": 940,
-      "title": "Runs",
-      "expand": "fill",
-      "is_interactive": true
-    },
-    "RunDetail.dc.html": {
-      "x": 3040,
-      "y": 0,
-      "w": 1440,
-      "h": 940,
-      "title": "Run detail",
-      "expand": "fill",
-      "is_interactive": true
-    },
-    "Deadlines.dc.html": {
-      "x": 0,
-      "y": 1060,
-      "w": 1440,
-      "h": 940,
-      "title": "Deadlines",
-      "expand": "fill",
-      "is_interactive": true
-    },
-    "Backfills.dc.html": {
-      "x": 1520,
-      "y": 1060,
-      "w": 1440,
-      "h": 940,
-      "title": "Backfills",
-      "expand": "fill",
-      "is_interactive": true
-    },
-    "Assets.dc.html": {
-      "x": 3040,
-      "y": 1060,
-      "w": 1440,
-      "h": 940,
-      "title": "Assets",
-      "expand": "fill",
-      "is_interactive": true
-    },
-    "AssetDetail.dc.html": {
-      "x": 0,
-      "y": 2120,
-      "w": 1440,
-      "h": 940,
-      "title": "Asset detail",
-      "expand": "fill",
-      "is_interactive": true
-    },
-    "Jobs.dc.html": {
-      "x": 1520,
-      "y": 2120,
-      "w": 1440,
-      "h": 940,
-      "title": "Jobs",
-      "expand": "fill",
-      "is_interactive": true
-    },
-    "Checks.dc.html": {
-      "x": 3040,
-      "y": 2120,
-      "w": 1440,
-      "h": 940,
-      "title": "Quality (checks, contracts, schema changes)",
-      "expand": "fill",
-      "is_interactive": true
-    },
-    "Schedules.dc.html": {
-      "x": 0,
-      "y": 3180,
-      "w": 1440,
-      "h": 940,
-      "title": "Schedules",
-      "expand": "fill",
-      "is_interactive": true
-    },
-    "Automation.dc.html": {
-      "x": 1520,
-      "y": 3180,
-      "w": 1440,
-      "h": 940,
-      "title": "Automation",
-      "expand": "fill",
-      "is_interactive": true
-    },
-    "Workers.dc.html": {
-      "x": 3040,
-      "y": 3180,
-      "w": 1440,
-      "h": 940,
-      "title": "Workers",
-      "expand": "fill",
-      "is_interactive": true
-    },
-    "InternalJobs.dc.html": {
-      "x": 0,
-      "y": 4240,
-      "w": 1440,
-      "h": 940,
-      "title": "Internal jobs",
-      "expand": "fill",
-      "is_interactive": true
-    },
-    "InternalJobDetail.dc.html": {
-      "x": 1520,
-      "y": 4240,
-      "w": 1440,
-      "h": 940,
-      "title": "Internal job: Snowflake key-pair rotation",
-      "expand": "fill",
-      "is_interactive": true
-    },
-    "Activity.dc.html": {
-      "x": 3040,
-      "y": 4240,
-      "w": 1440,
-      "h": 940,
-      "title": "Activity",
-      "expand": "fill",
-      "is_interactive": true
-    },
-    "Settings.dc.html": {
-      "x": 0,
-      "y": 5300,
-      "w": 1440,
-      "h": 940,
-      "title": "Settings",
-      "expand": "fill",
-      "is_interactive": true
-    },
-    "Migration.dc.html": {
-      "x": 1520,
-      "y": 5300,
-      "w": 1440,
-      "h": 940,
-      "title": "Migration from Dagster",
-      "expand": "fill",
-      "is_interactive": true
-    },
-    "MobileMain.dc.html": {
-      "x": 0,
-      "y": 8740,
-      "w": 390,
-      "h": 844,
-      "title": "Phone, any page",
-      "expand": "fill",
-      "is_interactive": true
-    },
-    "SideNav.dc.html": {
-      "x": 0,
-      "y": 9760,
-      "w": 232,
-      "h": 980,
-      "title": "Sidebar (component)",
-      "expand": "fill",
-      "is_interactive": true
-    },
-    "TopBar.dc.html": {
-      "x": 312,
-      "y": 9760,
-      "w": 1208,
-      "h": 64,
-      "title": "Top bar (component)",
-      "expand": "fill",
-      "is_interactive": true
-    },
-    "Alerts.dc.html": {
-      "x": 3040,
-      "y": 5300,
-      "w": 1440,
-      "h": 940,
-      "title": "Alerts",
-      "expand": "fill",
-      "is_interactive": true
-    },
-    "Credentials.dc.html": {
-      "x": 0,
-      "y": 6360,
-      "w": 1440,
-      "h": 940,
-      "title": "Credentials",
-      "expand": "fill",
-      "is_interactive": true
-    },
-    "Governance.dc.html": {
-      "x": 1520,
-      "y": 6360,
-      "w": 1440,
-      "h": 940,
-      "title": "Governance",
-      "expand": "fill",
-      "is_interactive": true
-    },
-    "Cost.dc.html": {
-      "x": 3040,
-      "y": 6360,
-      "w": 1440,
-      "h": 940,
-      "title": "Cost",
-      "expand": "fill",
-      "is_interactive": true
-    },
-    "SmokeTests.dc.html": {
-      "x": 0,
-      "y": 7420,
-      "w": 1440,
-      "h": 940,
-      "title": "Smoke tests",
-      "expand": "fill",
-      "is_interactive": true
-    }
+  "RunDetail.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 940,
+   "title": "Run detail",
+   "expand": "fill",
+   "is_interactive": true
   },
-  "designSystems": [
-    {
-      "title": "Framework Design System",
-      "namespace": "brand",
-      "artifact": "https://claude.ai/artifact/XYPa2MqhScNN4r7E8UfqTE",
-      "version": "1794425382-ce54",
-      "copiedAt": "2026-12-16T20:30:16Z"
-    }
-  ]
+  "Alerts.dc.html": {
+   "x": 0,
+   "y": 1280,
+   "w": 1440,
+   "h": 940,
+   "title": "Alerts",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Jobs.dc.html": {
+   "x": 1520,
+   "y": 1280,
+   "w": 1440,
+   "h": 1180,
+   "title": "Jobs",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Assets.dc.html": {
+   "x": 3040,
+   "y": 1280,
+   "w": 1440,
+   "h": 1060,
+   "title": "Assets",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AssetDetail.dc.html": {
+   "x": 0,
+   "y": 2560,
+   "w": 1440,
+   "h": 940,
+   "title": "Asset detail",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Checks.dc.html": {
+   "x": 1520,
+   "y": 2560,
+   "w": 1440,
+   "h": 940,
+   "title": "Quality",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Governance.dc.html": {
+   "x": 3040,
+   "y": 2560,
+   "w": 1440,
+   "h": 940,
+   "title": "Governance",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Workers.dc.html": {
+   "x": 0,
+   "y": 3840,
+   "w": 1440,
+   "h": 940,
+   "title": "Workers",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "InternalJobs.dc.html": {
+   "x": 1520,
+   "y": 3840,
+   "w": 1440,
+   "h": 940,
+   "title": "Internal jobs",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Activity.dc.html": {
+   "x": 3040,
+   "y": 3840,
+   "w": 1440,
+   "h": 940,
+   "title": "Activity",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Settings.dc.html": {
+   "x": 0,
+   "y": 5120,
+   "w": 1440,
+   "h": 940,
+   "title": "Settings",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MobileMain.dc.html": {
+   "x": 0,
+   "y": 6600,
+   "w": 390,
+   "h": 844,
+   "title": "Phone, any page",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SideNav.dc.html": {
+   "x": 600,
+   "y": 6600,
+   "w": 232,
+   "h": 980,
+   "title": "Sidebar (component)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "TopBar.dc.html": {
+   "x": 912,
+   "y": 6600,
+   "w": 1208,
+   "h": 64,
+   "title": "Top bar (component)",
+   "expand": "fill",
+   "is_interactive": true
+  }
+ },
+ "designSystems": [
+  {
+   "title": "Framework Design System",
+   "namespace": "brand",
+   "artifact": "https://claude.ai/artifact/XYPa2MqhScNN4r7E8UfqTE",
+   "version": "1794425382-ce54",
+   "copiedAt": "2026-12-16T20:30:16Z"
+  }
+ ]
 }

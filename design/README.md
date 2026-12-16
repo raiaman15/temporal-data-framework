@@ -6,6 +6,10 @@ UI designs for the framework's data UI, made in Claude design. All data is sampl
 
 Follows the Framework Design System from Claude design (tokens copied into the canvas at `project/ds/brand/`): Primary blue `#1F63E8` for primary actions, ink sidebar, Bricolage Grotesque headings, Hanken Grotesk text, JetBrains Mono labels. Screens use the system's tokens (`var(--color-primary)` and so on) in plain markup, not its React components, so the coded UI can use the same tokens with Tailwind. It uses our own logo mark and name; no the company logo is used. Credentials are always shown masked; the design holds no real secrets.
 
+### Round 4: built for 100+ jobs
+
+13 screens (down from 22), with search, filters, paging and bulk changes on every list, and only Temporal-native controls. See `ui-cleanup-plan.md` for what was merged or removed and why.
+
 ### One layout on every screen ("less is more")
 
 Every screen uses the same five parts, so all screens have about the same amount on them:
