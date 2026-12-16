@@ -40,13 +40,15 @@ flowchart LR
 ## Repository layout
 
 - `docs/migration-plan.md`: the Dagster to Temporal migration plan (first user of the framework)
-- `design/mockup/`: UI mockup of the data UI (asset graph, asset detail, backfills)
+- `ui/`: clickable prototype of the data UI (9 screens, Tailwind + plain JavaScript)
+- `design/mockup/`: first UI sketch from Claude design (3 screens), kept for reference
 
 ## Links
 
 - Plan, live version: [Dagster to Temporal migration plan](https://claude.ai/artifact/YDc6RWDvL6ATRsVD2KLQLB)
-- UI mockup, live version: [Temporal data framework UI mockup](https://claude.ai/artifact/HvMo74QQk8GpukmP74mYK3)
+- UI prototype, live version: [Temporal data framework UI prototype](https://claude.ai/artifact/9ebh1xuZvpA1hJGu6rWksW)
+- First UI sketch: [Temporal data framework UI mockup](https://claude.ai/artifact/HvMo74QQk8GpukmP74mYK3)
 
 ## Status
 
-Planning and design. No code yet.
+Planning and design. A clickable UI prototype is in `ui/`; no framework code yet.

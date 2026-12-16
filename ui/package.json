@@ -1,0 +1,16 @@
+{
+  "name": "tdf-ui-prototype",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Clickable prototype of the data UI for the Temporal data framework",
+  "scripts": {
+    "build": "tailwindcss -i ./src/input.css -o ./dist/app.css --minify && node scripts/bundle.mjs",
+    "dev": "tailwindcss -i ./src/input.css -o ./dist/app.css --watch",
+    "test": "node test/smoke.mjs"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "tailwindcss": "4.3.5",
+    "jsdom": "^26.0.0"
+  }
+}

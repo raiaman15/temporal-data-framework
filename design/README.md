@@ -1,6 +1,6 @@
 # Design
 
-UI mockup for the framework's data UI. Neutral styling; the name is a placeholder and all data is sample data.
+First UI sketch for the framework's data UI. The current design is the clickable prototype in [`ui/`](../ui/README.md). Neutral styling; the name is a placeholder and all data is sample data.
 
 ## Screens
 
