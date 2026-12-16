@@ -8,290 +8,182 @@
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#F7F8F9}
-a{color:#302B8D}a:hover{color:#4F43DD}
-.rt{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:13px}
-.rt th{font-weight:500;color:#5B6679;text-align:left;padding:10px 16px;background:#F7F8F9;border-bottom:1px solid #E1E3E8}
-.rt td{padding:12px 16px;border-bottom:1px solid #F0F1F3;color:#030615}
-.rt tbody tr:last-child td{border-bottom:none}
+body{margin:0;background:#F5F6FA}
+a{color:#B80E59}a:hover{color:#8F0B45}
+
 </style>
 </helmet>
-<div style="min-height: 100vh; background: #F7F8F9; font-family: Geist, Inter, system-ui, sans-serif; color: #030615">
-  <dc-import name="TopNav" active="overview" hint-size="100%,56px"></dc-import>
-  <main style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 28px 32px 48px; display: flex; flex-direction: column; gap: 24px">
-
-    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
-      <div style="display: flex; flex-direction: column; gap: 6px">
-        <div style="display: flex; align-items: center; gap: 10px">
-          <h1 style="margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.02em">Overview</h1>
-          <span style="font-size: 11px; font-weight: 500; color: #302B8D; background: #EDECFC; border-radius: 999px; padding: 3px 8px">Sample data</span>
+<div style="position: relative; display: flex; flex-wrap: wrap; min-height: 100vh; background: #F5F6FA; font-family: Inter, system-ui, sans-serif; color: #141938">
+  <div style="flex: 0 0 232px; align-self: stretch; display: flex; flex-direction: column">
+    <dc-import name="SideNav" active="overview" hint-size="232px,100%"></dc-import>
+  </div>
+  <div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="TopBar" hint-size="100%,64px"></dc-import>
+    <main style="width: 100%; max-width: 1160px; margin: 0 auto; box-sizing: border-box; padding: 28px 32px 56px; display: flex; flex-direction: column; gap: 24px">
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+        <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+          
+          <h1 style="margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.01em">Good morning, Aman</h1>
+          <p style="margin: 0; font-size: 14px; line-height: 20px; color: #5F6485">Here is how your pipelines are doing. Hover over a number for the details.</p>
         </div>
-        <p style="margin: 0; font-size: 14px; color: #5B6679">Data pipelines running as Temporal workflows on temporal-prod. Today, 00:00 to now (11:30 IST).</p>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px"><div role="group" style="display: inline-flex; padding: 3px; gap: 2px; background: #EEF0F5; border-radius: 10px">
+            <sc-for list="{{ ranges }}" as="r" hint-placeholder-count="2">
+              <button type="button" onClick="{{ r.pick }}" aria-pressed="{{ r.pressed }}" style="min-height: 34px; padding: 0 14px; border: none; border-radius: 8px; background: {{ r.bg }}; color: {{ r.c }}; box-shadow: {{ r.sh }}; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer">{{ r.label }}</button>
+            </sc-for>
+          </div></div>
       </div>
-      <div style="display: flex; flex-wrap: wrap; gap: 8px">
-        <a href="Catalog.dc.html" style="display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 1px solid #C2C7D0; border-radius: 8px; background: #FFFFFF; color: #030615; font-size: 14px; font-weight: 500; text-decoration: none">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3F485B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"></ellipse><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path></svg>
-          Asset catalog
-        </a>
-        <a href="Backfill.dc.html" style="display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 8px; background: #4F43DD; color: #FFFFFF; font-size: 14px; font-weight: 500; text-decoration: none">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"></path></svg>
-          New backfill
-        </a>
-      </div>
-    </div>
-
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px">
-      <div style="background: #FFFFFF; border: 1px solid #E1E3E8; border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px">
-        <span style="font-size: 13px; color: #5B6679">Runs today</span>
-        <span style="font-size: 28px; font-weight: 600; letter-spacing: -0.02em">412</span>
-        <span style="font-size: 12px; color: #1C7D56">97.3% succeeded</span>
-      </div>
-      <div style="background: #FFFFFF; border: 1px solid #E1E3E8; border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px">
-        <span style="font-size: 13px; color: #5B6679">Failed runs</span>
-        <span style="font-size: 28px; font-weight: 600; letter-spacing: -0.02em; color: #C72A1C">6</span>
-        <span style="font-size: 12px; color: #5B6679">2 still retrying</span>
-      </div>
-      <div style="background: #FFFFFF; border: 1px solid #E1E3E8; border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px">
-        <span style="font-size: 13px; color: #5B6679">Assets fresh</span>
-        <span style="font-size: 28px; font-weight: 600; letter-spacing: -0.02em">171<span style="font-size: 16px; color: #5B6679; font-weight: 500"> / 180</span></span>
-        <span style="font-size: 12px; color: #7A4E0F">9 late or missing</span>
-      </div>
-      <div style="background: #FFFFFF; border: 1px solid #E1E3E8; border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px">
-        <span style="font-size: 13px; color: #5B6679">Checks failing</span>
-        <span style="font-size: 28px; font-weight: 600; letter-spacing: -0.02em">3</span>
-        <span style="font-size: 12px; color: #5B6679">1 is blocking downstream</span>
-      </div>
-      <div style="background: #FFFFFF; border: 1px solid #E1E3E8; border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px">
-        <span style="font-size: 13px; color: #5B6679">Backfills running</span>
-        <span style="font-size: 28px; font-weight: 600; letter-spacing: -0.02em">2</span>
-        <span style="font-size: 12px; color: #302B8D">bf-1042 at 41%</span>
-      </div>
-    </div>
-
-    <div style="display: flex; gap: 4px; border-bottom: 1px solid #E1E3E8">
-      <button type="button" onClick="{{ showTimeline }}" style="min-height: 40px; padding: 0 14px; background: none; border: none; border-bottom: 2px solid {{ tabA.b }}; color: {{ tabA.c }}; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer">Timeline</button>
-      <button type="button" onClick="{{ showHealth }}" style="min-height: 40px; padding: 0 14px; background: none; border: none; border-bottom: 2px solid {{ tabB.b }}; color: {{ tabB.c }}; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer">Asset health</button>
-    </div>
-
-    <sc-if value="{{ isTimeline }}" hint-placeholder-val="{{ true }}">
-      <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
-        <section style="flex: 999 1 640px; min-width: 0; background: #FFFFFF; border: 1px solid #E1E3E8; border-radius: 12px; overflow: hidden">
-          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-bottom: 1px solid #E1E3E8">
-            <h2 style="margin: 0; font-size: 15px; font-weight: 600">Workflow timeline</h2>
-            <div style="display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: #3F485B">
-              <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #2ECC81; display: inline-block"></span>Succeeded</span>
-              <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #C72A1C; display: inline-block"></span>Failed</span>
-              <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #4F43DD; display: inline-block"></span>Running</span>
-              <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #C2C7D0; display: inline-block"></span>Queued</span>
-            </div>
-          </div>
-          <div style="overflow-x: auto">
-            <div style="min-width: 760px">
-              <div style="display: grid; grid-template-columns: 220px minmax(0, 1fr); background: #F7F8F9; border-bottom: 1px solid #E1E3E8">
-                <div style="font-size: 12px; color: #5B6679; padding: 8px 16px">Workflow</div>
-                <div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); font-family: 'Geist Mono', monospace; font-size: 11px; color: #5B6679">
-                  <sc-for list="{{ hours }}" as="h" hint-placeholder-count="12"><span style="padding: 8px 0 8px 4px; border-left: 1px solid #E1E3E8">{{ h }}</span></sc-for>
-                </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+        <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
+          <div style="position: relative">
+            <a href="{{ k.href }}" onMouseEnter="{{ k.enter }}" onMouseLeave="{{ k.leave }}" onFocus="{{ k.enter }}" onBlur="{{ k.leave }}" style="display: flex; flex-direction: column; gap: 10px; padding: 18px 20px; text-decoration: none; color: #141938; background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; box-shadow: 0 1px 2px rgba(20, 25, 56, 0.04); border-color: {{ k.border }}">
+              <span style="display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 500; color: #4A4F6E">{{ k.label }}<span style="width: 8px; height: 8px; border-radius: 50%; background: {{ k.dot }}"></span></span>
+              <span style="font-size: 30px; line-height: 36px; font-weight: 600; letter-spacing: -0.02em">{{ k.value }}</span>
+              <span style="font-size: 13px; color: {{ k.nc }}">{{ k.note }}</span>
+            </a>
+            <sc-if value="{{ k.tipOn }}" hint-placeholder-val="{{ false }}">
+              <div role="tooltip" style="position: absolute; z-index: 20; box-sizing: border-box; background: #141938; color: #FFFFFF; border-radius: 8px; padding: 10px 12px; font-size: 12px; line-height: 18px; box-shadow: 0 8px 24px rgba(20, 25, 56, 0.24); pointer-events: none; left: 12px; right: 12px; top: calc(100% + 8px)">
+                <span style="display: block; font-weight: 600; margin-bottom: 4px">{{ k.tipTitle }}</span>
+                <sc-for list="{{ k.tipRows }}" as="t" hint-placeholder-count="3">
+                  <span style="display: flex; justify-content: space-between; gap: 12px; color: #C9CCE0"><span>{{ t.l }}</span><span style="color: #FFFFFF; font-weight: 500">{{ t.v }}</span></span>
+                </sc-for>
               </div>
-              <sc-for list="{{ rows }}" as="r" hint-placeholder-count="9">
-                <div style="display: grid; grid-template-columns: 220px minmax(0, 1fr); align-items: center; border-bottom: 1px solid #F0F1F3">
-                  <a href="Runs.dc.html" style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #030615; padding: 0 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-decoration: none; line-height: 40px">{{ r.name }}</a>
-                  <div style="position: relative; height: 40px; background-image: linear-gradient(to right, #EEF0F3 1px, transparent 1px); background-size: calc(100% / 12) 100%">
-                    <sc-for list="{{ r.bars }}" as="b" hint-placeholder-count="4">
-                      <span title="{{ b.tip }}" style="position: absolute; top: 12px; height: 16px; min-width: 4px; border-radius: 4px; left: {{ b.left }}%; width: {{ b.width }}%; background: {{ b.color }}"></span>
-                    </sc-for>
-                    <span style="position: absolute; top: 0; bottom: 0; left: 95.8%; width: 2px; background: #4F43DD; opacity: 0.55"></span>
-                  </div>
-                </div>
-              </sc-for>
-            </div>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch">
+        <section aria-labelledby="att-h" style="flex: 1 1 380px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; box-shadow: 0 1px 2px rgba(20, 25, 56, 0.04); display: flex; flex-direction: column">
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 18px 20px 10px">
+            <h2 id="att-h" style="margin: 0; font-size: 16px; font-weight: 600">Needs your attention</h2>
+            <span style="font-size: 12px; font-weight: 600; color: #B42318; background: #FDECEA; border-radius: 999px; padding: 2px 9px">3</span>
+          </div>
+          <div style="display: flex; flex-direction: column; padding: 0 8px 8px">
+            <sc-for list="{{ attention }}" as="a" hint-placeholder-count="3">
+              <a href="{{ a.href }}" style="display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 10px 12px; border-radius: 10px; text-decoration: none; color: #141938">
+                <span style="flex: none; width: 36px; height: 36px; border-radius: 10px; background: {{ a.tb }}; display: flex; align-items: center; justify-content: center"><span style="width: 10px; height: 10px; border-radius: 50%; background: {{ a.td }}"></span></span>
+                <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+                  <span style="font-size: 14px; font-weight: 600">{{ a.title }}</span>
+                  <span style="font-size: 13px; color: #5F6485; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ a.sub }}</span>
+                </span>
+                <span style="color: #8E93B5"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M9 6l6 6-6 6"></path></svg></span>
+              </a>
+            </sc-for>
           </div>
         </section>
 
-        <aside style="flex: 1 1 320px; min-width: 0; background: #FFFFFF; border: 1px solid #E1E3E8; border-radius: 12px; overflow: hidden">
-          <div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid #E1E3E8">
-            <h2 style="margin: 0; font-size: 15px; font-weight: 600">Needs attention</h2>
-            <span style="font-size: 12px; font-weight: 600; color: #7F2A29; background: #FAECEB; border-radius: 999px; padding: 2px 8px">4</span>
+        <section aria-labelledby="chart-h" style="flex: 2 1 520px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; box-shadow: 0 1px 2px rgba(20, 25, 56, 0.04); padding: 18px 20px; display: flex; flex-direction: column; gap: 14px">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px">
+            <h2 id="chart-h" style="margin: 0; font-size: 16px; font-weight: 600">{{ chartTitle }}</h2>
+            <span style="display: flex; gap: 16px; font-size: 12px; color: #4A4F6E">
+              <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #3D4785"></span>Succeeded</span>
+              <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #E5483B"></span>Failed</span>
+            </span>
           </div>
-          <div style="display: flex; flex-direction: column">
-            <a href="Runs.dc.html" style="display: flex; gap: 12px; padding: 14px 18px; border-bottom: 1px solid #F0F1F3; text-decoration: none; color: #030615">
-              <span style="flex: none; width: 28px; height: 28px; border-radius: 8px; background: #FAECEB; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C72A1C" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></span>
-              <span style="display: flex; flex-direction: column; gap: 3px; min-width: 0">
-                <span style="font-size: 13px; font-weight: 600">ingest_support_tickets failed twice</span>
-                <span style="font-size: 12px; color: #5B6679; line-height: 17px">Activity load_to_snowflake timed out. Retry 3 of 5 is running now.</span>
-              </span>
-            </a>
-            <a href="Checks.dc.html" style="display: flex; gap: 12px; padding: 14px 18px; border-bottom: 1px solid #F0F1F3; text-decoration: none; color: #030615">
-              <span style="flex: none; width: 28px; height: 28px; border-radius: 8px; background: #FAECEB; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C72A1C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V7z"></path><path d="M12 8v5M12 16v.5"></path></svg></span>
-              <span style="display: flex; flex-direction: column; gap: 3px; min-width: 0">
-                <span style="font-size: 13px; font-weight: 600">Blocking check failed on clean_billing_invoices</span>
-                <span style="font-size: 12px; color: #5B6679; line-height: 17px">amount_non_negative found 12 rows. sem_revenue_daily is held back.</span>
-              </span>
-            </a>
-            <a href="AssetDetail.dc.html" style="display: flex; gap: 12px; padding: 14px 18px; border-bottom: 1px solid #F0F1F3; text-decoration: none; color: #030615">
-              <span style="flex: none; width: 28px; height: 28px; border-radius: 8px; background: #FFEDD1; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9A6417" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v4l3 2"></path></svg></span>
-              <span style="display: flex; flex-direction: column; gap: 3px; min-width: 0">
-                <span style="font-size: 13px; font-weight: 600">src_web_sessions is 2 hours late</span>
-                <span style="font-size: 12px; color: #5B6679; line-height: 17px">Freshness policy is 3 hours. Last materialized at 06:12.</span>
-              </span>
-            </a>
-            <a href="Backfill.dc.html" style="display: flex; gap: 12px; padding: 14px 18px; text-decoration: none; color: #030615">
-              <span style="flex: none; width: 28px; height: 28px; border-radius: 8px; background: #EDECFC; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F43DD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2"></path><path d="M4 4v5h5"></path></svg></span>
-              <span style="display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1">
-                <span style="font-size: 13px; font-weight: 600">Backfill bf-1042 is 41% done</span>
-                <span style="height: 6px; border-radius: 999px; background: #EDECFC; overflow: hidden; display: block"><span style="display: block; width: 41%; height: 6px; background: #4F43DD"></span></span>
-                <span style="font-size: 12px; color: #5B6679">sem_customer_360, 37 of 90 daily partitions</span>
-              </span>
-            </a>
+          <div style="position: relative; height: 200px; display: flex; align-items: flex-end; gap: {{ barGap }}px; border-bottom: 1px solid #E3E5EE">
+            <sc-for list="{{ bars }}" as="b" hint-placeholder-count="24">
+              <button type="button" aria-label="{{ b.aria }}" onMouseEnter="{{ b.enter }}" onMouseLeave="{{ b.leave }}" onFocus="{{ b.enter }}" onBlur="{{ b.leave }}" style="flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; padding: 0; border: none; border-radius: 4px; background: {{ b.hover }}; cursor: pointer">
+                <span style="display: block; height: {{ b.fail }}%; background: #E5483B; border-radius: 3px"></span>
+                <span style="display: block; height: {{ b.ok }}%; background: #3D4785; border-radius: 3px 3px 0 0"></span>
+              </button>
+            </sc-for>
+            <sc-if value="{{ tip.on }}" hint-placeholder-val="{{ true }}">
+              <div role="tooltip" style="position: absolute; z-index: 20; box-sizing: border-box; background: #141938; color: #FFFFFF; border-radius: 8px; padding: 10px 12px; font-size: 12px; line-height: 18px; box-shadow: 0 8px 24px rgba(20, 25, 56, 0.24); pointer-events: none; left: {{ tip.left }}%; bottom: calc(100% - 28px); transform: translateX(-50%); white-space: nowrap">
+                <span style="display: block; font-weight: 600">{{ tip.title }}</span>
+                <span style="display: block; color: #C9CCE0">{{ tip.ok }} succeeded · {{ tip.fail }} failed</span>
+              </div>
+            </sc-if>
           </div>
-        </aside>
+          <div style="display: flex; justify-content: space-between; font-size: 12px; color: #5F6485">
+            <span>{{ axis.a }}</span><span>{{ axis.b }}</span><span>{{ axis.c }}</span>
+          </div>
+        </section>
       </div>
-    </sc-if>
+    </main>
+  </div>
 
-    <sc-if value="{{ isHealth }}" hint-placeholder-val="{{ false }}">
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
-        <sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
-          <a href="AssetGraph.dc.html" style="background: #FFFFFF; border: 1px solid #E1E3E8; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 14px; text-decoration: none; color: #030615">
-            <span style="display: flex; align-items: center; justify-content: space-between">
-              <span style="display: flex; align-items: center; gap: 10px">
-                <span style="width: 32px; height: 32px; border-radius: 8px; background: #EDECFC; color: #302B8D; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600">{{ g.letter }}</span>
-                <span style="display: flex; flex-direction: column; gap: 2px">
-                  <span style="font-size: 15px; font-weight: 600">{{ g.name }}</span>
-                  <span style="font-size: 12px; color: #5B6679">{{ g.count }} assets</span>
-                </span>
-              </span>
-              <span style="font-size: 13px; color: #3F485B">{{ g.pct }} healthy</span>
-            </span>
-            <span style="display: flex; height: 8px; border-radius: 999px; overflow: hidden; background: #F0F1F3">
-              <span style="display: block; width: {{ g.ok }}%; background: #2ECC81"></span>
-              <span style="display: block; width: {{ g.warn }}%; background: #FEA319"></span>
-              <span style="display: block; width: {{ g.bad }}%; background: #C72A1C"></span>
-            </span>
-            <span style="display: flex; gap: 16px; font-size: 12px; color: #3F485B">
-              <span>{{ g.okN }} fresh</span><span>{{ g.warnN }} late</span><span>{{ g.badN }} failed</span>
-            </span>
-          </a>
-        </sc-for>
-      </div>
-    </sc-if>
-
-    <section style="background: #FFFFFF; border: 1px solid #E1E3E8; border-radius: 12px; overflow: hidden">
-      <div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid #E1E3E8">
-        <h2 style="margin: 0; font-size: 15px; font-weight: 600">Recent runs</h2>
-        <a href="Runs.dc.html" style="font-size: 13px; font-weight: 500; text-decoration: none">View all runs</a>
-      </div>
-      <div style="overflow-x: auto">
-        <table class="rt" style="width: 100%; min-width: 760px">
-          <thead>
-            <tr>
-              <th scope="col" style="width: 14%">Run</th>
-              <th scope="col" style="width: 26%">Workflow</th>
-              <th scope="col" style="width: 16%">Trigger</th>
-              <th scope="col" style="width: 16%">Status</th>
-              <th scope="col" style="width: 14%">Started</th>
-              <th scope="col" style="width: 14%">Duration</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><a href="Runs.dc.html" style="font-family: 'Geist Mono', monospace; font-size: 12px">7c41e09a</a></td>
-              <td style="font-family: 'Geist Mono', monospace; font-size: 12px">ingest_support_tickets</td>
-              <td>Schedule, hourly</td>
-              <td><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: #302B8D; background: #EDECFC; border-radius: 999px; padding: 3px 9px"><span style="width: 6px; height: 6px; border-radius: 50%; background: #4F43DD; display: inline-block"></span>Retrying</span></td>
-              <td>11:02</td>
-              <td>28m 10s</td>
-            </tr>
-            <tr>
-              <td><a href="Runs.dc.html" style="font-family: 'Geist Mono', monospace; font-size: 12px">b9a2f311</a></td>
-              <td style="font-family: 'Geist Mono', monospace; font-size: 12px">dbt_clean · clean_crm_accounts</td>
-              <td>Reconciler</td>
-              <td><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: #1C7D56; background: #EAFAF2; border-radius: 999px; padding: 3px 9px"><span style="width: 6px; height: 6px; border-radius: 50%; background: #2ECC81; display: inline-block"></span>Succeeded</span></td>
-              <td>11:06</td>
-              <td>2m 41s</td>
-            </tr>
-            <tr>
-              <td><a href="Runs.dc.html" style="font-family: 'Geist Mono', monospace; font-size: 12px">0f6d8c27</a></td>
-              <td style="font-family: 'Geist Mono', monospace; font-size: 12px">ingest_crm_accounts</td>
-              <td>Schedule, hourly</td>
-              <td><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: #1C7D56; background: #EAFAF2; border-radius: 999px; padding: 3px 9px"><span style="width: 6px; height: 6px; border-radius: 50%; background: #2ECC81; display: inline-block"></span>Succeeded</span></td>
-              <td>11:00</td>
-              <td>4m 55s</td>
-            </tr>
-            <tr>
-              <td><a href="Runs.dc.html" style="font-family: 'Geist Mono', monospace; font-size: 12px">e21b74d0</a></td>
-              <td style="font-family: 'Geist Mono', monospace; font-size: 12px">ingest_billing_invoices</td>
-              <td>Schedule, every 2h</td>
-              <td><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: #7F2A29; background: #FAECEB; border-radius: 999px; padding: 3px 9px"><span style="width: 6px; height: 6px; border-radius: 50%; background: #C72A1C; display: inline-block"></span>Check failed</span></td>
-              <td>10:00</td>
-              <td>9m 12s</td>
-            </tr>
-            <tr>
-              <td><a href="Runs.dc.html" style="font-family: 'Geist Mono', monospace; font-size: 12px">5aa07c6e</a></td>
-              <td style="font-family: 'Geist Mono', monospace; font-size: 12px">backfill · sem_customer_360</td>
-              <td>Backfill bf-1042</td>
-              <td><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: #302B8D; background: #EDECFC; border-radius: 999px; padding: 3px 9px"><span style="width: 6px; height: 6px; border-radius: 50%; background: #4F43DD; display: inline-block"></span>Running</span></td>
-              <td>06:00</td>
-              <td>5h 30m</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-  </main>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1240}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 880}}'>
 class Component extends DCLogic {
+  seg(opts, cur, key) {
+    return opts.map(([id, label]) => ({
+      label,
+      pressed: cur === id ? 'true' : 'false',
+      bg: cur === id ? '#FFFFFF' : 'transparent',
+      c: cur === id ? '#141938' : '#4A4F6E',
+      sh: cur === id ? '0 1px 2px rgba(20, 25, 56, 0.12)' : 'none',
+      pick: () => this.setState({ [key]: id }),
+    }));
+  }
+  st(k) {
+    const S = {
+      ok: { tc: '#0B6B4B', tb: '#E6F5EF', td: '#14A06F' },
+      fail: { tc: '#B42318', tb: '#FDECEA', td: '#E5483B' },
+      warn: { tc: '#8A5300', tb: '#FFF3DC', td: '#F5A524' },
+      run: { tc: '#2453D4', tb: '#E9EEFC', td: '#3B6BF0' },
+      idle: { tc: '#4A4F6E', tb: '#EEF0F5', td: '#8E93B5' },
+    };
+    return S[k];
+  }
   constructor(props) {
     super(props);
-    this.state = { tab: 'timeline' };
+    this.state = { range: 'day', kpi: null, bar: 18 };
   }
   renderVals() {
-    const on = { c: '#030615', b: '#4F43DD' };
-    const off = { c: '#5B6679', b: 'transparent' };
-    const C = { ok: '#2ECC81', bad: '#C72A1C', run: '#4F43DD', q: '#C2C7D0' };
-    const label = { ok: 'Succeeded', bad: 'Failed', run: 'Running', q: 'Queued' };
-    const bar = (start, mins, s) => ({
-      left: ((start / 12) * 100).toFixed(2),
-      width: Math.max((mins / 720) * 100, 0.6).toFixed(2),
-      color: C[s],
-      tip: label[s] + ' at ' + String(Math.floor(start)).padStart(2, '0') + ':' + String(Math.round((start % 1) * 60)).padStart(2, '0'),
+    const day = this.state.range === 'day';
+    const K = [
+      { id: 'assets', label: 'Healthy assets', href: 'Assets.dc.html', value: '12 of 15', note: '3 need a look', nc: '#8A5300', dot: '#F5A524',
+        tipTitle: 'Assets not healthy', tipRows: [['Blocking check failed', '1'], ['Stale', '2'], ['Waiting on upstream', '1']] },
+      { id: 'runs', label: day ? 'Runs today' : 'Runs this week', href: 'Runs.dc.html', value: day ? '412' : '2,846', note: day ? '6% more than yesterday' : '2% more than last week', nc: '#0B6B4B', dot: '#14A06F',
+        tipTitle: day ? 'Runs today' : 'Runs this week', tipRows: day ? [['Succeeded', '405'], ['Failed', '3'], ['Running now', '4']] : [['Succeeded', '2,821'], ['Failed', '21'], ['Running now', '4']] },
+      { id: 'checks', label: 'Failing checks', href: 'Checks.dc.html', value: '1', note: 'Holding back 1 model', nc: '#B42318', dot: '#E5483B',
+        tipTitle: 'amount_non_negative', tipRows: [['Asset', 'clean_billing_invoices'], ['Holds back', 'sem_revenue_daily'], ['Failed at', '10:18']] },
+      { id: 'backfills', label: 'Backfills running', href: 'Backfills.dc.html', value: '1', note: 'bf-1042 is 41% done', nc: '#2453D4', dot: '#3B6BF0',
+        tipTitle: 'bf-1042', tipRows: [['Asset', 'sem_customer_360'], ['Partitions', '37 of 90'], ['Priority', '3 of 5']] },
+    ];
+    const kpis = K.map((k) => {
+      const on = this.state.kpi === k.id;
+      return { ...k, tipOn: on, border: on ? '#B9BDD6' : '#E3E5EE', tipRows: k.tipRows.map(([l, v]) => ({ l, v })),
+        enter: () => this.setState({ kpi: k.id }), leave: () => this.setState({ kpi: null }) };
     });
-    const every = (step, mins, from, special) => {
-      const out = [];
-      for (let h = from; h < 11.5; h += step) out.push(bar(h, mins, (special && special[h]) || 'ok'));
-      return out;
-    };
-    const rows = [
-      { name: 'ingest_crm_accounts', bars: every(1, 5, 0, { 11: 'ok' }) },
-      { name: 'ingest_billing_invoices', bars: every(2, 9, 0, { 10: 'bad' }) },
-      { name: 'ingest_support_tickets', bars: every(1, 7, 0, { 9: 'bad', 10: 'bad', 11: 'run' }).map((b, i, a) => (i === a.length - 1 ? { ...b, width: '3.90' } : b)) },
-      { name: 'ingest_product_events', bars: every(1, 22, 0.25) },
-      { name: 'ingest_marketing_leads', bars: every(4, 14, 0) },
-      { name: 'ingest_web_sessions', bars: every(3, 18, 0, { 9: 'q' }) },
-      { name: 'dbt_clean (reconciler)', bars: every(1, 3, 0.15) },
-      { name: 'dbt_semantic (reconciler)', bars: every(3, 6, 0.5, { 9.5: 'q' }) },
-      { name: 'backfill bf-1042', bars: [bar(6, 330, 'run')] },
-    ];
-    const hours = ['00', '01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11'];
-    const groups = [
-      { letter: 'S', name: 'Sources', count: 6, pct: '83%', ok: 83, warn: 17, bad: 0, okN: 5, warnN: 1, badN: 0 },
-      { letter: 'C', name: 'Clean models', count: 6, pct: '67%', ok: 67, warn: 16, bad: 17, okN: 4, warnN: 1, badN: 1 },
-      { letter: 'M', name: 'Semantic models', count: 3, pct: '67%', ok: 67, warn: 33, bad: 0, okN: 2, warnN: 1, badN: 0 },
-    ];
-    const isTimeline = this.state.tab === 'timeline';
+    const att = [
+      { k: 'fail', title: 'Blocking check failed', sub: 'clean_billing_invoices · holding back sem_revenue_daily', href: 'Checks.dc.html' },
+      { k: 'run', title: 'Source run retrying', sub: 'src_support_tickets · attempt 3 of 5', href: 'RunDetail.dc.html' },
+      { k: 'warn', title: 'Data is late', sub: 'src_web_sessions · 2 hours past its freshness target', href: 'AssetDetail.dc.html' },
+    ].map((a) => ({ ...a, ...this.st(a.k) }));
+    const hourly = [15, 17, 16, 18, 17, 18, 16, 15, 17, 17, 18, 17, 17, 19, 18, 17, 17, 18, 19, 17, 18, 16, 15, 13];
+    const hFail = { 9: 1, 18: 2 };
+    const daily = [402, 398, 405, 396, 410, 405, 405];
+    const dFail = { 0: 3, 1: 4, 2: 2, 3: 5, 4: 2, 5: 2, 6: 3 };
+    const ok = day ? hourly : daily;
+    const fl = day ? hFail : dFail;
+    const max = day ? 22 : 440;
+    const labels = day
+      ? ok.map((_, i) => String((12 + i) % 24).padStart(2, '0') + ':00')
+      : ['10 Dec', '11 Dec', '12 Dec', '13 Dec', '14 Dec', '15 Dec', '16 Dec'];
+    const bi = Math.min(this.state.bar, ok.length - 1);
+    const bars = ok.map((v, i) => {
+      const f = fl[i] || 0;
+      return {
+        ok: Math.round((v / max) * 1000) / 10, fail: Math.round((f / max) * 1000) / 10,
+        hover: this.state.bar === i ? '#F0F1F8' : 'transparent',
+        aria: labels[i] + ': ' + v + ' succeeded, ' + f + ' failed',
+        enter: () => this.setState({ bar: i }), leave: () => this.setState({ bar: -1 }),
+      };
+    });
+    const on = this.state.bar >= 0 && this.state.bar < ok.length;
     return {
-      rows,
-      hours,
-      groups,
-      isTimeline,
-      isHealth: !isTimeline,
-      tabA: isTimeline ? on : off,
-      tabB: isTimeline ? off : on,
-      showTimeline: () => this.setState({ tab: 'timeline' }),
-      showHealth: () => this.setState({ tab: 'health' }),
+      ranges: this.seg([['day', 'Last 24 hours'], ['week', 'Last 7 days']], this.state.range, 'range'),
+      kpis,
+      attention: att,
+      chartTitle: day ? 'Runs, last 24 hours' : 'Runs, last 7 days',
+      bars,
+      barGap: day ? 6 : 16,
+      tip: { on, left: Math.round(((bi + 0.5) / ok.length) * 1000) / 10, title: labels[bi], ok: ok[bi], fail: fl[bi] || 0 },
+      axis: day ? { a: '12:00 yesterday', b: '00:00', c: '11:00 today' } : { a: '10 Dec', b: '13 Dec', c: '16 Dec' },
     };
   }
 }

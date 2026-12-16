@@ -8,237 +8,109 @@
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#F7F8F9}
-a{color:#302B8D}a:hover{color:#4F43DD}
+body{margin:0;background:#F5F6FA}
+a{color:#B80E59}a:hover{color:#8F0B45}
+.tb{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px}
+.tb th{font-weight:500;font-size:12px;color:#5F6485;text-align:left;padding:12px 16px;border-bottom:1px solid #E3E5EE;background:#FAFBFD}
+.tb td{padding:14px 16px;border-bottom:1px solid #EEF0F5;color:#141938;vertical-align:middle}
+.tb tbody tr:last-child td{border-bottom:none}
 </style>
 </helmet>
-<div style="min-height: 100vh; background: #F7F8F9; font-family: Geist, Inter, system-ui, sans-serif; color: #030615">
-  <dc-import name="TopNav" active="runs" hint-size="100%,56px"></dc-import>
-  <main style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 24px 32px 48px; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
-
-    <nav aria-label="Recent runs" style="flex: 1 1 280px; max-width: 320px; min-width: 240px; background: #FFFFFF; border: 1px solid #E1E3E8; border-radius: 12px; overflow: hidden">
-      <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-bottom: 1px solid #E1E3E8">
-        <h2 style="margin: 0; font-size: 15px; font-weight: 600">Runs</h2>
-        <span style="font-size: 11px; font-weight: 500; color: #302B8D; background: #EDECFC; border-radius: 999px; padding: 3px 8px">Sample data</span>
-      </div>
-      <div style="display: flex; gap: 6px; padding: 10px 12px; border-bottom: 1px solid #F0F1F3; flex-wrap: wrap">
-        <span style="display: inline-flex; align-items: center; min-height: 28px; padding: 0 10px; border-radius: 999px; background: #030615; color: #FFFFFF; font-size: 12px">All</span>
-        <span style="display: inline-flex; align-items: center; min-height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #C2C7D0; color: #3F485B; font-size: 12px">Failed</span>
-        <span style="display: inline-flex; align-items: center; min-height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #C2C7D0; color: #3F485B; font-size: 12px">Running</span>
-        <span style="display: inline-flex; align-items: center; min-height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid #C2C7D0; color: #3F485B; font-size: 12px">Backfills</span>
-      </div>
-      <sc-for list="{{ runList }}" as="r" hint-placeholder-count="4">
-        <button type="button" onClick="{{ r.pick }}" style="width: 100%; text-align: left; display: flex; flex-direction: column; gap: 5px; padding: 12px 16px; border: none; border-bottom: 1px solid #F0F1F3; border-left: 3px solid {{ r.edge }}; background: {{ r.bg }}; font: inherit; color: #030615; cursor: pointer">
-          <span style="display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%">
-            <span style="font-family: 'Geist Mono', monospace; font-size: 12px; font-weight: 500">{{ r.id }}</span>
-            <span style="display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 500; color: {{ r.text }}"><span style="width: 6px; height: 6px; border-radius: 50%; background: {{ r.dot }}; display: inline-block"></span>{{ r.status }}</span>
-          </span>
-          <span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #3F485B">{{ r.workflow }}</span>
-          <span style="font-size: 12px; color: #5B6679">{{ r.when }}</span>
-        </button>
-      </sc-for>
-    </nav>
-
-    <div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
-      <section style="background: #FFFFFF; border: 1px solid #E1E3E8; border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 16px">
-        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px">
-          <div style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
-            <span style="font-size: 13px; color: #5B6679">Runs <span style="color: #A4ACB9">/</span> {{ run.id }}</span>
-            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
-              <h1 style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 20px; font-weight: 500">{{ run.workflow }}</h1>
-              <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: {{ run.text }}; background: {{ run.bg }}; border-radius: 999px; padding: 3px 9px"><span style="width: 6px; height: 6px; border-radius: 50%; background: {{ run.dot }}; display: inline-block"></span>{{ run.status }}</span>
-            </div>
-          </div>
-          <div style="display: flex; flex-wrap: wrap; gap: 8px">
-            <button type="button" style="min-height: 40px; padding: 0 14px; border: 1px solid #C2C7D0; border-radius: 8px; background: #FFFFFF; color: #030615; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer">Open in Temporal UI</button>
-            <button type="button" style="min-height: 40px; padding: 0 14px; border: 1px solid #E8B3AE; border-radius: 8px; background: #FFFFFF; color: #7F2A29; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer">Terminate</button>
-            <button type="button" style="min-height: 40px; padding: 0 14px; border: none; border-radius: 8px; background: #4F43DD; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer">Re-run from failure</button>
-          </div>
+<div style="position: relative; display: flex; flex-wrap: wrap; min-height: 100vh; background: #F5F6FA; font-family: Inter, system-ui, sans-serif; color: #141938">
+  <div style="flex: 0 0 232px; align-self: stretch; display: flex; flex-direction: column">
+    <dc-import name="SideNav" active="runs" hint-size="232px,100%"></dc-import>
+  </div>
+  <div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="TopBar" hint-size="100%,64px"></dc-import>
+    <main style="width: 100%; max-width: 1160px; margin: 0 auto; box-sizing: border-box; padding: 28px 32px 56px; display: flex; flex-direction: column; gap: 24px">
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+        <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+          
+          <h1 style="margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.01em">Runs</h1>
+          <p style="margin: 0; font-size: 14px; line-height: 20px; color: #5F6485">Every Temporal workflow run that builds an asset. Click a run to see its steps.</p>
         </div>
-        <dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px 24px; font-size: 13px">
-          <div style="display: flex; flex-direction: column; gap: 3px"><dt style="font-size: 12px; color: #5B6679">Workflow ID</dt><dd style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px">{{ run.wid }}</dd></div>
-          <div style="display: flex; flex-direction: column; gap: 3px"><dt style="font-size: 12px; color: #5B6679">Trigger</dt><dd style="margin: 0">{{ run.trigger }}</dd></div>
-          <div style="display: flex; flex-direction: column; gap: 3px"><dt style="font-size: 12px; color: #5B6679">Started</dt><dd style="margin: 0">{{ run.started }}</dd></div>
-          <div style="display: flex; flex-direction: column; gap: 3px"><dt style="font-size: 12px; color: #5B6679">Duration</dt><dd style="margin: 0">{{ run.duration }}</dd></div>
-          <div style="display: flex; flex-direction: column; gap: 3px"><dt style="font-size: 12px; color: #5B6679">Task queue</dt><dd style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px">{{ run.queue }}</dd></div>
-          <div style="display: flex; flex-direction: column; gap: 3px"><dt style="font-size: 12px; color: #5B6679">Assets</dt><dd style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px">{{ run.assets }}</dd></div>
-        </dl>
-      </section>
-
-      <section style="background: #FFFFFF; border: 1px solid #E1E3E8; border-radius: 12px; overflow: hidden">
-        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid #E1E3E8">
-          <h2 style="margin: 0; font-size: 15px; font-weight: 600">Steps</h2>
-          <span style="font-size: 12px; color: #5B6679">Each step is a Temporal activity. Retries show as separate attempts.</span>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px"><button type="button" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 1px solid #D5D8E5; border-radius: 8px; background: #FFFFFF; color: #141938; font: inherit; font-size: 14px; font-weight: 500; text-decoration: none; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"></path><path d="M4 4v4h4"></path><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"></path><path d="M20 20v-4h-4"></path></svg>Refresh</button></div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <sc-for list="{{ chips }}" as="g" hint-placeholder-count="3">
+            <button type="button" onClick="{{ g.pick }}" aria-pressed="{{ g.pressed }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid {{ g.border }}; background: {{ g.bg }}; color: {{ g.c }}; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer">{{ g.label }}<span style="font-size: 12px; color: {{ g.nc }}">{{ g.n }}</span></button>
+          </sc-for>
         </div>
-        <div style="overflow-x: auto">
-          <div style="min-width: 720px">
-            <div style="display: grid; grid-template-columns: 220px minmax(0, 1fr) 90px; background: #F7F8F9; border-bottom: 1px solid #E1E3E8; font-size: 12px; color: #5B6679">
-              <span style="padding: 8px 16px">Activity</span>
-              <span style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); font-family: 'Geist Mono', monospace; font-size: 11px">
-                <sc-for list="{{ run.ticks }}" as="t" hint-placeholder-count="6"><span style="padding: 8px 0 8px 4px; border-left: 1px solid #E1E3E8">{{ t }}</span></sc-for>
-              </span>
-              <span style="padding: 8px 16px; text-align: right">Time</span>
-            </div>
-            <sc-for list="{{ run.steps }}" as="s" hint-placeholder-count="6">
-              <div style="display: grid; grid-template-columns: 220px minmax(0, 1fr) 90px; align-items: center; border-bottom: 1px solid #F0F1F3">
-                <span style="display: flex; align-items: center; gap: 8px; padding: 0 16px; font-family: 'Geist Mono', monospace; font-size: 12px; line-height: 40px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis"><span style="width: 8px; height: 8px; border-radius: 50%; background: {{ s.dot }}; display: inline-block; flex: none"></span>{{ s.name }}</span>
-                <span style="position: relative; height: 40px; display: block; background-image: linear-gradient(to right, #EEF0F3 1px, transparent 1px); background-size: calc(100% / 6) 100%">
-                  <sc-for list="{{ s.segs }}" as="g" hint-placeholder-count="1">
-                    <span title="{{ g.tip }}" style="position: absolute; top: 11px; height: 18px; min-width: 4px; border-radius: 4px; left: {{ g.left }}%; width: {{ g.width }}%; background: {{ g.color }}; display: block"></span>
-                  </sc-for>
-                </span>
-                <span style="padding: 0 16px; text-align: right; font-size: 12px; color: #3F485B">{{ s.time }}</span>
-              </div>
+        <span style="font-size: 13px; color: #5F6485">Today · times in IST</span>
+      </div>
+      <section aria-label="Runs" style="background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; box-shadow: 0 1px 2px rgba(20, 25, 56, 0.04); overflow-x: auto">
+        <table class="tb" style="min-width: 820px">
+          <thead><tr><th scope="col" style="width: 14%">Run</th><th scope="col" style="width: 28%">Asset</th><th scope="col" style="width: 18%">Status</th><th scope="col" style="width: 12%">Started</th><th scope="col" style="width: 12%">Duration</th><th scope="col" style="width: 16%">Started by</th></tr></thead>
+          <tbody>
+            <sc-for list="{{ rows }}" as="r" hint-placeholder-count="8">
+              <tr style="background: {{ r.bg }}">
+                <td><a href="RunDetail.dc.html" style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; font-weight: 500; text-decoration: none">{{ r.id }}</a></td>
+                <td style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px">{{ r.asset }}<span style="font-family: Inter, sans-serif; color: #5F6485">{{ r.part }}</span></td>
+                <td>
+                  <span style="position: relative; display: inline-flex" onMouseEnter="{{ r.enter }}" onMouseLeave="{{ r.leave }}">
+                    <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; border-radius: 999px; padding: 3px 10px; white-space: nowrap; color: {{ r.tc }}; background: {{ r.tb }}"><span style="width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex: none; background: {{ r.td }}"></span>{{ r.status }}</span>
+                    <sc-if value="{{ r.tipOn }}" hint-placeholder-val="{{ false }}">
+                      <span role="tooltip" style="position: absolute; z-index: 20; box-sizing: border-box; background: #141938; color: #FFFFFF; border-radius: 8px; padding: 10px 12px; font-size: 12px; line-height: 18px; box-shadow: 0 8px 24px rgba(20, 25, 56, 0.24); pointer-events: none; left: 0; top: calc(100% + 8px); width: 260px">{{ r.why }}</span>
+                    </sc-if>
+                  </span>
+                </td>
+                <td style="color: #4A4F6E">{{ r.start }}</td>
+                <td style="color: #4A4F6E">{{ r.dur }}</td>
+                <td style="color: #4A4F6E">{{ r.by }}</td>
+              </tr>
             </sc-for>
-          </div>
-        </div>
+          </tbody>
+        </table>
       </section>
+    </main>
+  </div>
 
-      <section style="background: #FFFFFF; border: 1px solid #E1E3E8; border-radius: 12px; overflow: hidden">
-        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 18px; border-bottom: 1px solid #E1E3E8">
-          <h2 style="margin: 0; font-size: 15px; font-weight: 600">Event log</h2>
-          <div style="display: flex; gap: 4px; border: 1px solid #C2C7D0; border-radius: 8px; padding: 2px">
-            <button type="button" onClick="{{ showAll }}" style="min-height: 32px; padding: 0 12px; border: none; border-radius: 6px; background: {{ fAll.bg }}; color: {{ fAll.c }}; font: inherit; font-size: 12px; font-weight: 500; cursor: pointer">All events</button>
-            <button type="button" onClick="{{ showErrors }}" style="min-height: 32px; padding: 0 12px; border: none; border-radius: 6px; background: {{ fErr.bg }}; color: {{ fErr.c }}; font: inherit; font-size: 12px; font-weight: 500; cursor: pointer">Errors and retries</button>
-          </div>
-        </div>
-        <sc-for list="{{ log }}" as="e" hint-placeholder-count="6">
-          <div style="display: grid; grid-template-columns: 80px 84px 200px minmax(0, 1fr); gap: 12px; align-items: start; padding: 10px 18px; border-bottom: 1px solid #F0F1F3; font-size: 12px">
-            <span style="font-family: 'Geist Mono', monospace; color: #5B6679">{{ e.t }}</span>
-            <span><span style="display: inline-block; font-size: 11px; font-weight: 500; color: {{ e.lc }}; background: {{ e.lb }}; border-radius: 4px; padding: 1px 6px">{{ e.level }}</span></span>
-            <span style="font-family: 'Geist Mono', monospace; color: #3F485B; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ e.step }}</span>
-            <span style="color: #030615; line-height: 18px">{{ e.msg }}</span>
-          </div>
-        </sc-for>
-      </section>
-    </div>
-  </main>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 760}}'>
 class Component extends DCLogic {
+  st(k) {
+    const S = {
+      ok: { tc: '#0B6B4B', tb: '#E6F5EF', td: '#14A06F' },
+      fail: { tc: '#B42318', tb: '#FDECEA', td: '#E5483B' },
+      warn: { tc: '#8A5300', tb: '#FFF3DC', td: '#F5A524' },
+      run: { tc: '#2453D4', tb: '#E9EEFC', td: '#3B6BF0' },
+      idle: { tc: '#4A4F6E', tb: '#EEF0F5', td: '#8E93B5' },
+    };
+    return S[k];
+  }
   constructor(props) {
     super(props);
-    this.state = { run: 0, errorsOnly: false };
+    this.state = { f: 'all', hover: 'e21b74d0' };
   }
   renderVals() {
-    const S = {
-      ok: { dot: '#2ECC81', text: '#1C7D56', bg: '#EAFAF2', bar: '#2ECC81' },
-      bad: { dot: '#C72A1C', text: '#7F2A29', bg: '#FAECEB', bar: '#C72A1C' },
-      run: { dot: '#4F43DD', text: '#302B8D', bg: '#EDECFC', bar: '#4F43DD' },
-      wait: { dot: '#858FA1', text: '#3F485B', bg: '#F0F1F3', bar: '#C2C7D0' },
-    };
-    const seg = (a, b, s, total, tip) => ({ left: ((a / total) * 100).toFixed(2), width: (((b - a) / total) * 100).toFixed(2), color: S[s].bar, tip });
-    const L = {
-      INFO: { lc: '#3F485B', lb: '#F0F1F3' },
-      WARN: { lc: '#7A4E0F', lb: '#FFEDD1' },
-      ERROR: { lc: '#7F2A29', lb: '#FAECEB' },
-      OK: { lc: '#1C7D56', lb: '#EAFAF2' },
-    };
-    const ev = (t, level, step, msg) => ({ t, level, step, msg, ...L[level] });
-    const runs = [
-      {
-        id: '7c41e09a', workflow: 'ingest_support_tickets', s: 'run', status: 'Retrying', when: 'Today 11:02 · 28m',
-        wid: 'ingest-support-tickets/2026-12-16T11', trigger: 'Schedule, hourly', started: '11:02:04', duration: '28m 10s so far', queue: 'ingest-workers', assets: 'src_support_tickets',
-        total: 30, ticks: ['0m', '5m', '10m', '15m', '20m', '25m'],
-        steps: [
-          ['extract_from_zendesk', 'ok', [[0, 4.2, 'ok', 'Attempt 1, 4m 12s']], '4m 12s'],
-          ['stage_to_s3', 'ok', [[4.2, 5.6, 'ok', 'Attempt 1, 1m 24s']], '1m 24s'],
-          ['copy_into_snowflake', 'run', [[5.6, 15.6, 'bad', 'Attempt 1 timed out'], [16.4, 26.4, 'bad', 'Attempt 2 timed out'], [27.4, 28.2, 'run', 'Attempt 3 running']], 'attempt 3'],
-          ['merge_into_target', 'wait', [], 'waiting'],
-          ['run_asset_checks', 'wait', [], 'waiting'],
-          ['emit_lineage', 'wait', [], 'waiting'],
-        ],
-        log: [
-          ev('11:02:04', 'INFO', 'workflow', 'Started by schedule ingest_support_tickets_hourly, partition 2026-12-16T11.'),
-          ev('11:06:16', 'OK', 'extract_from_zendesk', 'Fetched 4,812 tickets updated since 10:00.'),
-          ev('11:07:40', 'OK', 'stage_to_s3', 'Staged 3 files, 61 MB, to the claim-check bucket.'),
-          ev('11:17:40', 'ERROR', 'copy_into_snowflake', 'Start-to-close timeout after 10m. Warehouse LOAD_S was queued.'),
-          ev('11:18:28', 'WARN', 'copy_into_snowflake', 'Retrying with backoff, attempt 2 of 5.'),
-          ev('11:28:28', 'ERROR', 'copy_into_snowflake', 'Start-to-close timeout after 10m.'),
-          ev('11:29:28', 'WARN', 'copy_into_snowflake', 'Retrying with backoff, attempt 3 of 5. Heartbeat every 30s.'),
-        ],
-      },
-      {
-        id: 'b9a2f311', workflow: 'dbt_clean · clean_crm_accounts', s: 'ok', status: 'Succeeded', when: 'Today 11:06 · 2m 41s',
-        wid: 'reconcile/clean_crm_accounts/2026-12-16', trigger: 'Reconciler, eager', started: '11:06:30', duration: '2m 41s', queue: 'dbt-workers', assets: 'clean_crm_accounts',
-        total: 3, ticks: ['0s', '30s', '60s', '90s', '120s', '150s'],
-        steps: [
-          ['wait_for_parents', 'ok', [[0, 0.2, 'ok', '12s']], '12s'],
-          ['dbt_build', 'ok', [[0.2, 2.1, 'ok', '1m 54s']], '1m 54s'],
-          ['run_asset_checks', 'ok', [[2.1, 2.5, 'ok', '24s']], '24s'],
-          ['emit_lineage', 'ok', [[2.5, 2.68, 'ok', '11s']], '11s'],
-        ],
-        log: [
-          ev('11:06:30', 'INFO', 'workflow', 'Started by the reconciler after src_crm_accounts changed.'),
-          ev('11:06:42', 'OK', 'wait_for_parents', 'No upstream runs in progress.'),
-          ev('11:08:36', 'OK', 'dbt_build', 'dbt build --select clean_crm_accounts finished, 1 model, 3 tests.'),
-          ev('11:09:00', 'OK', 'run_asset_checks', '3 of 3 checks passed.'),
-          ev('11:09:11', 'OK', 'emit_lineage', 'Sent OpenLineage event to OpenMetadata.'),
-        ],
-      },
-      {
-        id: 'e21b74d0', workflow: 'ingest_billing_invoices', s: 'bad', status: 'Check failed', when: 'Today 10:00 · 9m 12s',
-        wid: 'ingest-billing-invoices/2026-12-16T10', trigger: 'Schedule, every 2h', started: '10:00:02', duration: '9m 12s', queue: 'ingest-workers', assets: 'src_billing_invoices',
-        total: 10, ticks: ['0m', '2m', '4m', '6m', '8m', '10m'],
-        steps: [
-          ['extract_from_stripe', 'ok', [[0, 3.1, 'ok', '3m 06s']], '3m 06s'],
-          ['stage_to_s3', 'ok', [[3.1, 3.8, 'ok', '42s']], '42s'],
-          ['copy_into_snowflake', 'ok', [[3.8, 6.4, 'ok', '2m 36s']], '2m 36s'],
-          ['merge_into_target', 'ok', [[6.4, 8.1, 'ok', '1m 42s']], '1m 42s'],
-          ['run_asset_checks', 'bad', [[8.1, 9.2, 'bad', 'Downstream blocking check failed']], '1m 06s'],
-        ],
-        log: [
-          ev('10:00:02', 'INFO', 'workflow', 'Started by schedule ingest_billing_invoices_2h.'),
-          ev('10:08:06', 'OK', 'merge_into_target', 'Merged 9,204 rows into RAW.BILLING.INVOICES.'),
-          ev('10:09:12', 'ERROR', 'run_asset_checks', 'clean_billing_invoices amount_non_negative failed: 12 rows below zero. Downstream held.'),
-        ],
-      },
-      {
-        id: '5aa07c6e', workflow: 'backfill · sem_customer_360', s: 'run', status: 'Running', when: 'Today 06:00 · bf-1042',
-        wid: 'backfill/bf-1042/sem_customer_360', trigger: 'Backfill bf-1042', started: '06:00:00', duration: '5h 30m so far', queue: 'backfill-workers', assets: 'sem_customer_360, 90 partitions',
-        total: 360, ticks: ['0h', '1h', '2h', '3h', '4h', '5h'],
-        steps: [
-          ['plan_partitions', 'ok', [[0, 2, 'ok', '2m']], '2m'],
-          ['child workflows (4 at a time)', 'run', [[2, 330, 'run', '37 of 90 done']], '5h 28m'],
-          ['run_asset_checks', 'run', [[30, 330, 'ok', 'Per partition']], 'per partition'],
-          ['emit_lineage', 'wait', [], 'at the end'],
-        ],
-        log: [
-          ev('06:00:00', 'INFO', 'workflow', 'Backfill bf-1042 started by Aman: 90 daily partitions, priority 4.'),
-          ev('06:02:00', 'OK', 'plan_partitions', 'Planned 90 child workflows with continue-as-new every 25 partitions.'),
-          ev('09:41:12', 'ERROR', 'child 2026-10-29', 'Blocking check unique_customer_id failed. Partition marked failed.'),
-          ev('11:30:00', 'INFO', 'child workflows', '37 done, 4 running, 2 failed, 47 queued.'),
-        ],
-      },
+    const R = [
+      ['c7a19e55', 'src_product_events', '', 'ok', 'Succeeded', '11:15', '6m 30s', 'Schedule', ''],
+      ['3fd0a8c1', 'sem_customer_360', '', 'ok', 'Succeeded', '11:09', '3m 12s', 'Parent changed', ''],
+      ['b9a2f311', 'clean_crm_accounts', '', 'ok', 'Succeeded', '11:06', '1m 48s', 'Parent changed', ''],
+      ['7c41e09a', 'src_support_tickets', '', 'run', 'Retrying', '11:02', '27m so far', 'Schedule', 'Copy into Snowflake timed out twice. Attempt 3 of 5 is running.'],
+      ['5aa07c6e', 'sem_customer_360', ' · 20 Oct', 'run', 'Running', '11:00', '14m so far', 'Backfill bf-1042', ''],
+      ['91c2de47', 'src_crm_accounts', '', 'ok', 'Succeeded', '11:00', '3m 41s', 'Schedule', ''],
+      ['e21b74d0', 'clean_billing_invoices', '', 'fail', 'Check failed', '10:18', '2m 05s', 'Parent changed', 'amount_non_negative found 12 rows below zero. sem_revenue_daily is held back.'],
+      ['0d6f3b28', 'src_billing_invoices', '', 'ok', 'Succeeded', '10:00', '8m 52s', 'Schedule', ''],
     ];
-    const i = this.state.run;
-    const r = runs[i];
-    const runList = runs.map((x, k) => ({
-      id: x.id, workflow: x.workflow, when: x.when, status: x.status,
-      dot: S[x.s].dot, text: S[x.s].text,
-      bg: k === i ? '#F6F6FD' : '#FFFFFF',
-      edge: k === i ? '#4F43DD' : 'transparent',
-      pick: () => this.setState({ run: k }),
-    }));
-    const run = {
-      ...r, dot: S[r.s].dot, text: S[r.s].text, bg: S[r.s].bg,
-      steps: r.steps.map(([name, s, segs, time]) => ({ name, dot: S[s].dot, time, segs: segs.map(([a, b, st, tip]) => seg(a, b, st, r.total, tip)) })),
-    };
-    const log = this.state.errorsOnly ? r.log.filter((e) => e.level === 'ERROR' || e.level === 'WARN') : r.log;
-    const on = { bg: '#030615', c: '#FFFFFF' };
-    const off = { bg: 'transparent', c: '#3F485B' };
-    return {
-      runList,
-      run,
-      log,
-      fAll: this.state.errorsOnly ? off : on,
-      fErr: this.state.errorsOnly ? on : off,
-      showAll: () => this.setState({ errorsOnly: false }),
-      showErrors: () => this.setState({ errorsOnly: true }),
-    };
+    const f = this.state.f;
+    const keep = (k) => f === 'all' || (f === 'fail' && k === 'fail') || (f === 'run' && k === 'run');
+    const rows = R.filter((r) => keep(r[3])).map(([id, asset, part, k, status, start, dur, by, why]) => {
+      const on = this.state.hover === id && !!why;
+      return { id, asset, part, ...this.st(k), status, start, dur, by, why, tipOn: on, bg: on ? '#FAFBFD' : '#FFFFFF',
+        enter: () => this.setState({ hover: id }), leave: () => this.setState({ hover: null }) };
+    });
+    const counts = { all: 412, fail: 3, run: 4 };
+    const chips = [['all', 'All runs'], ['fail', 'Failed'], ['run', 'In progress']].map(([id, label]) => {
+      const on = f === id;
+      return { label, n: counts[id], pressed: on ? 'true' : 'false', border: on ? '#141938' : '#D5D8E5', bg: on ? '#141938' : '#FFFFFF', c: on ? '#FFFFFF' : '#141938', nc: on ? '#C9CCE0' : '#5F6485',
+        pick: () => this.setState({ f: id }) };
+    });
+    return { rows, chips };
   }
 }
 </script>

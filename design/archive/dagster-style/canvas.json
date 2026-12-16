@@ -1,0 +1,124 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-16T05:20:00Z"
+ },
+ "title": "Temporal data framework UI mockup",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1240,
+   "title": "Overview",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AssetDetail.dc.html": {
+   "x": 0,
+   "y": 1360,
+   "w": 1440,
+   "h": 1180,
+   "title": "Asset detail",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Backfill.dc.html": {
+   "x": 3040,
+   "y": 1360,
+   "w": 1440,
+   "h": 1060,
+   "title": "Backfills",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "TopNav.dc.html": {
+   "x": 0,
+   "y": 4140,
+   "w": 1440,
+   "h": 56,
+   "title": "Top navigation (component)"
+  },
+  "AssetGraph.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 1240,
+   "title": "Asset lineage",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Catalog.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 1100,
+   "title": "Asset catalog",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Runs.dc.html": {
+   "x": 1520,
+   "y": 1360,
+   "w": 1440,
+   "h": 1100,
+   "title": "Runs",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Automation.dc.html": {
+   "x": 0,
+   "y": 2780,
+   "w": 1440,
+   "h": 920,
+   "title": "Automation",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Checks.dc.html": {
+   "x": 1520,
+   "y": 2780,
+   "w": 1440,
+   "h": 1020,
+   "title": "Asset checks",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Migration.dc.html": {
+   "x": 3040,
+   "y": 2780,
+   "w": 1440,
+   "h": 1240,
+   "title": "Migration from Dagster",
+   "expand": "fill",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "AssetGraph.dc.html",
+  "Catalog.dc.html",
+  "AssetDetail.dc.html",
+  "Runs.dc.html",
+  "Backfill.dc.html",
+  "Automation.dc.html",
+  "Checks.dc.html",
+  "Migration.dc.html",
+  "TopNav.dc.html"
+ ],
+ "notes": {
+  "intro": {
+   "x": 0,
+   "y": -300,
+   "text": "Data UI for Temporal, Dagster-inspired look: what engineers see in place of the Dagster UI (sample data)",
+   "kind": "title1",
+   "maxW": 4480
+  }
+ },
+ "designSystems": []
+}

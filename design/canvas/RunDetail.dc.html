@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Run 7c41e09a</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F6FA}
+a{color:#B80E59}a:hover{color:#8F0B45}
+
+</style>
+</helmet>
+<div style="position: relative; display: flex; flex-wrap: wrap; min-height: 100vh; background: #F5F6FA; font-family: Inter, system-ui, sans-serif; color: #141938">
+  <div style="flex: 0 0 232px; align-self: stretch; display: flex; flex-direction: column">
+    <dc-import name="SideNav" active="runs" hint-size="232px,100%"></dc-import>
+  </div>
+  <div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="TopBar" hint-size="100%,64px"></dc-import>
+    <main style="width: 100%; max-width: 1160px; margin: 0 auto; box-sizing: border-box; padding: 28px 32px 56px; display: flex; flex-direction: column; gap: 24px">
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+        <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+          <nav aria-label="Breadcrumb" style="font-size: 13px; color: #5F6485; display: flex; align-items: center; gap: 6px"><a href="Runs.dc.html" style="text-decoration: none">Runs</a><span aria-hidden="true">/</span><span>7c41e09a</span></nav>
+          <h1 style="margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.01em"><span style="display: inline-flex; flex-wrap: wrap; align-items: center; gap: 12px"><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 22px; font-weight: 500">src_support_tickets</span><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; border-radius: 999px; padding: 3px 10px; white-space: nowrap; color: #2453D4; background: #E9EEFC"><span style="width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex: none; background: #3B6BF0"></span>Retrying, attempt 3 of 5</span></span></h1>
+          <p style="margin: 0; font-size: 14px; line-height: 20px; color: #5F6485">Run 7c41e09a · started 11:02 by the hourly schedule · workflow ingest_support_tickets</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px"><button type="button" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 1px solid #D5D8E5; border-radius: 8px; background: #FFFFFF; color: #141938; font: inherit; font-size: 14px; font-weight: 500; text-decoration: none; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M6 6l12 12M18 6L6 18"></path></svg>Cancel run</button>
+          <button type="button" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 1px solid #D5D8E5; border-radius: 8px; background: #FFFFFF; color: #141938; font: inherit; font-size: 14px; font-weight: 500; text-decoration: none; cursor: pointer">Open in Temporal UI</button></div>
+      </div>
+      <section aria-labelledby="g-h" style="background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; box-shadow: 0 1px 2px rgba(20, 25, 56, 0.04); padding: 18px 20px; display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px">
+          <h2 id="g-h" style="margin: 0; font-size: 16px; font-weight: 600">Steps</h2>
+          <span style="font-size: 12px; color: #5F6485">Hover over a bar for details</span>
+        </div>
+        <div style="position: relative; display: flex; flex-direction: column; gap: 6px">
+          <div style="display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 16px; font-size: 12px; color: #5F6485"><span></span><span style="display: flex; justify-content: space-between"><span>11:02</span><span>11:09</span><span>11:16</span><span>11:23</span><span>11:30</span></span></div>
+          <sc-for list="{{ steps }}" as="s" hint-placeholder-count="5">
+            <div style="display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 16px; align-items: center; min-height: 40px">
+              <span style="display: flex; flex-direction: column; min-width: 0"><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12.5px; font-weight: 500">{{ s.name }}</span><span style="font-size: 12px; color: #5F6485">{{ s.sub }}</span></span>
+              <span style="position: relative; height: 28px; border-radius: 6px; background: #F5F6FA">
+                <sc-for list="{{ s.bars }}" as="b" hint-placeholder-count="1">
+                  <button type="button" aria-label="{{ b.aria }}" onMouseEnter="{{ b.enter }}" onMouseLeave="{{ b.leave }}" onFocus="{{ b.enter }}" onBlur="{{ b.leave }}" style="position: absolute; top: 4px; height: 20px; left: {{ b.l }}%; width: {{ b.w }}%; padding: 0; border: none; border-radius: 4px; background: {{ b.fill }}; box-shadow: {{ b.ring }}; cursor: pointer"></button>
+                </sc-for>
+              </span>
+            </div>
+          </sc-for>
+          <sc-if value="{{ tip.on }}" hint-placeholder-val="{{ true }}">
+            <div role="tooltip" style="position: absolute; z-index: 20; box-sizing: border-box; background: #141938; color: #FFFFFF; border-radius: 8px; padding: 10px 12px; font-size: 12px; line-height: 18px; box-shadow: 0 8px 24px rgba(20, 25, 56, 0.24); pointer-events: none; left: calc(216px + (100% - 216px) * {{ tip.x }}); top: {{ tip.top }}px; width: 260px">
+              <span style="display: block; font-weight: 600">{{ tip.title }}</span>
+              <span style="display: block; color: #C9CCE0">{{ tip.time }}</span>
+              <span style="display: block; margin-top: 4px">{{ tip.text }}</span>
+            </div>
+          </sc-if>
+        </div>
+      </section>
+      <section aria-labelledby="l-h" style="background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; box-shadow: 0 1px 2px rgba(20, 25, 56, 0.04); overflow: hidden">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 20px; border-bottom: 1px solid #E3E5EE">
+          <h2 id="l-h" style="margin: 0; font-size: 16px; font-weight: 600">Event log</h2>
+          <div role="group" style="display: inline-flex; padding: 3px; gap: 2px; background: #EEF0F5; border-radius: 10px">
+            <sc-for list="{{ logs }}" as="v" hint-placeholder-count="2">
+              <button type="button" onClick="{{ v.pick }}" aria-pressed="{{ v.pressed }}" style="min-height: 34px; padding: 0 14px; border: none; border-radius: 8px; background: {{ v.bg }}; color: {{ v.c }}; box-shadow: {{ v.sh }}; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer">{{ v.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+        <sc-for list="{{ events }}" as="e" hint-placeholder-count="4">
+          <div style="display: grid; grid-template-columns: 80px 120px minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 10px 20px; border-bottom: 1px solid #EEF0F5; font-size: 13px">
+            <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #5F6485">{{ e.t }}</span>
+            <span style="font-size: 12px; font-weight: 600; color: {{ e.c }}">{{ e.kind }}</span>
+            <span>{{ e.msg }}</span>
+          </div>
+        </sc-for>
+      </section>
+    </main>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 820}}'>
+class Component extends DCLogic {
+  seg(opts, cur, key) {
+    return opts.map(([id, label]) => ({
+      label,
+      pressed: cur === id ? 'true' : 'false',
+      bg: cur === id ? '#FFFFFF' : 'transparent',
+      c: cur === id ? '#141938' : '#4A4F6E',
+      sh: cur === id ? '0 1px 2px rgba(20, 25, 56, 0.12)' : 'none',
+      pick: () => this.setState({ [key]: id }),
+    }));
+  }
+  constructor(props) {
+    super(props);
+    this.state = { log: 'issues', bar: 'copy-2' };
+  }
+  renderVals() {
+    const span = 28;
+    const p = (m) => Math.round((m / span) * 1000) / 10;
+    const S = [
+      ['fetch_since_cursor', 'Zendesk API', [['fetch-1', 0, 1.2, 'ok', 'Attempt 1', '11:02:00 to 11:03:10', 'Fetched 4,212 tickets since the last cursor.']]],
+      ['write_raw_to_s3', 'Claim-check to S3', [['s3-1', 1.2, 2.5, 'ok', 'Attempt 1', '11:03:10 to 11:05:40', 'Wrote 3 Parquet files, 38 MB.']]],
+      ['copy_into_snowflake', 'COPY INTO raw table', [
+        ['copy-1', 3.7, 4, 'fail', 'Attempt 1 failed', '11:05:40 to 11:09:40', 'Timed out after 4 minutes waiting for the warehouse.'],
+        ['copy-2', 8.2, 4, 'fail', 'Attempt 2 failed', '11:10:10 to 11:14:10', 'Timed out again. Next retry waits 60 seconds.'],
+        ['copy-3', 13.2, 14, 'run', 'Attempt 3, running', '11:15:10 to now', 'Heartbeat 20 seconds ago. Warehouse resized to Medium.']]],
+      ['merge_into_raw', 'MERGE on ticket_id', []],
+      ['emit_lineage', 'OpenLineage to OpenMetadata', []],
+    ];
+    const F = { ok: '#14A06F', fail: '#E5483B', run: '#3B6BF0' };
+    let tip = { on: false, x: 0, top: 0, title: '', time: '', text: '' };
+    const steps = S.map(([name, sub, bars], si) => ({
+      name, sub: bars.length ? sub : sub + ' · waiting',
+      bars: bars.map(([id, s, d, k, title, time, text]) => {
+        const on = this.state.bar === id;
+        if (on) tip = { on: true, x: Math.min((s + d / 2) / span, 0.7), top: 22 + si * 46 + 40, title, time, text };
+        return { l: p(s), w: p(d), fill: F[k], ring: on ? '0 0 0 2px #FFFFFF, 0 0 0 4px #141938' : 'none', aria: name + ', ' + title + ', ' + time,
+          enter: () => this.setState({ bar: id }), leave: () => this.setState({ bar: null }) };
+      }),
+    }));
+    const E = [
+      ['11:02:00', 'Started', '#4A4F6E', 'Workflow started by schedule ingest_support_tickets_hourly', false],
+      ['11:03:10', 'Step done', '#0B6B4B', 'fetch_since_cursor fetched 4,212 tickets', false],
+      ['11:05:40', 'Step done', '#0B6B4B', 'write_raw_to_s3 wrote 3 files (38 MB)', false],
+      ['11:09:40', 'Retry', '#B42318', 'copy_into_snowflake timed out (attempt 1 of 5)', true],
+      ['11:14:10', 'Retry', '#B42318', 'copy_into_snowflake timed out (attempt 2 of 5)', true],
+      ['11:15:10', 'Note', '#8A5300', 'Warehouse WH_INGEST resized from Small to Medium for this run', true],
+    ];
+    const all = this.state.log === 'all';
+    return {
+      steps, tip,
+      logs: this.seg([['issues', 'Errors and retries'], ['all', 'All events']], this.state.log, 'log'),
+      events: E.filter((e) => all || e[4]).map(([t, kind, c, msg]) => ({ t, kind, c, msg })),
+    };
+  }
+}
+</script>
+</body>
+</html>

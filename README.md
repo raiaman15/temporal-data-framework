@@ -40,7 +40,7 @@ flowchart LR
 ## Repository layout
 
 - `docs/migration-plan.md`: the Dagster to Temporal migration plan (first user of the framework)
-- `design/canvas/`: current UI design from Claude design (9 screens, Dagster-inspired colours and layout, own brand)
+- `design/canvas/`: current UI design from Claude design (9 screens, navy and magenta colours, lean pages with detail on click and hover, own logo); the earlier Dagster-style design is in `design/archive/`
 - `design/mockup/`: first UI sketch from Claude design (3 screens), kept for reference
 - `ui/`: first coded prototype (Tailwind + plain JavaScript). It will be rebuilt on TailAdmin's free version (MIT) to match `design/canvas/`
 

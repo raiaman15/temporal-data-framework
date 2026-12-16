@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Migration from Dagster</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F8F9}
+a{color:#302B8D}a:hover{color:#4F43DD}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F7F8F9; font-family: Geist, Inter, system-ui, sans-serif; color: #030615">
+  <dc-import name="TopNav" active="migration" hint-size="100%,56px"></dc-import>
+  <main style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 24px 32px 48px; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <div style="display: flex; align-items: center; gap: 10px">
+        <h1 style="margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.02em">Migration from Dagster</h1>
+        <span style="font-size: 11px; font-weight: 500; color: #302B8D; background: #EDECFC; border-radius: 999px; padding: 3px 8px">Sample data</span>
+      </div>
+      <p style="margin: 0; font-size: 14px; color: #5B6679">60 pipelines move in four waves. Each one runs in shadow on Temporal, its output is compared with Dagster's, and then its Dagster job is switched off.</p>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch">
+      <section style="flex: 2 1 620px; min-width: 0; background: #FFFFFF; border: 1px solid #E1E3E8; border-radius: 12px; padding: 20px 22px; display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px">
+          <div style="display: flex; align-items: baseline; gap: 10px">
+            <span style="font-size: 40px; font-weight: 600; letter-spacing: -0.02em">18</span>
+            <span style="font-size: 15px; color: #3F485B">of 60 pipelines run on Temporal only</span>
+          </div>
+          <span style="font-size: 13px; color: #5B6679">Dagster switch-off: <span style="color: #7A4E0F; font-weight: 500">date not set</span></span>
+        </div>
+        <div role="img" aria-label="18 moved, 9 in shadow, 33 not started" style="display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: #F0F1F3">
+          <span style="width: 30%; background: #2ECC81"></span>
+          <span style="width: 15%; background: #4F43DD"></span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 24px; font-size: 13px; color: #3F485B">
+          <span style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #2ECC81"></span>Moved 18</span>
+          <span style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #4F43DD"></span>In shadow 9</span>
+          <span style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #C2C7D0"></span>Not started 33</span>
+        </div>
+      </section>
+
+      <section style="flex: 1 1 380px; min-width: 0; background: #030615; color: #FFFFFF; border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px">
+        <span style="font-size: 14px; font-weight: 600">Dagster features covered</span>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; font-size: 13px">
+          <sc-for list="{{ features }}" as="f" hint-placeholder-count="8">
+            <span style="display: flex; align-items: center; gap: 8px; color: #E1E3E8">
+              <span style="width: 8px; height: 8px; border-radius: 50%; background: {{ f.dot }}; flex: none"></span>
+              <span style="flex: 1; min-width: 0">{{ f.name }}</span>
+              <span style="font-size: 11px; color: {{ f.c }}">{{ f.state }}</span>
+            </span>
+          </sc-for>
+        </div>
+      </section>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px">
+      <sc-for list="{{ waves }}" as="w" hint-placeholder-count="4">
+        <button type="button" onClick="{{ w.pick }}" aria-pressed="{{ w.pressed }}" style="text-align: left; display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border-radius: 12px; border: 1px solid {{ w.border }}; background: {{ w.bg }}; font: inherit; color: #030615; cursor: pointer">
+          <span style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+            <span style="font-size: 12px; font-weight: 600; color: #5B6679">{{ w.tag }}</span>
+            <span style="font-size: 11px; font-weight: 500; color: {{ w.sc }}; background: {{ w.sbg }}; border-radius: 999px; padding: 2px 8px">{{ w.status }}</span>
+          </span>
+          <span style="font-size: 15px; font-weight: 600">{{ w.name }}</span>
+          <span style="display: flex; height: 6px; border-radius: 999px; overflow: hidden; background: #F0F1F3">
+            <span style="width: {{ w.movedPct }}%; background: #2ECC81"></span>
+            <span style="width: {{ w.shadowPct }}%; background: #4F43DD"></span>
+          </span>
+          <span style="font-size: 12px; color: #5B6679">{{ w.summary }}</span>
+        </button>
+      </sc-for>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+      <section style="flex: 999 1 640px; min-width: 0; background: #FFFFFF; border: 1px solid #E1E3E8; border-radius: 12px; overflow: hidden">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 18px; border-bottom: 1px solid #E1E3E8">
+          <span style="font-size: 14px; font-weight: 600">{{ listTitle }}</span>
+          <button type="button" onClick="{{ showAll }}" style="min-height: 32px; padding: 0 12px; border: 1px solid #C2C7D0; border-radius: 999px; background: #FFFFFF; color: #3F485B; font: inherit; font-size: 12px; cursor: pointer">Show all waves</button>
+        </div>
+        <div style="overflow-x: auto">
+          <div style="display: grid; grid-template-columns: minmax(0, 1fr) 80px 130px 150px 110px; gap: 12px; min-width: 760px; padding: 10px 18px; background: #F7F8F9; border-bottom: 1px solid #E1E3E8; font-size: 12px; color: #5B6679; font-weight: 500">
+            <span>Pipeline</span><span>Wave</span><span>Stage</span><span>Output match, 7 days</span><span>Dagster job</span>
+          </div>
+          <sc-for list="{{ rows }}" as="r" hint-placeholder-count="16">
+            <button type="button" onClick="{{ r.pick }}" aria-pressed="{{ r.pressed }}" style="display: grid; grid-template-columns: minmax(0, 1fr) 80px 130px 150px 110px; gap: 12px; min-width: 760px; width: 100%; align-items: center; padding: 10px 18px; border: none; border-bottom: 1px solid #F0F1F3; background: {{ r.bg }}; box-shadow: inset 3px 0 0 {{ r.bar }}; font: inherit; font-size: 13px; color: #030615; text-align: left; cursor: pointer">
+              <span style="font-family: 'Geist Mono', monospace; font-size: 12px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ r.name }}</span>
+              <span style="color: #3F485B">{{ r.wave }}</span>
+              <span><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: {{ r.sc }}; background: {{ r.sbg }}; border-radius: 999px; padding: 3px 9px"><span style="width: 6px; height: 6px; border-radius: 50%; background: {{ r.dot }}; display: inline-block"></span>{{ r.stage }}</span></span>
+              <span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: {{ r.mc }}">{{ r.match }}</span>
+              <span style="color: #3F485B">{{ r.job }}</span>
+            </button>
+          </sc-for>
+        </div>
+        <div style="padding: 10px 18px; font-size: 12px; color: #5B6679">{{ footer }}</div>
+      </section>
+
+      <aside style="flex: 1 1 340px; min-width: 0; background: #FFFFFF; border: 1px solid #E1E3E8; border-radius: 12px; overflow: hidden">
+        <div style="padding: 16px 18px; border-bottom: 1px solid #E1E3E8; display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 12px; color: #5B6679">{{ sel.waveLabel }}</span>
+          <span style="font-family: 'Geist Mono', monospace; font-size: 15px; font-weight: 500">{{ sel.name }}</span>
+          <span><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: {{ sel.sc }}; background: {{ sel.sbg }}; border-radius: 999px; padding: 3px 9px"><span style="width: 6px; height: 6px; border-radius: 50%; background: {{ sel.dot }}; display: inline-block"></span>{{ sel.stage }}</span></span>
+        </div>
+        <div style="padding: 16px 18px; display: flex; flex-direction: column; gap: 14px">
+          <span style="font-size: 12px; color: #5B6679">Steps to switch this pipeline over</span>
+          <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px">
+            <sc-for list="{{ sel.steps }}" as="s" hint-placeholder-count="5">
+              <li style="display: flex; align-items: flex-start; gap: 10px; font-size: 13px; line-height: 18px">
+                <span style="flex: none; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid {{ s.ring }}; background: {{ s.fill }}; display: flex; align-items: center; justify-content: center; margin-top: 0">
+                  <sc-if value="{{ s.done }}" hint-placeholder-val="{{ true }}">
+                    <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2 5.2 4.2 7.4 8 3" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </sc-if>
+                </span>
+                <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+                  <span style="color: {{ s.c }}; font-weight: 500">{{ s.label }}</span>
+                  <span style="font-size: 12px; color: #5B6679">{{ s.note }}</span>
+                </span>
+              </li>
+            </sc-for>
+          </ol>
+          <sc-if value="{{ sel.hasIssue }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; gap: 6px; padding: 12px; border-radius: 10px; background: #FFEDD1">
+              <span style="font-size: 12px; font-weight: 600; color: #7A4E0F">Output differs from Dagster</span>
+              <span style="font-size: 12px; line-height: 18px; color: #3F485B">{{ sel.issue }}</span>
+              <a href="Checks.dc.html" style="font-size: 12px; font-weight: 500">Open the failing check</a>
+            </div>
+          </sc-if>
+        </div>
+      </aside>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1240}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { wave: 0, pick: 'ingest_billing_invoices' };
+  }
+  renderVals() {
+    const S = {
+      moved: { stage: 'Moved', sc: '#1C7D56', sbg: '#EAFAF2', dot: '#2ECC81' },
+      shadow: { stage: 'In shadow', sc: '#302B8D', sbg: '#EDECFC', dot: '#4F43DD' },
+      todo: { stage: 'Not started', sc: '#3F485B', sbg: '#F0F1F3', dot: '#858FA1' },
+    };
+    const W = [
+      { id: 1, name: 'Pilot', total: 3, moved: 3, shadow: 0, status: 'Done', sc: '#1C7D56', sbg: '#EAFAF2' },
+      { id: 2, name: 'Hourly SaaS sources', total: 15, moved: 15, shadow: 0, status: 'Done', sc: '#1C7D56', sbg: '#EAFAF2' },
+      { id: 3, name: 'Billing and product', total: 18, moved: 0, shadow: 9, status: 'In progress', sc: '#302B8D', sbg: '#EDECFC' },
+      { id: 4, name: 'Remaining batch jobs', total: 24, moved: 0, shadow: 0, status: 'Planned', sc: '#3F485B', sbg: '#F0F1F3' },
+    ];
+    const P = [
+      ['ingest_crm_accounts', 1, 'moved', '100%'],
+      ['ingest_support_tickets', 1, 'moved', '100%'],
+      ['ingest_marketing_leads', 1, 'moved', '100%'],
+      ['ingest_web_sessions', 2, 'moved', '100%'],
+      ['ingest_product_events', 2, 'moved', '99.99%'],
+      ['ingest_email_campaigns', 2, 'moved', '100%'],
+      ['ingest_partner_referrals', 2, 'moved', '100%'],
+      ['ingest_billing_invoices', 3, 'shadow', '12 rows differ'],
+      ['ingest_payments', 3, 'shadow', '100%'],
+      ['ingest_usage_metering', 3, 'shadow', '100%'],
+      ['ingest_subscriptions', 3, 'todo', 'Not compared'],
+      ['ingest_refunds', 3, 'todo', 'Not compared'],
+      ['ingest_finance_ledger', 4, 'todo', 'Not compared'],
+      ['ingest_vendor_spend', 4, 'todo', 'Not compared'],
+      ['ingest_headcount_snapshot', 4, 'todo', 'Not compared'],
+      ['ingest_legacy_exports', 4, 'todo', 'Not compared'],
+    ];
+    const wave = this.state.wave;
+    const pick = this.state.pick;
+    const waves = W.map((w) => {
+      const on = wave === w.id;
+      const rest = w.total - w.moved - w.shadow;
+      const parts = [];
+      if (w.moved) parts.push(w.moved + ' moved');
+      if (w.shadow) parts.push(w.shadow + ' in shadow');
+      if (rest) parts.push(rest + ' not started');
+      return {
+        tag: 'Wave ' + w.id, name: w.name, status: w.status, sc: w.sc, sbg: w.sbg,
+        movedPct: Math.round((w.moved / w.total) * 100),
+        shadowPct: Math.round((w.shadow / w.total) * 100),
+        summary: w.total + ' pipelines: ' + parts.join(', '),
+        border: on ? '#4F43DD' : '#E1E3E8',
+        bg: on ? '#F6F5FE' : '#FFFFFF',
+        pressed: on ? 'true' : 'false',
+        pick: () => this.setState({ wave: on ? 0 : w.id }),
+      };
+    });
+    const shown = P.filter((p) => !wave || p[1] === wave);
+    const rows = shown.map(([name, w, k, match]) => ({
+      name, wave: 'Wave ' + w, match, ...S[k],
+      mc: match.indexOf('differ') >= 0 ? '#7F2A29' : match === 'Not compared' ? '#858FA1' : '#1C7D56',
+      job: k === 'moved' ? 'Switched off' : 'Still running',
+      bg: pick === name ? '#F6F5FE' : '#FFFFFF',
+      bar: pick === name ? '#4F43DD' : 'transparent',
+      pressed: pick === name ? 'true' : 'false',
+      pick: () => this.setState({ pick: name }),
+    }));
+    const cur = P.find((p) => p[0] === pick) || P[7];
+    const k = cur[2];
+    const issue = cur[3].indexOf('differ') >= 0;
+    const st = (label, done, note) => ({
+      label, note, done,
+      ring: done ? '#2ECC81' : '#C2C7D0', fill: done ? '#2ECC81' : '#FFFFFF', c: done ? '#030615' : '#3F485B',
+    });
+    const steps = [
+      st('Port to the framework', k !== 'todo', 'Asset definitions, checks and schedule in Python'),
+      st('Run in shadow for 7 days', k !== 'todo', 'Temporal writes to a shadow schema next to Dagster'),
+      st('Outputs match', k === 'moved', issue ? '12 of 41,880 rows differ' : k === 'moved' ? 'Row counts and checksums equal' : 'Compared daily'),
+      st('Point dbt at the Temporal tables', k === 'moved', 'Clean and semantic models read the new output'),
+      st('Switch off the Dagster job', k === 'moved', 'Kept paused for 14 days, then removed'),
+    ];
+    const total = wave ? W[wave - 1].total : 60;
+    const F = [
+      ['Assets and lineage', 'done'], ['Schedules', 'done'], ['Eager dbt runs', 'done'], ['Blocking checks', 'done'],
+      ['OpenMetadata lineage', 'done'], ['Partitions, backfills', 'wip'], ['Sensors', 'wip'], ['Dagster UI retired', 'todo'],
+    ];
+    const FS = { done: ['#2ECC81', 'Done', '#2ECC81'], wip: ['#FEA319', 'In progress', '#FEA319'], todo: ['#5B6679', 'Not yet', '#A4ACB9'] };
+    return {
+      waves,
+      rows,
+      features: F.map(([name, s]) => ({ name, dot: FS[s][0], state: FS[s][1], c: FS[s][2] })),
+      listTitle: wave ? 'Wave ' + wave + ': ' + W[wave - 1].name : 'All pipelines',
+      footer: 'Showing ' + rows.length + ' sample rows of ' + total + ' pipelines',
+      showAll: () => this.setState({ wave: 0 }),
+      sel: {
+        name: cur[0], waveLabel: 'Wave ' + cur[1] + ': ' + W[cur[1] - 1].name, ...S[k], steps,
+        hasIssue: issue,
+        issue: 'Temporal keeps refunds as negative amounts; the Dagster job dropped them. Decide whether refunds get their own model before this pipeline moves.',
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>
