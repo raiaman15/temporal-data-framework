@@ -18,9 +18,11 @@ Every screen uses the same five parts, so all screens have about the same amount
 
 Tables are replaced by list rows, and floating tooltips by a fixed line under the chart, grid or lineage that updates on hover, focus or tap. So everything works with touch.
 
-### Mobile
+### Desktop only, compact, with hero images
 
-Every screen has a mobile version (`Mobile<Screen>.dc.html`, 390 wide). It is the same screen with the `layout` prop set to `mobile`: a navy top bar with a menu button that opens the navigation, tighter spacing, the lineage view stacked, and side panels taking the full screen. In the coded UI this becomes one responsive page using CSS breakpoints, not separate pages.
+The UI is built for laptop screens (900 pixels wide and up). On a phone every page shows "Open on a laptop" instead (`MobileMain.dc.html` shows it); alerts still reach people in Slack and PagerDuty. Spacing and type are compact so more fits on a MacBook screen.
+
+Each page opens with a dark hero card: the title, one line of context and the main action on the left, and a background image on the right under a dark gradient so text stays readable. The images were generated with Gemini and live in `canvas/img/` (one per page; Settings and Migration reuse the Workers and Jobs images for now). In the canvas they are inlined as data URLs at build time. The coded UI should serve them as static files, lazy-loaded, and keep the gradient.
 
 The screens are responsive by CSS, so the `auto` layout already adapts to the window width:
 
@@ -57,9 +59,9 @@ Tested on Dec 16 in Chrome at 375, 390, 1440 and 1512 wide: no sideways scroll a
 | Admin | Migration | `Migration.dc.html` | 4 waves, or the pipelines in one wave with switch-over steps | All / Wave 1 to 4 |
 | | Sidebar, Top bar | `SideNav.dc.html`, `TopBar.dc.html` | Shared desktop components; the top bar has a "Temporal UI" link | |
 
-The top bar (and the mobile header) links to the standard Temporal UI, and side panels deep-link to the same run, schedule, task queue or worker deployment there. Actions that change something ask for a reason, which goes to the activity log. Features the Temporal server does not support yet are shown as off in Settings with the server setting they need. See "The local control app" in `docs/migration-plan.md` for the architecture and the research behind each screen.
+The top bar links to the standard Temporal UI, and side panels deep-link to the same run, schedule, task queue or worker deployment there. Actions that change something ask for a reason, which goes to the activity log. Features the Temporal server does not support yet are shown as off in Settings with the server setting they need. See "The local control app" in `docs/migration-plan.md` for the architecture and the research behind each screen.
 
-Detail screens (asset, run, internal job) show one sample each. `canvas.json` holds the board layout: desktop screens three to a row, mobile screens in one row below. These are Claude design canvas files and need the Claude design runtime to render. The earlier, denser version of this design is in the git history (commit `5eb5708`).
+Detail screens (asset, run, internal job) show one sample each. `canvas.json` holds the board layout: desktop screens three to a row, and the phone page below. These are Claude design canvas files and need the Claude design runtime to render. The earlier, denser version of this design is in the git history (commit `5eb5708`).
 View the live canvas here: [Temporal data framework UI mockup](https://claude.ai/artifact/HvMo74QQk8GpukmP74mYK3).
 
 ## Sample data model
