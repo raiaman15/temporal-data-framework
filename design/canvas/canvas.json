@@ -11,29 +11,39 @@
  "pages": [],
  "order": [
   "Main.dc.html",
+  "Runs.dc.html",
+  "RunDetail.dc.html",
+  "Deadlines.dc.html",
+  "Backfills.dc.html",
   "Assets.dc.html",
   "AssetDetail.dc.html",
   "Jobs.dc.html",
-  "Runs.dc.html",
-  "RunDetail.dc.html",
-  "Backfills.dc.html",
   "Checks.dc.html",
+  "Schedules.dc.html",
   "Automation.dc.html",
-  "Migration.dc.html",
+  "Workers.dc.html",
   "InternalJobs.dc.html",
   "InternalJobDetail.dc.html",
+  "Activity.dc.html",
+  "Settings.dc.html",
+  "Migration.dc.html",
   "MobileMain.dc.html",
+  "MobileRuns.dc.html",
+  "MobileRunDetail.dc.html",
+  "MobileDeadlines.dc.html",
+  "MobileBackfills.dc.html",
   "MobileAssets.dc.html",
   "MobileAssetDetail.dc.html",
   "MobileJobs.dc.html",
-  "MobileRuns.dc.html",
-  "MobileRunDetail.dc.html",
-  "MobileBackfills.dc.html",
   "MobileChecks.dc.html",
+  "MobileSchedules.dc.html",
   "MobileAutomation.dc.html",
-  "MobileMigration.dc.html",
+  "MobileWorkers.dc.html",
   "MobileInternalJobs.dc.html",
   "MobileInternalJobDetail.dc.html",
+  "MobileActivity.dc.html",
+  "MobileSettings.dc.html",
+  "MobileMigration.dc.html",
   "SideNav.dc.html",
   "TopBar.dc.html"
  ],
@@ -41,16 +51,16 @@
   "intro": {
    "x": 0,
    "y": -300,
-   "text": "Data UI for Temporal: one simple layout on every screen, desktop and mobile, navy and magenta look (sample data)",
+   "text": "Data UI for Temporal: 17 screens with one simple layout, desktop and mobile, navy and magenta look (sample data)",
    "kind": "title1",
-   "maxW": 5600
+   "maxW": 8000
   },
   "mobile": {
    "x": 0,
-   "y": 4180,
+   "y": 6360,
    "text": "Mobile, 390 wide: same screens, menu button opens the navigation",
    "kind": "title1",
-   "maxW": 5600
+   "maxW": 8000
   }
  },
  "boards": {
@@ -63,36 +73,9 @@
    "expand": "fill",
    "is_interactive": true
   },
-  "Assets.dc.html": {
-   "x": 1520,
-   "y": 0,
-   "w": 1440,
-   "h": 940,
-   "title": "Assets",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "AssetDetail.dc.html": {
-   "x": 3040,
-   "y": 0,
-   "w": 1440,
-   "h": 940,
-   "title": "Asset detail",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "Jobs.dc.html": {
-   "x": 0,
-   "y": 1060,
-   "w": 1440,
-   "h": 940,
-   "title": "Jobs",
-   "expand": "fill",
-   "is_interactive": true
-  },
   "Runs.dc.html": {
    "x": 1520,
-   "y": 1060,
+   "y": 0,
    "w": 1440,
    "h": 940,
    "title": "Runs",
@@ -101,24 +84,60 @@
   },
   "RunDetail.dc.html": {
    "x": 3040,
-   "y": 1060,
+   "y": 0,
    "w": 1440,
    "h": 940,
    "title": "Run detail",
    "expand": "fill",
    "is_interactive": true
   },
-  "Backfills.dc.html": {
+  "Deadlines.dc.html": {
    "x": 0,
-   "y": 2120,
+   "y": 1060,
+   "w": 1440,
+   "h": 940,
+   "title": "Deadlines",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Backfills.dc.html": {
+   "x": 1520,
+   "y": 1060,
    "w": 1440,
    "h": 940,
    "title": "Backfills",
    "expand": "fill",
    "is_interactive": true
   },
-  "Checks.dc.html": {
+  "Assets.dc.html": {
+   "x": 3040,
+   "y": 1060,
+   "w": 1440,
+   "h": 940,
+   "title": "Assets",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AssetDetail.dc.html": {
+   "x": 0,
+   "y": 2120,
+   "w": 1440,
+   "h": 940,
+   "title": "Asset detail",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Jobs.dc.html": {
    "x": 1520,
+   "y": 2120,
+   "w": 1440,
+   "h": 940,
+   "title": "Jobs",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Checks.dc.html": {
+   "x": 3040,
    "y": 2120,
    "w": 1440,
    "h": 940,
@@ -126,27 +145,36 @@
    "expand": "fill",
    "is_interactive": true
   },
+  "Schedules.dc.html": {
+   "x": 0,
+   "y": 3180,
+   "w": 1440,
+   "h": 940,
+   "title": "Schedules",
+   "expand": "fill",
+   "is_interactive": true
+  },
   "Automation.dc.html": {
-   "x": 3040,
-   "y": 2120,
+   "x": 1520,
+   "y": 3180,
    "w": 1440,
    "h": 940,
    "title": "Automation",
    "expand": "fill",
    "is_interactive": true
   },
-  "Migration.dc.html": {
-   "x": 0,
+  "Workers.dc.html": {
+   "x": 3040,
    "y": 3180,
    "w": 1440,
    "h": 940,
-   "title": "Migration from Dagster",
+   "title": "Workers",
    "expand": "fill",
    "is_interactive": true
   },
   "InternalJobs.dc.html": {
-   "x": 1520,
-   "y": 3180,
+   "x": 0,
+   "y": 4240,
    "w": 1440,
    "h": 940,
    "title": "Internal jobs",
@@ -154,53 +182,53 @@
    "is_interactive": true
   },
   "InternalJobDetail.dc.html": {
-   "x": 3040,
-   "y": 3180,
+   "x": 1520,
+   "y": 4240,
    "w": 1440,
    "h": 940,
    "title": "Internal job: Snowflake key-pair rotation",
    "expand": "fill",
    "is_interactive": true
   },
+  "Activity.dc.html": {
+   "x": 3040,
+   "y": 4240,
+   "w": 1440,
+   "h": 940,
+   "title": "Activity",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Settings.dc.html": {
+   "x": 0,
+   "y": 5300,
+   "w": 1440,
+   "h": 940,
+   "title": "Settings",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Migration.dc.html": {
+   "x": 1520,
+   "y": 5300,
+   "w": 1440,
+   "h": 940,
+   "title": "Migration from Dagster",
+   "expand": "fill",
+   "is_interactive": true
+  },
   "MobileMain.dc.html": {
    "x": 0,
-   "y": 4440,
+   "y": 6620,
    "w": 390,
    "h": 900,
    "title": "Overview (mobile)",
    "expand": "fill",
    "is_interactive": true
   },
-  "MobileAssets.dc.html": {
-   "x": 470,
-   "y": 4440,
-   "w": 390,
-   "h": 900,
-   "title": "Assets (mobile)",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "MobileAssetDetail.dc.html": {
-   "x": 940,
-   "y": 4440,
-   "w": 390,
-   "h": 900,
-   "title": "Asset detail (mobile)",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "MobileJobs.dc.html": {
-   "x": 1410,
-   "y": 4440,
-   "w": 390,
-   "h": 900,
-   "title": "Jobs (mobile)",
-   "expand": "fill",
-   "is_interactive": true
-  },
   "MobileRuns.dc.html": {
-   "x": 1880,
-   "y": 4440,
+   "x": 470,
+   "y": 6620,
    "w": 390,
    "h": 900,
    "title": "Runs (mobile)",
@@ -208,53 +236,98 @@
    "is_interactive": true
   },
   "MobileRunDetail.dc.html": {
-   "x": 2350,
-   "y": 4440,
+   "x": 940,
+   "y": 6620,
    "w": 390,
    "h": 900,
    "title": "Run detail (mobile)",
    "expand": "fill",
    "is_interactive": true
   },
+  "MobileDeadlines.dc.html": {
+   "x": 1410,
+   "y": 6620,
+   "w": 390,
+   "h": 900,
+   "title": "Deadlines (mobile)",
+   "expand": "fill",
+   "is_interactive": true
+  },
   "MobileBackfills.dc.html": {
-   "x": 2820,
-   "y": 4440,
+   "x": 1880,
+   "y": 6620,
    "w": 390,
    "h": 900,
    "title": "Backfills (mobile)",
    "expand": "fill",
    "is_interactive": true
   },
-  "MobileChecks.dc.html": {
+  "MobileAssets.dc.html": {
+   "x": 2350,
+   "y": 6620,
+   "w": 390,
+   "h": 900,
+   "title": "Assets (mobile)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MobileAssetDetail.dc.html": {
+   "x": 2820,
+   "y": 6620,
+   "w": 390,
+   "h": 900,
+   "title": "Asset detail (mobile)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MobileJobs.dc.html": {
    "x": 3290,
-   "y": 4440,
+   "y": 6620,
+   "w": 390,
+   "h": 900,
+   "title": "Jobs (mobile)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MobileChecks.dc.html": {
+   "x": 3760,
+   "y": 6620,
    "w": 390,
    "h": 900,
    "title": "Checks (mobile)",
    "expand": "fill",
    "is_interactive": true
   },
+  "MobileSchedules.dc.html": {
+   "x": 4230,
+   "y": 6620,
+   "w": 390,
+   "h": 900,
+   "title": "Schedules (mobile)",
+   "expand": "fill",
+   "is_interactive": true
+  },
   "MobileAutomation.dc.html": {
-   "x": 3760,
-   "y": 4440,
+   "x": 4700,
+   "y": 6620,
    "w": 390,
    "h": 900,
    "title": "Automation (mobile)",
    "expand": "fill",
    "is_interactive": true
   },
-  "MobileMigration.dc.html": {
-   "x": 4230,
-   "y": 4440,
+  "MobileWorkers.dc.html": {
+   "x": 5170,
+   "y": 6620,
    "w": 390,
    "h": 900,
-   "title": "Migration from Dagster (mobile)",
+   "title": "Workers (mobile)",
    "expand": "fill",
    "is_interactive": true
   },
   "MobileInternalJobs.dc.html": {
-   "x": 4700,
-   "y": 4440,
+   "x": 5640,
+   "y": 6620,
    "w": 390,
    "h": 900,
    "title": "Internal jobs (mobile)",
@@ -262,27 +335,58 @@
    "is_interactive": true
   },
   "MobileInternalJobDetail.dc.html": {
-   "x": 5170,
-   "y": 4440,
+   "x": 6110,
+   "y": 6620,
    "w": 390,
    "h": 900,
    "title": "Internal job: Snowflake key-pair rotation (mobile)",
    "expand": "fill",
    "is_interactive": true
   },
+  "MobileActivity.dc.html": {
+   "x": 6580,
+   "y": 6620,
+   "w": 390,
+   "h": 900,
+   "title": "Activity (mobile)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MobileSettings.dc.html": {
+   "x": 7050,
+   "y": 6620,
+   "w": 390,
+   "h": 900,
+   "title": "Settings (mobile)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MobileMigration.dc.html": {
+   "x": 7520,
+   "y": 6620,
+   "w": 390,
+   "h": 900,
+   "title": "Migration from Dagster (mobile)",
+   "expand": "fill",
+   "is_interactive": true
+  },
   "SideNav.dc.html": {
    "x": 0,
-   "y": 5460,
+   "y": 7640,
    "w": 232,
-   "h": 900,
-   "title": "Sidebar (component)"
+   "h": 940,
+   "title": "Sidebar (component)",
+   "expand": "fill",
+   "is_interactive": true
   },
   "TopBar.dc.html": {
    "x": 312,
-   "y": 5460,
+   "y": 7640,
    "w": 1208,
    "h": 64,
-   "title": "Top bar (component)"
+   "title": "Top bar (component)",
+   "expand": "fill",
+   "is_interactive": true
   }
  },
  "designSystems": []
