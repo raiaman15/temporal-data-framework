@@ -40,15 +40,16 @@ flowchart LR
 ## Repository layout
 
 - `docs/migration-plan.md`: the Dagster to Temporal migration plan (first user of the framework)
-- `ui/`: clickable prototype of the data UI (9 screens, Tailwind + plain JavaScript)
+- `design/canvas/`: current UI design from Claude design (9 screens, Dagster-inspired colours and layout, own brand)
 - `design/mockup/`: first UI sketch from Claude design (3 screens), kept for reference
+- `ui/`: first coded prototype (Tailwind + plain JavaScript). It will be rebuilt on TailAdmin's free version (MIT) to match `design/canvas/`
 
 ## Links
 
 - Plan, live version: [Dagster to Temporal migration plan](https://claude.ai/artifact/YDc6RWDvL6ATRsVD2KLQLB)
-- UI prototype, live version: [Temporal data framework UI prototype](https://claude.ai/artifact/9ebh1xuZvpA1hJGu6rWksW)
-- First UI sketch: [Temporal data framework UI mockup](https://claude.ai/artifact/HvMo74QQk8GpukmP74mYK3)
+- UI design, live version: [Temporal data framework UI mockup](https://claude.ai/artifact/HvMo74QQk8GpukmP74mYK3) (current design)
+- First coded prototype: [Temporal data framework UI prototype](https://claude.ai/artifact/9ebh1xuZvpA1hJGu6rWksW) (to be replaced)
 
 ## Status
 
-Planning and design. A clickable UI prototype is in `ui/`; no framework code yet.
+Planning and design. The current UI design is in `design/canvas/`; next is rebuilding `ui/` on TailAdmin free (MIT) to match it. No framework code yet.

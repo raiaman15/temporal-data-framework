@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Backfills</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F8F9}
+a{color:#302B8D}a:hover{color:#4F43DD}
+.bt{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:13px}
+.bt th{font-weight:500;font-size:12px;color:#5B6679;text-align:left;padding:10px 14px;background:#F7F8F9;border-bottom:1px solid #E1E3E8}
+.bt td{padding:12px 14px;border-bottom:1px solid #F0F1F3;color:#030615;vertical-align:middle}
+.bt tbody tr:last-child td{border-bottom:none}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F7F8F9; font-family: Geist, Inter, system-ui, sans-serif; color: #030615">
+  <dc-import name="TopNav" active="backfills" hint-size="100%,56px"></dc-import>
+  <main style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 24px 32px 48px; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <div style="display: flex; align-items: center; gap: 10px">
+        <h1 style="margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.02em">Backfills</h1>
+        <span style="font-size: 11px; font-weight: 500; color: #302B8D; background: #EDECFC; border-radius: 999px; padding: 3px 8px">Sample data</span>
+      </div>
+      <p style="margin: 0; font-size: 14px; color: #5B6679">A backfill is one parent workflow that runs a child workflow per partition, with its own priority and concurrency limit.</p>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+      <div style="flex: 999 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+        <section style="background: #FFFFFF; border: 1px solid #E1E3E8; border-radius: 12px; overflow: hidden">
+          <div style="padding: 14px 18px; border-bottom: 1px solid #E1E3E8"><h2 style="margin: 0; font-size: 15px; font-weight: 600">Recent backfills</h2></div>
+          <div style="overflow-x: auto">
+            <table class="bt" style="width: 100%; min-width: 760px">
+              <thead>
+                <tr>
+                  <th scope="col" style="width: 11%">Backfill</th>
+                  <th scope="col" style="width: 22%">Assets</th>
+                  <th scope="col" style="width: 13%">Partitions</th>
+                  <th scope="col" style="width: 22%">Progress</th>
+                  <th scope="col" style="width: 14%">Status</th>
+                  <th scope="col" style="width: 18%">Started</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span style="font-family: 'Geist Mono', monospace; font-size: 12px; font-weight: 500">bf-1042</span></td>
+                  <td style="font-family: 'Geist Mono', monospace; font-size: 12px">sem_customer_360</td>
+                  <td>90 daily</td>
+                  <td><span style="display: flex; align-items: center; gap: 10px"><span style="flex: 1; display: flex; height: 8px; border-radius: 999px; overflow: hidden; background: #E1E3E8"><span style="display: block; width: 41%; background: #2ECC81"></span><span style="display: block; width: 4%; background: #4F43DD"></span><span style="display: block; width: 2%; background: #C72A1C"></span></span><span style="font-size: 12px; color: #3F485B">41%</span></span></td>
+                  <td><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: #302B8D; background: #EDECFC; border-radius: 999px; padding: 3px 9px"><span style="width: 6px; height: 6px; border-radius: 50%; background: #4F43DD; display: inline-block"></span>Running</span></td>
+                  <td>Today 06:00 by Aman</td>
+                </tr>
+                <tr>
+                  <td><span style="font-family: 'Geist Mono', monospace; font-size: 12px; font-weight: 500">bf-1041</span></td>
+                  <td style="font-family: 'Geist Mono', monospace; font-size: 12px">clean_product_events +1</td>
+                  <td>30 daily</td>
+                  <td><span style="display: flex; align-items: center; gap: 10px"><span style="flex: 1; display: flex; height: 8px; border-radius: 999px; overflow: hidden; background: #E1E3E8"><span style="display: block; width: 100%; background: #2ECC81"></span></span><span style="font-size: 12px; color: #3F485B">100%</span></span></td>
+                  <td><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: #1C7D56; background: #EAFAF2; border-radius: 999px; padding: 3px 9px"><span style="width: 6px; height: 6px; border-radius: 50%; background: #2ECC81; display: inline-block"></span>Completed</span></td>
+                  <td>Dec 15, 14:20</td>
+                </tr>
+                <tr>
+                  <td><span style="font-family: 'Geist Mono', monospace; font-size: 12px; font-weight: 500">bf-1040</span></td>
+                  <td style="font-family: 'Geist Mono', monospace; font-size: 12px">src_web_sessions</td>
+                  <td>14 daily</td>
+                  <td><span style="display: flex; align-items: center; gap: 10px"><span style="flex: 1; display: flex; height: 8px; border-radius: 999px; overflow: hidden; background: #E1E3E8"><span style="display: block; width: 64%; background: #2ECC81"></span><span style="display: block; width: 7%; background: #C72A1C"></span></span><span style="font-size: 12px; color: #3F485B">71%</span></span></td>
+                  <td><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: #3F485B; background: #F0F1F3; border-radius: 999px; padding: 3px 9px"><span style="width: 6px; height: 6px; border-radius: 50%; background: #858FA1; display: inline-block"></span>Canceled</span></td>
+                  <td>Dec 14, 09:05</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section style="background: #FFFFFF; border: 1px solid #E1E3E8; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 14px">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+            <div style="display: flex; flex-direction: column; gap: 4px">
+              <h2 style="margin: 0; font-size: 15px; font-weight: 600">bf-1042 partitions</h2>
+              <span style="font-size: 13px; color: #5B6679">37 done, 4 running, 2 failed, 47 queued. Priority 4, 4 at a time.</span>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px">
+              <button type="button" style="min-height: 36px; padding: 0 12px; border: 1px solid #C2C7D0; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: 13px; font-weight: 500; color: #030615; cursor: pointer">Retry 2 failed</button>
+              <button type="button" style="min-height: 36px; padding: 0 12px; border: 1px solid #C2C7D0; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: 13px; font-weight: 500; color: #030615; cursor: pointer">Pause</button>
+              <button type="button" style="min-height: 36px; padding: 0 12px; border: 1px solid #E8B3AE; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: 13px; font-weight: 500; color: #7F2A29; cursor: pointer">Cancel</button>
+            </div>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(45, minmax(0, 1fr)); gap: 3px">
+            <sc-for list="{{ bfParts }}" as="p" hint-placeholder-count="90"><span title="{{ p.tip }}" style="height: 22px; border-radius: 3px; background: {{ p.fill }}; display: block"></span></sc-for>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 11px; font-family: 'Geist Mono', monospace; color: #5B6679"><span>2026-09-18</span><span>2026-12-16</span></div>
+        </section>
+      </div>
+
+      <section aria-label="Launch a backfill" style="flex: 1 1 380px; min-width: 0; background: #FFFFFF; border: 1px solid #E1E3E8; border-radius: 12px; overflow: hidden">
+        <div style="padding: 16px 18px; border-bottom: 1px solid #E1E3E8; background: #030615; color: #FFFFFF; display: flex; flex-direction: column; gap: 4px">
+          <h2 style="margin: 0; font-size: 16px; font-weight: 600">Launch a backfill</h2>
+          <span style="font-size: 13px; color: #C2C7D0">Runs on backfill-workers so scheduled runs keep their capacity.</span>
+        </div>
+        <div style="padding: 18px; display: flex; flex-direction: column; gap: 18px">
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <label for="bf-asset" style="font-size: 13px; font-weight: 500">Assets</label>
+            <select id="bf-asset" style="min-height: 40px; padding: 0 10px; border: 1px solid #C2C7D0; border-radius: 8px; font: inherit; font-size: 13px; background: #FFFFFF; color: #030615">
+              <option>sem_customer_360</option>
+              <option>sem_revenue_daily</option>
+              <option>clean_billing_invoices</option>
+            </select>
+            <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #3F485B; min-height: 32px"><input type="checkbox" checked style="width: 16px; height: 16px; accent-color: #4F43DD">Include downstream assets (0)</label>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <span style="font-size: 13px; font-weight: 500">Partitions</span>
+            <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+              <sc-for list="{{ ranges }}" as="r" hint-placeholder-count="4">
+                <button type="button" onClick="{{ r.pick }}" style="min-height: 40px; border-radius: 8px; border: 1px solid {{ r.border }}; background: {{ r.bg }}; color: {{ r.c }}; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer">{{ r.label }}</button>
+              </sc-for>
+            </div>
+            <span style="font-size: 12px; color: #5B6679">{{ rangeText }}</span>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <span style="font-size: 13px; font-weight: 500">Temporal priority</span>
+            <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: 1px solid #C2C7D0; border-radius: 8px; overflow: hidden">
+              <sc-for list="{{ prios }}" as="p" hint-placeholder-count="5">
+                <button type="button" onClick="{{ p.pick }}" style="min-height: 40px; border: none; border-left: 1px solid #E1E3E8; background: {{ p.bg }}; color: {{ p.c }}; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer">{{ p.label }}</button>
+              </sc-for>
+            </div>
+            <span style="font-size: 12px; color: #5B6679">1 runs first. Scheduled ingestion uses 2, so 4 keeps backfills behind it.</span>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <span style="font-size: 13px; font-weight: 500">Partitions at a time</span>
+            <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+              <sc-for list="{{ concs }}" as="k" hint-placeholder-count="4">
+                <button type="button" onClick="{{ k.pick }}" style="min-height: 40px; border-radius: 8px; border: 1px solid {{ k.border }}; background: {{ k.bg }}; color: {{ k.c }}; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer">{{ k.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+
+          <label style="display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: #3F485B"><input type="checkbox" checked style="width: 16px; height: 16px; margin-top: 1px; accent-color: #4F43DD">Stop a partition when a blocking check fails</label>
+
+          <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 14px; background: #F6F6FD; border: 1px solid #DCD9F8; border-radius: 10px">
+            <span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 11px; color: #5B6679">Child workflows</span><span style="font-size: 18px; font-weight: 600">{{ est.count }}</span></span>
+            <span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 11px; color: #5B6679">Waves</span><span style="font-size: 18px; font-weight: 600">{{ est.waves }}</span></span>
+            <span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 11px; color: #5B6679">Est. time</span><span style="font-size: 18px; font-weight: 600">{{ est.time }}</span></span>
+          </div>
+
+          <button type="button" style="min-height: 44px; border: none; border-radius: 8px; background: #4F43DD; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Launch backfill of {{ est.count }} partitions</button>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1060}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { range: 1, prio: 4, conc: 4 };
+  }
+  renderVals() {
+    const bfParts = [];
+    for (let i = 0; i < 90; i++) {
+      let fill = '#E1E3E8';
+      let tip = 'Queued';
+      if (i < 39) { fill = '#2ECC81'; tip = 'Done'; }
+      else if (i < 43) { fill = '#4F43DD'; tip = 'Running'; }
+      if (i === 12 || i === 29) { fill = '#C72A1C'; tip = 'Failed: blocking check'; }
+      bfParts.push({ fill, tip });
+    }
+    const opts = [
+      { label: '7 days', n: 7, text: 'Dec 10 to Dec 16, 7 partitions' },
+      { label: '30 days', n: 30, text: 'Nov 17 to Dec 16, 30 partitions' },
+      { label: '90 days', n: 90, text: 'Sep 18 to Dec 16, 90 partitions' },
+      { label: 'Missing', n: 47, text: 'Only partitions never materialized, 47 partitions' },
+    ];
+    const pick = (on) => (on ? { border: '#4F43DD', bg: '#EDECFC', c: '#302B8D' } : { border: '#C2C7D0', bg: '#FFFFFF', c: '#3F485B' });
+    const ranges = opts.map((o, k) => ({ label: o.label, ...pick(this.state.range === k), pick: () => this.setState({ range: k }) }));
+    const prios = [1, 2, 3, 4, 5].map((p) => ({
+      label: String(p),
+      bg: this.state.prio === p ? '#030615' : '#FFFFFF',
+      c: this.state.prio === p ? '#FFFFFF' : '#3F485B',
+      pick: () => this.setState({ prio: p }),
+    }));
+    const concs = [1, 2, 4, 8].map((k) => ({ label: String(k), ...pick(this.state.conc === k), pick: () => this.setState({ conc: k }) }));
+    const n = opts[this.state.range].n;
+    const waves = Math.ceil(n / this.state.conc);
+    const mins = waves * 4;
+    const time = mins >= 60 ? Math.floor(mins / 60) + 'h ' + (mins % 60) + 'm' : mins + 'm';
+    return {
+      bfParts,
+      ranges,
+      prios,
+      concs,
+      rangeText: opts[this.state.range].text,
+      est: { count: n, waves, time },
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Asset catalog</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F8F9}
+a{color:#302B8D}a:hover{color:#4F43DD}
+.ct{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:13px}
+.ct th{font-weight:500;font-size:12px;color:#5B6679;text-align:left;padding:10px 14px;background:#F7F8F9;border-bottom:1px solid #E1E3E8}
+.ct td{padding:11px 14px;border-bottom:1px solid #F0F1F3;color:#030615;vertical-align:middle}
+.ct tbody tr:last-child td{border-bottom:none}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F7F8F9; font-family: Geist, Inter, system-ui, sans-serif; color: #030615">
+  <dc-import name="TopNav" active="assets" hint-size="100%,56px"></dc-import>
+  <main style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 24px 32px 48px; display: flex; flex-direction: column; gap: 20px">
+
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <span style="font-size: 13px; color: #5B6679">Assets <span style="color: #A4ACB9">/</span> Catalog</span>
+        <div style="display: flex; align-items: center; gap: 10px">
+          <h1 style="margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.02em">Asset catalog</h1>
+          <span style="font-size: 11px; font-weight: 500; color: #302B8D; background: #EDECFC; border-radius: 999px; padding: 3px 8px">Sample data</span>
+        </div>
+        <p style="margin: 0; font-size: 14px; color: #5B6679">15 assets: 8 fresh, 4 late or held back, 2 failed, 1 running.</p>
+      </div>
+      <div style="display: flex; border: 1px solid #C2C7D0; border-radius: 8px; padding: 2px; background: #FFFFFF">
+        <a href="AssetGraph.dc.html" style="display: flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 6px; color: #3F485B; font-size: 13px; font-weight: 500; text-decoration: none">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3F485B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="2.5"></circle><circle cx="5" cy="18" r="2.5"></circle><circle cx="19" cy="12" r="2.5"></circle><path d="M7.5 6c5 0 5 6 9 6M7.5 18c5 0 5-6 9-6"></path></svg>
+          Graph
+        </a>
+        <span style="display: flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 6px; background: #030615; color: #FFFFFF; font-size: 13px; font-weight: 500">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.5M4 12h.5M4 18h.5"></path></svg>
+          List
+        </span>
+      </div>
+    </div>
+
+    <section style="background: #FFFFFF; border: 1px solid #E1E3E8; border-radius: 12px; overflow: hidden">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px 12px; border-bottom: 1px solid #E1E3E8">
+        <label for="cat-search" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search assets</label>
+        <input id="cat-search" type="search" placeholder="Search by name, owner, kind or table" style="flex: 1 1 300px; min-width: 0; min-height: 36px; box-sizing: border-box; padding: 0 12px; border: 1px solid #C2C7D0; border-radius: 8px; font: inherit; font-size: 13px; color: #030615">
+        <span style="display: flex; flex-wrap: wrap; gap: 6px">
+          <span style="display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 999px; background: #030615; color: #FFFFFF; font-size: 12px; font-weight: 500">All groups</span>
+          <span style="display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid #C2C7D0; color: #3F485B; font-size: 12px">sources</span>
+          <span style="display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid #C2C7D0; color: #3F485B; font-size: 12px">clean</span>
+          <span style="display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid #C2C7D0; color: #3F485B; font-size: 12px">semantic</span>
+          <span style="display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 999px; border: 1px dashed #A4ACB9; color: #3F485B; font-size: 12px">+ Status</span>
+          <span style="display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 999px; border: 1px dashed #A4ACB9; color: #3F485B; font-size: 12px">+ Owner</span>
+        </span>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 8px 14px; background: #EDECFC; border-bottom: 1px solid #DCD9F8; font-size: 13px; color: #302B8D">
+        <span style="font-weight: 600">2 selected</span>
+        <a href="Backfill.dc.html" style="display: flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 6px; background: #4F43DD; color: #FFFFFF; font-size: 13px; font-weight: 500; text-decoration: none">Materialize</a>
+        <a href="Backfill.dc.html" style="display: flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 6px; background: #FFFFFF; border: 1px solid #B9B4F1; color: #302B8D; font-size: 13px; font-weight: 500; text-decoration: none">Launch backfill</a>
+        <a href="Checks.dc.html" style="display: flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 6px; color: #302B8D; font-size: 13px; font-weight: 500">Run checks</a>
+      </div>
+      <div style="overflow-x: auto">
+        <table class="ct" style="width: 100%; min-width: 1040px">
+          <thead>
+            <tr>
+              <th scope="col" style="width: 4%"><br></th>
+              <th scope="col" style="width: 22%">Asset</th>
+              <th scope="col" style="width: 9%">Group</th>
+              <th scope="col" style="width: 10%">Kind</th>
+              <th scope="col" style="width: 17%">Status</th>
+              <th scope="col" style="width: 11%">Materialized</th>
+              <th scope="col" style="width: 9%">Freshness</th>
+              <th scope="col" style="width: 7%">Checks</th>
+              <th scope="col" style="width: 11%">Owner</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><input type="checkbox" aria-label="Select src_crm_accounts" style="width: 16px; height: 16px; accent-color: #4F43DD"></td>
+              <td><a href="AssetDetail.dc.html" style="font-family: 'Geist Mono', monospace; font-size: 12.5px; font-weight: 500; text-decoration: none">src_crm_accounts</a></td>
+              <td>sources</td>
+              <td>Salesforce</td>
+              <td><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: #1C7D56; background: #EAFAF2; border-radius: 999px; padding: 3px 9px; white-space: nowrap"><span style="width: 6px; height: 6px; border-radius: 50%; background: #2ECC81; display: inline-block"></span>Fresh</span></td>
+              <td style="font-family: 'Geist Mono', monospace; font-size: 12px">11:04</td>
+              <td>1h</td>
+              <td style="color: #1C7D56; font-weight: 500">2/2</td>
+              <td>ingest</td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" aria-label="Select src_billing_invoices" style="width: 16px; height: 16px; accent-color: #4F43DD"></td>
+              <td><a href="AssetDetail.dc.html" style="font-family: 'Geist Mono', monospace; font-size: 12.5px; font-weight: 500; text-decoration: none">src_billing_invoices</a></td>
+              <td>sources</td>
+              <td>Stripe</td>
+              <td><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: #1C7D56; background: #EAFAF2; border-radius: 999px; padding: 3px 9px; white-space: nowrap"><span style="width: 6px; height: 6px; border-radius: 50%; background: #2ECC81; display: inline-block"></span>Fresh</span></td>
+              <td style="font-family: 'Geist Mono', monospace; font-size: 12px">10:09</td>
+              <td>2h</td>
+              <td style="color: #1C7D56; font-weight: 500">2/2</td>
+              <td>ingest</td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" aria-label="Select src_support_tickets" style="width: 16px; height: 16px; accent-color: #4F43DD"></td>
+              <td><a href="AssetDetail.dc.html" style="font-family: 'Geist Mono', monospace; font-size: 12.5px; font-weight: 500; text-decoration: none">src_support_tickets</a></td>
+              <td>sources</td>
+              <td>Zendesk</td>
+              <td><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: #7F2A29; background: #FAECEB; border-radius: 999px; padding: 3px 9px; white-space: nowrap"><span style="width: 6px; height: 6px; border-radius: 50%; background: #C72A1C; display: inline-block"></span>Failed, retrying</span></td>
+              <td style="font-family: 'Geist Mono', monospace; font-size: 12px">10:01</td>
+              <td>1h</td>
+              <td style="color: #1C7D56; font-weight: 500">1/1</td>
+              <td>ingest</td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" aria-label="Select src_marketing_leads" style="width: 16px; height: 16px; accent-color: #4F43DD"></td>
+              <td><a href="AssetDetail.dc.html" style="font-family: 'Geist Mono', monospace; font-size: 12.5px; font-weight: 500; text-decoration: none">src_marketing_leads</a></td>
+              <td>sources</td>
+              <td>HubSpot</td>
+              <td><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: #1C7D56; background: #EAFAF2; border-radius: 999px; padding: 3px 9px; white-space: nowrap"><span style="width: 6px; height: 6px; border-radius: 50%; background: #2ECC81; display: inline-block"></span>Fresh</span></td>
+              <td style="font-family: 'Geist Mono', monospace; font-size: 12px">08:14</td>
+              <td>4h</td>
+              <td style="color: #1C7D56; font-weight: 500">1/1</td>
+              <td>ingest</td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" aria-label="Select src_web_sessions" style="width: 16px; height: 16px; accent-color: #4F43DD"></td>
+              <td><a href="AssetDetail.dc.html" style="font-family: 'Geist Mono', monospace; font-size: 12.5px; font-weight: 500; text-decoration: none">src_web_sessions</a></td>
+              <td>sources</td>
+              <td>S3 export</td>
+              <td><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: #7A4E0F; background: #FFEDD1; border-radius: 999px; padding: 3px 9px; white-space: nowrap"><span style="width: 6px; height: 6px; border-radius: 50%; background: #FEA319; display: inline-block"></span>Late by 2h</span></td>
+              <td style="font-family: 'Geist Mono', monospace; font-size: 12px">06:12</td>
+              <td>3h</td>
+              <td style="color: #1C7D56; font-weight: 500">1/1</td>
+              <td>ingest</td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" aria-label="Select src_product_events" style="width: 16px; height: 16px; accent-color: #4F43DD"></td>
+              <td><a href="AssetDetail.dc.html" style="font-family: 'Geist Mono', monospace; font-size: 12.5px; font-weight: 500; text-decoration: none">src_product_events</a></td>
+              <td>sources</td>
+              <td>Kafka</td>
+              <td><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: #1C7D56; background: #EAFAF2; border-radius: 999px; padding: 3px 9px; white-space: nowrap"><span style="width: 6px; height: 6px; border-radius: 50%; background: #2ECC81; display: inline-block"></span>Fresh</span></td>
+              <td style="font-family: 'Geist Mono', monospace; font-size: 12px">11:22</td>
+              <td>1h</td>
+              <td style="color: #1C7D56; font-weight: 500">2/2</td>
+              <td>ingest</td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" aria-label="Select clean_crm_accounts" style="width: 16px; height: 16px; accent-color: #4F43DD"></td>
+              <td><a href="AssetDetail.dc.html" style="font-family: 'Geist Mono', monospace; font-size: 12.5px; font-weight: 500; text-decoration: none">clean_crm_accounts</a></td>
+              <td>clean</td>
+              <td>dbt</td>
+              <td><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: #1C7D56; background: #EAFAF2; border-radius: 999px; padding: 3px 9px; white-space: nowrap"><span style="width: 6px; height: 6px; border-radius: 50%; background: #2ECC81; display: inline-block"></span>Fresh</span></td>
+              <td style="font-family: 'Geist Mono', monospace; font-size: 12px">11:09</td>
+              <td>eager</td>
+              <td style="color: #1C7D56; font-weight: 500">3/3</td>
+              <td>data-platform</td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" aria-label="Select clean_billing_invoices" checked style="width: 16px; height: 16px; accent-color: #4F43DD"></td>
+              <td><a href="AssetDetail.dc.html" style="font-family: 'Geist Mono', monospace; font-size: 12.5px; font-weight: 500; text-decoration: none">clean_billing_invoices</a></td>
+              <td>clean</td>
+              <td>dbt</td>
+              <td><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: #7F2A29; background: #FAECEB; border-radius: 999px; padding: 3px 9px; white-space: nowrap"><span style="width: 6px; height: 6px; border-radius: 50%; background: #C72A1C; display: inline-block"></span>Check failed</span></td>
+              <td style="font-family: 'Geist Mono', monospace; font-size: 12px">10:18</td>
+              <td>eager</td>
+              <td style="color: #7F2A29; font-weight: 500">2/3</td>
+              <td>data-platform</td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" aria-label="Select clean_support_tickets" style="width: 16px; height: 16px; accent-color: #4F43DD"></td>
+              <td><a href="AssetDetail.dc.html" style="font-family: 'Geist Mono', monospace; font-size: 12.5px; font-weight: 500; text-decoration: none">clean_support_tickets</a></td>
+              <td>clean</td>
+              <td>dbt</td>
+              <td><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: #3F485B; background: #F0F1F3; border-radius: 999px; padding: 3px 9px; white-space: nowrap"><span style="width: 6px; height: 6px; border-radius: 50%; background: #858FA1; display: inline-block"></span>Waiting on upstream</span></td>
+              <td style="font-family: 'Geist Mono', monospace; font-size: 12px">10:07</td>
+              <td>eager</td>
+              <td style="color: #1C7D56; font-weight: 500">2/2</td>
+              <td>data-platform</td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" aria-label="Select clean_marketing_leads" style="width: 16px; height: 16px; accent-color: #4F43DD"></td>
+              <td><a href="AssetDetail.dc.html" style="font-family: 'Geist Mono', monospace; font-size: 12.5px; font-weight: 500; text-decoration: none">clean_marketing_leads</a></td>
+              <td>clean</td>
+              <td>dbt</td>
+              <td><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: #1C7D56; background: #EAFAF2; border-radius: 999px; padding: 3px 9px; white-space: nowrap"><span style="width: 6px; height: 6px; border-radius: 50%; background: #2ECC81; display: inline-block"></span>Fresh</span></td>
+              <td style="font-family: 'Geist Mono', monospace; font-size: 12px">08:20</td>
+              <td>eager</td>
+              <td style="color: #1C7D56; font-weight: 500">2/2</td>
+              <td>data-platform</td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" aria-label="Select clean_web_sessions" style="width: 16px; height: 16px; accent-color: #4F43DD"></td>
+              <td><a href="AssetDetail.dc.html" style="font-family: 'Geist Mono', monospace; font-size: 12.5px; font-weight: 500; text-decoration: none">clean_web_sessions</a></td>
+              <td>clean</td>
+              <td>dbt</td>
+              <td><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: #7A4E0F; background: #FFEDD1; border-radius: 999px; padding: 3px 9px; white-space: nowrap"><span style="width: 6px; height: 6px; border-radius: 50%; background: #FEA319; display: inline-block"></span>Stale</span></td>
+              <td style="font-family: 'Geist Mono', monospace; font-size: 12px">06:19</td>
+              <td>eager</td>
+              <td style="color: #7A4E0F; font-weight: 500">1/2</td>
+              <td>data-platform</td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" aria-label="Select clean_product_events" style="width: 16px; height: 16px; accent-color: #4F43DD"></td>
+              <td><a href="AssetDetail.dc.html" style="font-family: 'Geist Mono', monospace; font-size: 12.5px; font-weight: 500; text-decoration: none">clean_product_events</a></td>
+              <td>clean</td>
+              <td>dbt</td>
+              <td><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: #1C7D56; background: #EAFAF2; border-radius: 999px; padding: 3px 9px; white-space: nowrap"><span style="width: 6px; height: 6px; border-radius: 50%; background: #2ECC81; display: inline-block"></span>Fresh</span></td>
+              <td style="font-family: 'Geist Mono', monospace; font-size: 12px">11:26</td>
+              <td>eager</td>
+              <td style="color: #1C7D56; font-weight: 500">3/3</td>
+              <td>data-platform</td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" aria-label="Select sem_customer_360" style="width: 16px; height: 16px; accent-color: #4F43DD"></td>
+              <td><a href="AssetDetail.dc.html" style="font-family: 'Geist Mono', monospace; font-size: 12.5px; font-weight: 500; text-decoration: none">sem_customer_360</a></td>
+              <td>semantic</td>
+              <td>dbt</td>
+              <td><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: #302B8D; background: #EDECFC; border-radius: 999px; padding: 3px 9px; white-space: nowrap"><span style="width: 6px; height: 6px; border-radius: 50%; background: #4F43DD; display: inline-block"></span>Backfill running</span></td>
+              <td style="font-family: 'Geist Mono', monospace; font-size: 12px">11:10</td>
+              <td>6h</td>
+              <td style="color: #1C7D56; font-weight: 500">4/4</td>
+              <td>analytics</td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" aria-label="Select sem_revenue_daily" checked style="width: 16px; height: 16px; accent-color: #4F43DD"></td>
+              <td><a href="AssetDetail.dc.html" style="font-family: 'Geist Mono', monospace; font-size: 12.5px; font-weight: 500; text-decoration: none">sem_revenue_daily</a></td>
+              <td>semantic</td>
+              <td>dbt</td>
+              <td><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: #7A4E0F; background: #FFEDD1; border-radius: 999px; padding: 3px 9px; white-space: nowrap"><span style="width: 6px; height: 6px; border-radius: 50%; background: #FEA319; display: inline-block"></span>Held back by check</span></td>
+              <td style="font-family: 'Geist Mono', monospace; font-size: 12px">08:31</td>
+              <td>6h</td>
+              <td style="color: #1C7D56; font-weight: 500">3/3</td>
+              <td>analytics</td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" aria-label="Select sem_pipeline_funnel" style="width: 16px; height: 16px; accent-color: #4F43DD"></td>
+              <td><a href="AssetDetail.dc.html" style="font-family: 'Geist Mono', monospace; font-size: 12.5px; font-weight: 500; text-decoration: none">sem_pipeline_funnel</a></td>
+              <td>semantic</td>
+              <td>dbt</td>
+              <td><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: #7A4E0F; background: #FFEDD1; border-radius: 999px; padding: 3px 9px; white-space: nowrap"><span style="width: 6px; height: 6px; border-radius: 50%; background: #FEA319; display: inline-block"></span>Upstream is late</span></td>
+              <td style="font-family: 'Geist Mono', monospace; font-size: 12px">06:40</td>
+              <td>6h</td>
+              <td style="color: #1C7D56; font-weight: 500">2/2</td>
+              <td>analytics</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
