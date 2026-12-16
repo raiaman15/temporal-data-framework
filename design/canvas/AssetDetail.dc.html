@@ -2,276 +2,174 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Asset detail</title>
+<title>Asset: sem_customer_360</title>
 <script src="./support.js"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#F7F8F9}
-a{color:#302B8D}a:hover{color:#4F43DD}
-.mt{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:13px}
-.mt th{font-weight:500;font-size:12px;color:#5B6679;text-align:left;padding:9px 14px;background:#F7F8F9;border-bottom:1px solid #E1E3E8}
-.mt td{padding:10px 14px;border-bottom:1px solid #F0F1F3;color:#030615}
-.mt tbody tr:last-child td{border-bottom:none}
+body{margin:0;background:#F5F6FA}
+a{color:#B80E59}a:hover{color:#8F0B45}
+.tb{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px}
+.tb th{font-weight:500;font-size:12px;color:#5F6485;text-align:left;padding:12px 16px;border-bottom:1px solid #E3E5EE;background:#FAFBFD}
+.tb td{padding:14px 16px;border-bottom:1px solid #EEF0F5;color:#141938;vertical-align:middle}
+.tb tbody tr:last-child td{border-bottom:none}
 </style>
 </helmet>
-<div style="min-height: 100vh; background: #F7F8F9; font-family: Geist, Inter, system-ui, sans-serif; color: #030615">
-  <dc-import name="TopNav" active="assets" hint-size="100%,56px"></dc-import>
-  <div style="background: #FFFFFF; border-bottom: 1px solid #E1E3E8">
-    <div style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 20px 32px 0; display: flex; flex-direction: column; gap: 14px">
-      <span style="font-size: 13px; color: #5B6679"><a href="AssetGraph.dc.html" style="color: #5B6679; text-decoration: none">Assets</a> <span style="color: #A4ACB9">/</span> semantic <span style="color: #A4ACB9">/</span> sem_customer_360</span>
-      <div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px">
-        <div style="display: flex; flex-direction: column; gap: 8px; min-width: 0; flex: 1 1 480px">
-          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
-            <span style="width: 36px; height: 36px; border-radius: 9px; background: #FFEDD1; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9A6417" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><path d="M14 17.5h7M17.5 14v7"></path></svg></span>
-            <h1 style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 22px; font-weight: 500; letter-spacing: -0.01em">sem_customer_360</h1>
-            <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: #302B8D; background: #EDECFC; border-radius: 999px; padding: 3px 9px"><span style="width: 6px; height: 6px; border-radius: 50%; background: #4F43DD; display: inline-block"></span>Backfill running</span>
-            <span style="font-size: 11px; font-weight: 500; color: #3F485B; background: #F0F1F3; border-radius: 999px; padding: 3px 8px">Sample data</span>
-          </div>
-          <p style="margin: 0; font-size: 14px; line-height: 21px; color: #3F485B; max-width: 760px">One row per customer account, joined from CRM, billing and support. Built by dbt in Snowflake and kept up to date by the reconciler whenever an upstream asset changes.</p>
+<div style="position: relative; display: flex; flex-wrap: wrap; min-height: 100vh; background: #F5F6FA; font-family: Inter, system-ui, sans-serif; color: #141938">
+  <div style="flex: 0 0 232px; align-self: stretch; display: flex; flex-direction: column">
+    <dc-import name="SideNav" active="assets" hint-size="232px,100%"></dc-import>
+  </div>
+  <div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="TopBar" hint-size="100%,64px"></dc-import>
+    <main style="width: 100%; max-width: 1160px; margin: 0 auto; box-sizing: border-box; padding: 28px 32px 56px; display: flex; flex-direction: column; gap: 24px">
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+        <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+          <nav aria-label="Breadcrumb" style="font-size: 13px; color: #5F6485; display: flex; align-items: center; gap: 6px"><a href="Assets.dc.html" style="text-decoration: none">Assets</a><span aria-hidden="true">/</span><span>Semantic models</span></nav>
+          <h1 style="margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.01em"><span style="display: inline-flex; flex-wrap: wrap; align-items: center; gap: 12px"><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 22px; font-weight: 500">sem_customer_360</span><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; border-radius: 999px; padding: 3px 10px; white-space: nowrap; color: #2453D4; background: #E9EEFC"><span style="width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex: none; background: #3B6BF0"></span>Backfill running</span></span></h1>
+          <p style="margin: 0; font-size: 14px; line-height: 20px; color: #5F6485">One row per customer, joining CRM accounts, billing and support. Daily partitions, rebuilt by dbt when a parent changes.</p>
         </div>
-        <div style="display: flex; flex-wrap: wrap; gap: 8px">
-          <button type="button" style="min-height: 40px; padding: 0 14px; border: 1px solid #C2C7D0; border-radius: 8px; background: #FFFFFF; color: #030615; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer">View in OpenMetadata</button>
-          <a href="Backfill.dc.html" style="display: flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid #C2C7D0; border-radius: 8px; background: #FFFFFF; color: #030615; font-size: 14px; font-weight: 500; text-decoration: none">Launch backfill</a>
-          <a href="Runs.dc.html" style="display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 8px; background: #4F43DD; color: #FFFFFF; font-size: 14px; font-weight: 500; text-decoration: none">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l12 8-12 8z"></path></svg>
-            Materialize latest
-          </a>
-        </div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px"><a href="Assets.dc.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 1px solid #D5D8E5; border-radius: 8px; background: #FFFFFF; color: #141938; font: inherit; font-size: 14px; font-weight: 500; text-decoration: none; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="6" cy="6" r="2.5"></circle><circle cx="18" cy="12" r="2.5"></circle><circle cx="6" cy="18" r="2.5"></circle><path d="M8.5 7l7 3.8M8.5 17l7-3.8"></path></svg>View lineage</a>
+          <button type="button" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border: none; border-radius: 8px; background: #E1126E; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M7 5l12 7-12 7z"></path></svg>Materialize</button></div>
       </div>
-      <div role="tablist" aria-label="Asset sections" style="display: flex; flex-wrap: wrap; gap: 4px">
-        <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4">
-          <button type="button" role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.pick }}" style="min-height: 40px; padding: 0 14px; background: none; border: none; border-bottom: 2px solid {{ t.b }}; color: {{ t.c }}; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer">{{ t.label }}</button>
+      <div role="tablist" aria-label="Asset sections" style="display: flex; gap: 4px; border-bottom: 1px solid #E3E5EE">
+        <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
+          <button type="button" role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.pick }}" style="min-height: 44px; padding: 0 16px; background: none; border: none; border-bottom: 2px solid {{ t.b }}; margin-bottom: -1px; color: {{ t.c }}; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer">{{ t.label }}</button>
         </sc-for>
       </div>
-    </div>
-  </div>
-
-  <main style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 24px 32px 48px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
-    <div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
 
       <sc-if value="{{ isOverview }}" hint-placeholder-val="{{ true }}">
-        <div style="display: flex; flex-direction: column; gap: 20px">
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px">
-            <div style="background: #FFFFFF; border: 1px solid #E1E3E8; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; color: #5B6679">Last materialized</span><span style="font-size: 20px; font-weight: 600">11:10</span><span style="font-size: 12px; color: #5B6679">partition 2026-12-16</span></div>
-            <div style="background: #FFFFFF; border: 1px solid #E1E3E8; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; color: #5B6679">Rows</span><span style="font-size: 20px; font-weight: 600">1.84M</span><span style="font-size: 12px; color: #1C7D56">+2,316 since yesterday</span></div>
-            <div style="background: #FFFFFF; border: 1px solid #E1E3E8; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; color: #5B6679">Avg runtime, 14 days</span><span style="font-size: 20px; font-weight: 600">3m 20s</span><span style="font-size: 12px; color: #5B6679">warehouse TRANSFORM_M</span></div>
-            <div style="background: #FFFFFF; border: 1px solid #E1E3E8; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; color: #5B6679">Partitions</span><span style="font-size: 20px; font-weight: 600">37 / 90</span><span style="font-size: 12px; color: #302B8D">53 left in bf-1042</span></div>
+        <div style="display: flex; flex-direction: column; gap: 16px">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+            <div style="background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; box-shadow: 0 1px 2px rgba(20, 25, 56, 0.04); padding: 18px 20px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; font-weight: 500; color: #4A4F6E">Partitions done</span><span style="font-size: 26px; font-weight: 600">37 <span style="font-size: 15px; font-weight: 500; color: #5F6485">of 90</span></span><span style="display: flex; height: 6px; border-radius: 999px; overflow: hidden; background: #EEF0F5"><span style="width: 41%; background: #14A06F"></span><span style="width: 4.5%; background: #3B6BF0"></span><span style="width: 2.2%; background: #E5483B"></span></span></div>
+            <div style="background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; box-shadow: 0 1px 2px rgba(20, 25, 56, 0.04); padding: 18px 20px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; font-weight: 500; color: #4A4F6E">Last run</span><span style="font-size: 26px; font-weight: 600">3m 12s</span><span style="font-size: 13px; color: #5F6485">Today at 11:09, succeeded</span></div>
+            <div style="background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; box-shadow: 0 1px 2px rgba(20, 25, 56, 0.04); padding: 18px 20px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; font-weight: 500; color: #4A4F6E">Checks</span><span style="font-size: 26px; font-weight: 600">4 <span style="font-size: 15px; font-weight: 500; color: #5F6485">of 4 passing</span></span><span style="font-size: 13px; color: #0B6B4B">All passed at 11:09</span></div>
           </div>
-
-          <section style="background: #FFFFFF; border: 1px solid #E1E3E8; border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px">
-            <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
-              <h2 style="margin: 0; font-size: 15px; font-weight: 600">Runtime per materialization, last 14 days</h2>
-              <span style="font-size: 12px; color: #5B6679">Minutes</span>
-            </div>
-            <svg role="img" aria-label="Bar chart of runtime per day over 14 days, between 2.6 and 4.1 minutes, highest on Dec 9" viewBox="0 0 700 150" style="width: 100%; height: 150px" preserveAspectRatio="none">
-              <path d="M0 130H700M0 90H700M0 50H700M0 10H700" stroke="#EEF0F3" stroke-width="1"></path>
-              <sc-for list="{{ spark }}" as="s" hint-placeholder-count="14">
-                <rect x="{{ s.x }}" y="{{ s.y }}" width="34" height="{{ s.h }}" rx="4" fill="{{ s.fill }}"></rect>
-              </sc-for>
-            </svg>
-            <div style="display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); font-size: 11px; color: #5B6679; text-align: center">
-              <sc-for list="{{ spark }}" as="s" hint-placeholder-count="14"><span>{{ s.d }}</span></sc-for>
-            </div>
-          </section>
-
-          <section style="background: #FFFFFF; border: 1px solid #E1E3E8; border-radius: 12px; overflow: hidden">
-            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid #E1E3E8">
-              <h2 style="margin: 0; font-size: 15px; font-weight: 600">Latest materialization</h2>
-              <a href="Runs.dc.html" style="font-size: 13px; font-weight: 500; text-decoration: none">Run b4e1c972</a>
-            </div>
-            <table class="mt" style="width: 100%">
-              <thead>
-                <tr>
-                  <th scope="col" style="width: 34%">Metadata</th>
-                  <th scope="col" style="width: 66%">Value</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><th scope="row" style="font-weight: 400; color: #3F485B; text-align: left; padding: 10px 14px; border-bottom: 1px solid #F0F1F3">rows_inserted</th><td style="font-family: 'Geist Mono', monospace; font-size: 12px">2,316</td></tr>
-                <tr><th scope="row" style="font-weight: 400; color: #3F485B; text-align: left; padding: 10px 14px; border-bottom: 1px solid #F0F1F3">rows_updated</th><td style="font-family: 'Geist Mono', monospace; font-size: 12px">18,042</td></tr>
-                <tr><th scope="row" style="font-weight: 400; color: #3F485B; text-align: left; padding: 10px 14px; border-bottom: 1px solid #F0F1F3">snowflake_query_id</th><td style="font-family: 'Geist Mono', monospace; font-size: 12px">01b9e3a2-0405-7f21-0000-5c1d0039a8f6</td></tr>
-                <tr><th scope="row" style="font-weight: 400; color: #3F485B; text-align: left; padding: 10px 14px; border-bottom: 1px solid #F0F1F3">query_tag</th><td style="font-family: 'Geist Mono', monospace; font-size: 12px">reconcile/sem_customer_360/2026-12-16</td></tr>
-                <tr><th scope="row" style="font-weight: 400; color: #3F485B; text-align: left; padding: 10px 14px; border-bottom: 1px solid #F0F1F3">code_version</th><td style="font-family: 'Geist Mono', monospace; font-size: 12px">git 4f2a9c1 · worker build 2026.12.14</td></tr>
-                <tr><th scope="row" style="font-weight: 400; color: #3F485B; text-align: left; padding: 10px 14px">data_version</th><td style="font-family: 'Geist Mono', monospace; font-size: 12px">a91f0e7d</td></tr>
-              </tbody>
-            </table>
-          </section>
+          <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+            <section aria-labelledby="rt-h" style="flex: 2 1 520px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; box-shadow: 0 1px 2px rgba(20, 25, 56, 0.04); padding: 18px 20px; display: flex; flex-direction: column; gap: 14px">
+              <h2 id="rt-h" style="margin: 0; font-size: 16px; font-weight: 600">Run time, last 14 days</h2>
+              <div style="position: relative; height: 180px; display: flex; align-items: flex-end; gap: 10px; border-bottom: 1px solid #E3E5EE">
+                <sc-for list="{{ rt }}" as="b" hint-placeholder-count="14">
+                  <button type="button" aria-label="{{ b.aria }}" onMouseEnter="{{ b.enter }}" onMouseLeave="{{ b.leave }}" onFocus="{{ b.enter }}" onBlur="{{ b.leave }}" style="flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding: 0; border: none; border-radius: 4px; background: {{ b.hover }}; cursor: pointer"><span style="display: block; height: {{ b.h }}%; background: {{ b.fill }}; border-radius: 4px 4px 0 0"></span></button>
+                </sc-for>
+                <sc-if value="{{ rtTip.on }}" hint-placeholder-val="{{ true }}">
+                  <div role="tooltip" style="position: absolute; z-index: 20; box-sizing: border-box; background: #141938; color: #FFFFFF; border-radius: 8px; padding: 10px 12px; font-size: 12px; line-height: 18px; box-shadow: 0 8px 24px rgba(20, 25, 56, 0.24); pointer-events: none; left: {{ rtTip.left }}%; bottom: calc(100% - 20px); transform: translateX(-50%); white-space: nowrap"><span style="display: block; font-weight: 600">{{ rtTip.day }}</span><span style="color: #C9CCE0">{{ rtTip.text }}</span></div>
+                </sc-if>
+              </div>
+              <div style="display: flex; justify-content: space-between; font-size: 12px; color: #5F6485"><span>3 Dec</span><span>Median 3m 05s</span><span>16 Dec</span></div>
+            </section>
+            <section aria-labelledby="ab-h" style="flex: 1 1 300px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; box-shadow: 0 1px 2px rgba(20, 25, 56, 0.04); padding: 18px 20px; display: flex; flex-direction: column; gap: 14px">
+              <h2 id="ab-h" style="margin: 0; font-size: 16px; font-weight: 600">About</h2>
+              <dl style="margin: 0; display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 10px 12px; font-size: 13px">
+                <dt style="color: #5F6485">Owner</dt><dd style="margin: 0">Data platform team</dd>
+                <dt style="color: #5F6485">Runs when</dt><dd style="margin: 0">A parent changes (eager)</dd>
+                <dt style="color: #5F6485">Partitions</dt><dd style="margin: 0">Daily, from 18 Sep 2026</dd>
+                <dt style="color: #5F6485">Warehouse</dt><dd style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px">SEMANTIC.CUSTOMER_360</dd>
+                <dt style="color: #5F6485">Built from</dt><dd style="margin: 0; display: flex; flex-direction: column; gap: 4px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px"><a href="Assets.dc.html" style="text-decoration: none">clean_crm_accounts</a><a href="Assets.dc.html" style="text-decoration: none">clean_billing_invoices</a><a href="Assets.dc.html" style="text-decoration: none">clean_support_tickets</a></dd>
+              </dl>
+            </section>
+          </div>
         </div>
       </sc-if>
 
-      <sc-if value="{{ isPartitions }}" hint-placeholder-val="{{ false }}">
-        <section style="background: #FFFFFF; border: 1px solid #E1E3E8; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 16px">
-          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
-            <div style="display: flex; flex-direction: column; gap: 4px">
-              <h2 style="margin: 0; font-size: 15px; font-weight: 600">Daily partitions, Sep 18 to Dec 16</h2>
-              <span style="font-size: 13px; color: #5B6679">Select a partition to see its latest run.</span>
-            </div>
-            <div style="display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: #3F485B">
-              <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #2ECC81; display: inline-block"></span>Materialized 37</span>
-              <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #4F43DD; display: inline-block"></span>In progress 4</span>
-              <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #C72A1C; display: inline-block"></span>Failed 2</span>
-              <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #E1E3E8; display: inline-block"></span>Missing 47</span>
-            </div>
+      <sc-if value="{{ isParts }}" hint-placeholder-val="{{ false }}">
+        <section aria-labelledby="pt-h" style="background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; box-shadow: 0 1px 2px rgba(20, 25, 56, 0.04); padding: 18px 20px; display: flex; flex-direction: column; gap: 16px">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+            <h2 id="pt-h" style="margin: 0; font-size: 16px; font-weight: 600">Daily partitions, 18 Sep to 16 Dec</h2>
+            <span style="display: flex; flex-wrap: wrap; gap: 16px; font-size: 12px; color: #4A4F6E">
+              <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #14A06F"></span>Done 37</span>
+              <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #3B6BF0"></span>Running 4</span>
+              <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #E5483B"></span>Failed 2</span>
+              <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #D5D8E5"></span>Not built 47</span>
+            </span>
           </div>
           <div style="display: grid; grid-template-columns: repeat(30, minmax(0, 1fr)); gap: 4px">
             <sc-for list="{{ parts }}" as="p" hint-placeholder-count="90">
-              <button type="button" aria-label="{{ p.label }}" title="{{ p.label }}" onClick="{{ p.pick }}" style="height: 28px; border-radius: 4px; border: 2px solid {{ p.ring }}; background: {{ p.fill }}; cursor: pointer; padding: 0"></button>
+              <button type="button" aria-label="{{ p.aria }}" onMouseEnter="{{ p.enter }}" onFocus="{{ p.enter }}" style="height: 28px; padding: 0; border: none; border-radius: 4px; background: {{ p.fill }}; box-shadow: {{ p.ring }}; cursor: pointer"></button>
             </sc-for>
           </div>
-          <div style="display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; padding: 14px 16px; border-radius: 10px; background: #F7F8F9; border: 1px solid #E1E3E8">
-            <div style="display: flex; flex-direction: column; gap: 4px; min-width: 180px">
-              <span style="font-size: 12px; color: #5B6679">Selected partition</span>
-              <span style="font-family: 'Geist Mono', monospace; font-size: 15px; font-weight: 500">{{ sel.date }}</span>
-            </div>
-            <div style="display: flex; flex-direction: column; gap: 4px; min-width: 140px">
-              <span style="font-size: 12px; color: #5B6679">State</span>
-              <span style="font-size: 14px; font-weight: 500; color: {{ sel.color }}">{{ sel.state }}</span>
-            </div>
-            <div style="display: flex; flex-direction: column; gap: 4px; min-width: 200px; flex: 1">
-              <span style="font-size: 12px; color: #5B6679">Latest run</span>
-              <span style="font-size: 14px">{{ sel.run }}</span>
-            </div>
-            <a href="Backfill.dc.html" style="display: flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 8px; background: #030615; color: #FFFFFF; font-size: 14px; font-weight: 500; text-decoration: none">Materialize this partition</a>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 10px; background: #F5F6FA; font-size: 13px">
+            <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 500">{{ part.date }}</span><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; border-radius: 999px; padding: 3px 10px; white-space: nowrap; color: {{ part.tc }}; background: {{ part.tb }}"><span style="width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex: none; background: {{ part.td }}"></span>{{ part.status }}</span><span style="color: #4A4F6E">{{ part.note }}</span>
+            <sc-if value="{{ part.canRun }}" hint-placeholder-val="{{ true }}"><button type="button" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 1px solid #D5D8E5; border-radius: 8px; background: #FFFFFF; color: #141938; font: inherit; font-size: 14px; font-weight: 500; text-decoration: none; cursor: pointer; min-height: 32px; margin-left: auto; font-size: 13px">{{ part.action }}</button></sc-if>
           </div>
-        </section>
-      </sc-if>
-
-      <sc-if value="{{ isEvents }}" hint-placeholder-val="{{ false }}">
-        <section style="background: #FFFFFF; border: 1px solid #E1E3E8; border-radius: 12px; overflow: hidden">
-          <div style="padding: 14px 18px; border-bottom: 1px solid #E1E3E8"><h2 style="margin: 0; font-size: 15px; font-weight: 600">Events</h2></div>
-          <sc-for list="{{ events }}" as="e" hint-placeholder-count="6">
-            <div style="display: grid; grid-template-columns: 96px 20px minmax(0, 1fr); gap: 12px; align-items: start; padding: 12px 18px; border-bottom: 1px solid #F0F1F3">
-              <span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #5B6679; padding-top: 1px">{{ e.time }}</span>
-              <span style="width: 10px; height: 10px; border-radius: 50%; background: {{ e.dot }}; margin-top: 4px; display: block"></span>
-              <span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 13px; font-weight: 500">{{ e.title }}</span><span style="font-size: 12px; color: #5B6679">{{ e.meta }}</span></span>
-            </div>
-          </sc-for>
         </section>
       </sc-if>
 
       <sc-if value="{{ isChecks }}" hint-placeholder-val="{{ false }}">
-        <section style="background: #FFFFFF; border: 1px solid #E1E3E8; border-radius: 12px; overflow: hidden">
-          <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-bottom: 1px solid #E1E3E8"><h2 style="margin: 0; font-size: 15px; font-weight: 600">Asset checks</h2><a href="Checks.dc.html" style="font-size: 13px; font-weight: 500; text-decoration: none">All checks</a></div>
-          <table class="mt" style="width: 100%">
-            <thead>
-              <tr>
-                <th scope="col" style="width: 34%">Check</th>
-                <th scope="col" style="width: 18%">Severity</th>
-                <th scope="col" style="width: 22%">Result</th>
-                <th scope="col" style="width: 26%">Last run</th>
-              </tr>
-            </thead>
+        <section aria-label="Checks on this asset" style="background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; box-shadow: 0 1px 2px rgba(20, 25, 56, 0.04); overflow-x: auto">
+          <table class="tb" style="min-width: 640px">
+            <thead><tr><th scope="col" style="width: 36%">Check</th><th scope="col" style="width: 18%">Type</th><th scope="col" style="width: 20%">Result</th><th scope="col" style="width: 26%">Last run</th></tr></thead>
             <tbody>
-              <tr><td style="font-family: 'Geist Mono', monospace; font-size: 12px">unique_customer_id</td><td>Blocking</td><td style="color: #1C7D56; font-weight: 500">Passed</td><td>11:10</td></tr>
-              <tr><td style="font-family: 'Geist Mono', monospace; font-size: 12px">not_null_account_owner</td><td>Blocking</td><td style="color: #1C7D56; font-weight: 500">Passed</td><td>11:10</td></tr>
-              <tr><td style="font-family: 'Geist Mono', monospace; font-size: 12px">row_count_within_5pct</td><td>Warning</td><td style="color: #1C7D56; font-weight: 500">Passed</td><td>11:10</td></tr>
-              <tr><td style="font-family: 'Geist Mono', monospace; font-size: 12px">freshness_6h</td><td>Warning</td><td style="color: #1C7D56; font-weight: 500">Passed</td><td>11:10</td></tr>
+              <tr><td style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px">not_null_customer_id</td><td style="color: #4A4F6E">Blocking</td><td><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; border-radius: 999px; padding: 3px 10px; white-space: nowrap; color: #0B6B4B; background: #E6F5EF"><span style="width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex: none; background: #14A06F"></span>Passed</span></td><td style="color: #4A4F6E">Today, 11:09</td></tr>
+              <tr><td style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px">unique_customer_id</td><td style="color: #4A4F6E">Blocking</td><td><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; border-radius: 999px; padding: 3px 10px; white-space: nowrap; color: #0B6B4B; background: #E6F5EF"><span style="width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex: none; background: #14A06F"></span>Passed</span></td><td style="color: #4A4F6E">Today, 11:09</td></tr>
+              <tr><td style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px">accepted_values_segment</td><td style="color: #4A4F6E">Warning</td><td><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; border-radius: 999px; padding: 3px 10px; white-space: nowrap; color: #0B6B4B; background: #E6F5EF"><span style="width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex: none; background: #14A06F"></span>Passed</span></td><td style="color: #4A4F6E">Today, 11:09</td></tr>
+              <tr><td style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px">fresher_than_26h</td><td style="color: #4A4F6E">Warning</td><td><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; border-radius: 999px; padding: 3px 10px; white-space: nowrap; color: #0B6B4B; background: #E6F5EF"><span style="width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex: none; background: #14A06F"></span>Passed</span></td><td style="color: #4A4F6E">Today, 11:09</td></tr>
             </tbody>
           </table>
         </section>
       </sc-if>
-    </div>
+    </main>
+  </div>
 
-    <aside style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-      <section style="background: #FFFFFF; border: 1px solid #E1E3E8; border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px">
-        <h2 style="margin: 0; font-size: 15px; font-weight: 600">Definition</h2>
-        <dl style="margin: 0; display: flex; flex-direction: column; gap: 10px; font-size: 13px">
-          <div style="display: flex; justify-content: space-between; gap: 12px"><dt style="color: #5B6679">Snowflake table</dt><dd style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; text-align: right">ANALYTICS.SEMANTIC.CUSTOMER_360</dd></div>
-          <div style="display: flex; justify-content: space-between; gap: 12px"><dt style="color: #5B6679">dbt model</dt><dd style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; text-align: right">models/semantic/customer_360.sql</dd></div>
-          <div style="display: flex; justify-content: space-between; gap: 12px"><dt style="color: #5B6679">Workflow</dt><dd style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px">DbtBuildWorkflow</dd></div>
-          <div style="display: flex; justify-content: space-between; gap: 12px"><dt style="color: #5B6679">Task queue</dt><dd style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px">dbt-workers</dd></div>
-          <div style="display: flex; justify-content: space-between; gap: 12px"><dt style="color: #5B6679">Partitions</dt><dd style="margin: 0">Daily, from 2024-01-01</dd></div>
-          <div style="display: flex; justify-content: space-between; gap: 12px"><dt style="color: #5B6679">Automation</dt><dd style="margin: 0">Eager</dd></div>
-          <div style="display: flex; justify-content: space-between; gap: 12px"><dt style="color: #5B6679">Freshness</dt><dd style="margin: 0">Within 6 hours</dd></div>
-          <div style="display: flex; justify-content: space-between; gap: 12px"><dt style="color: #5B6679">Owner</dt><dd style="margin: 0">analytics</dd></div>
-        </dl>
-      </section>
-      <section style="background: #FFFFFF; border: 1px solid #E1E3E8; border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px">
-        <div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-size: 15px; font-weight: 600">Upstream</h2><a href="AssetGraph.dc.html" style="font-size: 13px; font-weight: 500; text-decoration: none">Open lineage</a></div>
-        <a href="AssetDetail.dc.html" style="display: flex; justify-content: space-between; align-items: center; min-height: 36px; padding: 0 10px; border-radius: 8px; background: #F7F8F9; font-family: 'Geist Mono', monospace; font-size: 12px; color: #030615; text-decoration: none">clean_crm_accounts<span style="width: 8px; height: 8px; border-radius: 50%; background: #2ECC81; display: inline-block"></span></a>
-        <a href="AssetDetail.dc.html" style="display: flex; justify-content: space-between; align-items: center; min-height: 36px; padding: 0 10px; border-radius: 8px; background: #F7F8F9; font-family: 'Geist Mono', monospace; font-size: 12px; color: #030615; text-decoration: none">clean_billing_invoices<span style="width: 8px; height: 8px; border-radius: 50%; background: #C72A1C; display: inline-block"></span></a>
-        <a href="AssetDetail.dc.html" style="display: flex; justify-content: space-between; align-items: center; min-height: 36px; padding: 0 10px; border-radius: 8px; background: #F7F8F9; font-family: 'Geist Mono', monospace; font-size: 12px; color: #030615; text-decoration: none">clean_support_tickets<span style="width: 8px; height: 8px; border-radius: 50%; background: #858FA1; display: inline-block"></span></a>
-        <span style="font-size: 12px; line-height: 18px; color: #5B6679">The reconciler waits for running parents and debounces changes before it starts a new materialization.</span>
-      </section>
-    </aside>
-  </main>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1180}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 860}}'>
 class Component extends DCLogic {
+  st(k) {
+    const S = {
+      ok: { tc: '#0B6B4B', tb: '#E6F5EF', td: '#14A06F' },
+      fail: { tc: '#B42318', tb: '#FDECEA', td: '#E5483B' },
+      warn: { tc: '#8A5300', tb: '#FFF3DC', td: '#F5A524' },
+      run: { tc: '#2453D4', tb: '#E9EEFC', td: '#3B6BF0' },
+      idle: { tc: '#4A4F6E', tb: '#EEF0F5', td: '#8E93B5' },
+    };
+    return S[k];
+  }
   constructor(props) {
     super(props);
-    this.state = { tab: 'overview', part: 89 };
+    this.state = { tab: 'overview', bar: 11, part: 41 };
   }
   renderVals() {
     const tab = this.state.tab;
-    const tabs = [['overview', 'Overview'], ['partitions', 'Partitions'], ['events', 'Events'], ['checks', 'Checks']].map(([id, label]) => ({
-      label,
-      sel: tab === id ? 'true' : 'false',
-      c: tab === id ? '#030615' : '#5B6679',
-      b: tab === id ? '#4F43DD' : 'transparent',
+    const tabs = [['overview', 'Overview'], ['parts', 'Partitions'], ['checks', 'Checks']].map(([id, label]) => ({
+      label, sel: tab === id ? 'true' : 'false', c: tab === id ? '#141938' : '#5F6485', b: tab === id ? '#E1126E' : 'transparent',
       pick: () => this.setState({ tab: id }),
     }));
-    const mins = [3.1, 2.9, 3.4, 3.0, 2.6, 3.3, 3.6, 4.1, 3.5, 3.2, 3.0, 3.4, 3.3, 3.2];
-    const days = ['3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16'];
-    const spark = mins.map((m, i) => {
-      const h = Math.round((m / 4.5) * 130);
-      return { x: i * 50 + 8, y: 130 - h, h, fill: i === 7 ? '#4F43DD' : '#B9B4F1', d: 'Dec ' + days[i] };
-    });
+    const secs = [178, 182, 175, 190, 186, 184, 181, 179, 241, 188, 185, 192, 187, 192];
+    const fmt = (s) => Math.floor(s / 60) + 'm ' + String(s % 60).padStart(2, '0') + 's';
+    const day = (i) => (3 + i) + ' Dec';
+    const rt = secs.map((s, i) => ({
+      h: Math.round((s / 260) * 1000) / 10, fill: s > 220 ? '#F5A524' : '#3D4785',
+      hover: this.state.bar === i ? '#F0F1F8' : 'transparent', aria: day(i) + ': ' + fmt(s),
+      enter: () => this.setState({ bar: i }), leave: () => this.setState({ bar: -1 }),
+    }));
+    const b = this.state.bar;
+    const rtTip = b >= 0
+      ? { on: true, left: Math.round(((b + 0.5) / 14) * 1000) / 10, day: day(b), text: fmt(secs[b]) + (secs[b] > 220 ? ', slower: waited for Snowflake' : '') }
+      : { on: false, left: 0, day: '', text: '' };
     const start = new Date(Date.UTC(2026, 8, 18));
-    const fmt = (i) => new Date(start.getTime() + i * 86400000).toISOString().slice(0, 10);
-    const stateOf = (i) => {
-      if (i === 41 || i === 63) return 'failed';
-      if (i >= 31 && i <= 34) return 'running';
-      if (i >= 35 && i <= 83) return 'missing';
-      return 'ok';
-    };
-    const look = {
-      ok: { fill: '#2ECC81', name: 'Materialized', color: '#1C7D56' },
-      failed: { fill: '#C72A1C', name: 'Failed', color: '#7F2A29' },
-      running: { fill: '#4F43DD', name: 'In progress, bf-1042', color: '#302B8D' },
-      missing: { fill: '#E1E3E8', name: 'Missing, queued in bf-1042', color: '#3F485B' },
+    const M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const dateOf = (i) => { const d = new Date(start.getTime() + i * 86400000); return d.getUTCDate() + ' ' + M[d.getUTCMonth()] + ' ' + d.getUTCFullYear(); };
+    const kind = (i) => (i === 41 || i === 63 ? 'fail' : i >= 31 && i <= 34 ? 'run' : i >= 35 && i <= 83 ? 'none' : 'ok');
+    const INFO = {
+      ok: { fill: '#14A06F', status: 'Done', note: 'Built by the eager reconciler, 3m 04s', k: 'ok', action: '' },
+      run: { fill: '#3B6BF0', status: 'Running', note: 'Part of backfill bf-1042', k: 'run', action: '' },
+      fail: { fill: '#E5483B', status: 'Failed', note: 'Snowflake query timed out after 3 retries', k: 'fail', action: 'Retry partition' },
+      none: { fill: '#D5D8E5', status: 'Not built', note: 'Queued in backfill bf-1042', k: 'idle', action: '' },
     };
     const parts = [];
     for (let i = 0; i < 90; i++) {
-      const s = stateOf(i);
-      parts.push({
-        label: fmt(i) + ', ' + look[s].name,
-        fill: look[s].fill,
-        ring: this.state.part === i ? '#030615' : 'transparent',
-        pick: () => this.setState({ part: i }),
-      });
+      const f = INFO[kind(i)];
+      parts.push({ fill: f.fill, aria: dateOf(i) + ': ' + f.status, ring: this.state.part === i ? '0 0 0 2px #FFFFFF, 0 0 0 4px #141938' : 'none',
+        enter: () => this.setState({ part: i }) });
     }
-    const ps = stateOf(this.state.part);
-    const runText = {
-      ok: 'b4e1c972, succeeded in 3m 12s',
-      failed: '9d02aa41, failed: blocking check unique_customer_id',
-      running: '5aa07c6e, running in backfill bf-1042',
-      missing: 'Not run yet. Queued in backfill bf-1042.',
-    };
-    const sel = { date: fmt(this.state.part), state: look[ps].name, color: look[ps].color, run: runText[ps] };
-    const events = [
-      { time: '11:10', dot: '#2ECC81', title: 'Materialized partition 2026-12-16', meta: 'Run b4e1c972 · reconciler, after clean_crm_accounts changed' },
-      { time: '11:10', dot: '#2ECC81', title: '4 checks passed', meta: 'unique_customer_id, not_null_account_owner, row_count_within_5pct, freshness_6h' },
-      { time: '11:07', dot: '#858FA1', title: 'Reconciler debounced 2 parent updates', meta: 'clean_crm_accounts and clean_product_events changed within 90 seconds' },
-      { time: '10:18', dot: '#FEA319', title: 'Held back while clean_billing_invoices check failed', meta: 'Blocking check amount_non_negative' },
-      { time: '06:00', dot: '#4F43DD', title: 'Backfill bf-1042 started', meta: '90 daily partitions, priority 4, 4 at a time' },
-      { time: '05:10', dot: '#2ECC81', title: 'Materialized partition 2026-12-16', meta: 'Run 1fe8d020 · schedule' },
-    ];
+    const pf = INFO[kind(this.state.part)];
     return {
-      tabs,
-      spark,
-      parts,
-      sel,
-      events,
-      isOverview: tab === 'overview',
-      isPartitions: tab === 'partitions',
-      isEvents: tab === 'events',
-      isChecks: tab === 'checks',
+      tabs, rt, rtTip, parts,
+      part: { date: dateOf(this.state.part), ...this.st(pf.k), status: pf.status, note: pf.note, canRun: !!pf.action, action: pf.action },
+      isOverview: tab === 'overview', isParts: tab === 'parts', isChecks: tab === 'checks',
     };
   }
 }

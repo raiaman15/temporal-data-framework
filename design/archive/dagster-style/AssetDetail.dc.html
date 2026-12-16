@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Asset detail</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F8F9}
+a{color:#302B8D}a:hover{color:#4F43DD}
+.mt{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:13px}
+.mt th{font-weight:500;font-size:12px;color:#5B6679;text-align:left;padding:9px 14px;background:#F7F8F9;border-bottom:1px solid #E1E3E8}
+.mt td{padding:10px 14px;border-bottom:1px solid #F0F1F3;color:#030615}
+.mt tbody tr:last-child td{border-bottom:none}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F7F8F9; font-family: Geist, Inter, system-ui, sans-serif; color: #030615">
+  <dc-import name="TopNav" active="assets" hint-size="100%,56px"></dc-import>
+  <div style="background: #FFFFFF; border-bottom: 1px solid #E1E3E8">
+    <div style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 20px 32px 0; display: flex; flex-direction: column; gap: 14px">
+      <span style="font-size: 13px; color: #5B6679"><a href="AssetGraph.dc.html" style="color: #5B6679; text-decoration: none">Assets</a> <span style="color: #A4ACB9">/</span> semantic <span style="color: #A4ACB9">/</span> sem_customer_360</span>
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px">
+        <div style="display: flex; flex-direction: column; gap: 8px; min-width: 0; flex: 1 1 480px">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+            <span style="width: 36px; height: 36px; border-radius: 9px; background: #FFEDD1; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9A6417" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><path d="M14 17.5h7M17.5 14v7"></path></svg></span>
+            <h1 style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 22px; font-weight: 500; letter-spacing: -0.01em">sem_customer_360</h1>
+            <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: #302B8D; background: #EDECFC; border-radius: 999px; padding: 3px 9px"><span style="width: 6px; height: 6px; border-radius: 50%; background: #4F43DD; display: inline-block"></span>Backfill running</span>
+            <span style="font-size: 11px; font-weight: 500; color: #3F485B; background: #F0F1F3; border-radius: 999px; padding: 3px 8px">Sample data</span>
+          </div>
+          <p style="margin: 0; font-size: 14px; line-height: 21px; color: #3F485B; max-width: 760px">One row per customer account, joined from CRM, billing and support. Built by dbt in Snowflake and kept up to date by the reconciler whenever an upstream asset changes.</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <button type="button" style="min-height: 40px; padding: 0 14px; border: 1px solid #C2C7D0; border-radius: 8px; background: #FFFFFF; color: #030615; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer">View in OpenMetadata</button>
+          <a href="Backfill.dc.html" style="display: flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid #C2C7D0; border-radius: 8px; background: #FFFFFF; color: #030615; font-size: 14px; font-weight: 500; text-decoration: none">Launch backfill</a>
+          <a href="Runs.dc.html" style="display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 8px; background: #4F43DD; color: #FFFFFF; font-size: 14px; font-weight: 500; text-decoration: none">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l12 8-12 8z"></path></svg>
+            Materialize latest
+          </a>
+        </div>
+      </div>
+      <div role="tablist" aria-label="Asset sections" style="display: flex; flex-wrap: wrap; gap: 4px">
+        <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4">
+          <button type="button" role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.pick }}" style="min-height: 40px; padding: 0 14px; background: none; border: none; border-bottom: 2px solid {{ t.b }}; color: {{ t.c }}; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer">{{ t.label }}</button>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <main style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 24px 32px 48px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+    <div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+
+      <sc-if value="{{ isOverview }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; flex-direction: column; gap: 20px">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px">
+            <div style="background: #FFFFFF; border: 1px solid #E1E3E8; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; color: #5B6679">Last materialized</span><span style="font-size: 20px; font-weight: 600">11:10</span><span style="font-size: 12px; color: #5B6679">partition 2026-12-16</span></div>
+            <div style="background: #FFFFFF; border: 1px solid #E1E3E8; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; color: #5B6679">Rows</span><span style="font-size: 20px; font-weight: 600">1.84M</span><span style="font-size: 12px; color: #1C7D56">+2,316 since yesterday</span></div>
+            <div style="background: #FFFFFF; border: 1px solid #E1E3E8; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; color: #5B6679">Avg runtime, 14 days</span><span style="font-size: 20px; font-weight: 600">3m 20s</span><span style="font-size: 12px; color: #5B6679">warehouse TRANSFORM_M</span></div>
+            <div style="background: #FFFFFF; border: 1px solid #E1E3E8; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; color: #5B6679">Partitions</span><span style="font-size: 20px; font-weight: 600">37 / 90</span><span style="font-size: 12px; color: #302B8D">53 left in bf-1042</span></div>
+          </div>
+
+          <section style="background: #FFFFFF; border: 1px solid #E1E3E8; border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+              <h2 style="margin: 0; font-size: 15px; font-weight: 600">Runtime per materialization, last 14 days</h2>
+              <span style="font-size: 12px; color: #5B6679">Minutes</span>
+            </div>
+            <svg role="img" aria-label="Bar chart of runtime per day over 14 days, between 2.6 and 4.1 minutes, highest on Dec 9" viewBox="0 0 700 150" style="width: 100%; height: 150px" preserveAspectRatio="none">
+              <path d="M0 130H700M0 90H700M0 50H700M0 10H700" stroke="#EEF0F3" stroke-width="1"></path>
+              <sc-for list="{{ spark }}" as="s" hint-placeholder-count="14">
+                <rect x="{{ s.x }}" y="{{ s.y }}" width="34" height="{{ s.h }}" rx="4" fill="{{ s.fill }}"></rect>
+              </sc-for>
+            </svg>
+            <div style="display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); font-size: 11px; color: #5B6679; text-align: center">
+              <sc-for list="{{ spark }}" as="s" hint-placeholder-count="14"><span>{{ s.d }}</span></sc-for>
+            </div>
+          </section>
+
+          <section style="background: #FFFFFF; border: 1px solid #E1E3E8; border-radius: 12px; overflow: hidden">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid #E1E3E8">
+              <h2 style="margin: 0; font-size: 15px; font-weight: 600">Latest materialization</h2>
+              <a href="Runs.dc.html" style="font-size: 13px; font-weight: 500; text-decoration: none">Run b4e1c972</a>
+            </div>
+            <table class="mt" style="width: 100%">
+              <thead>
+                <tr>
+                  <th scope="col" style="width: 34%">Metadata</th>
+                  <th scope="col" style="width: 66%">Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row" style="font-weight: 400; color: #3F485B; text-align: left; padding: 10px 14px; border-bottom: 1px solid #F0F1F3">rows_inserted</th><td style="font-family: 'Geist Mono', monospace; font-size: 12px">2,316</td></tr>
+                <tr><th scope="row" style="font-weight: 400; color: #3F485B; text-align: left; padding: 10px 14px; border-bottom: 1px solid #F0F1F3">rows_updated</th><td style="font-family: 'Geist Mono', monospace; font-size: 12px">18,042</td></tr>
+                <tr><th scope="row" style="font-weight: 400; color: #3F485B; text-align: left; padding: 10px 14px; border-bottom: 1px solid #F0F1F3">snowflake_query_id</th><td style="font-family: 'Geist Mono', monospace; font-size: 12px">01b9e3a2-0405-7f21-0000-5c1d0039a8f6</td></tr>
+                <tr><th scope="row" style="font-weight: 400; color: #3F485B; text-align: left; padding: 10px 14px; border-bottom: 1px solid #F0F1F3">query_tag</th><td style="font-family: 'Geist Mono', monospace; font-size: 12px">reconcile/sem_customer_360/2026-12-16</td></tr>
+                <tr><th scope="row" style="font-weight: 400; color: #3F485B; text-align: left; padding: 10px 14px; border-bottom: 1px solid #F0F1F3">code_version</th><td style="font-family: 'Geist Mono', monospace; font-size: 12px">git 4f2a9c1 · worker build 2026.12.14</td></tr>
+                <tr><th scope="row" style="font-weight: 400; color: #3F485B; text-align: left; padding: 10px 14px">data_version</th><td style="font-family: 'Geist Mono', monospace; font-size: 12px">a91f0e7d</td></tr>
+              </tbody>
+            </table>
+          </section>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isPartitions }}" hint-placeholder-val="{{ false }}">
+        <section style="background: #FFFFFF; border: 1px solid #E1E3E8; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 16px">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+            <div style="display: flex; flex-direction: column; gap: 4px">
+              <h2 style="margin: 0; font-size: 15px; font-weight: 600">Daily partitions, Sep 18 to Dec 16</h2>
+              <span style="font-size: 13px; color: #5B6679">Select a partition to see its latest run.</span>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: #3F485B">
+              <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #2ECC81; display: inline-block"></span>Materialized 37</span>
+              <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #4F43DD; display: inline-block"></span>In progress 4</span>
+              <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #C72A1C; display: inline-block"></span>Failed 2</span>
+              <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #E1E3E8; display: inline-block"></span>Missing 47</span>
+            </div>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(30, minmax(0, 1fr)); gap: 4px">
+            <sc-for list="{{ parts }}" as="p" hint-placeholder-count="90">
+              <button type="button" aria-label="{{ p.label }}" title="{{ p.label }}" onClick="{{ p.pick }}" style="height: 28px; border-radius: 4px; border: 2px solid {{ p.ring }}; background: {{ p.fill }}; cursor: pointer; padding: 0"></button>
+            </sc-for>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; padding: 14px 16px; border-radius: 10px; background: #F7F8F9; border: 1px solid #E1E3E8">
+            <div style="display: flex; flex-direction: column; gap: 4px; min-width: 180px">
+              <span style="font-size: 12px; color: #5B6679">Selected partition</span>
+              <span style="font-family: 'Geist Mono', monospace; font-size: 15px; font-weight: 500">{{ sel.date }}</span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 4px; min-width: 140px">
+              <span style="font-size: 12px; color: #5B6679">State</span>
+              <span style="font-size: 14px; font-weight: 500; color: {{ sel.color }}">{{ sel.state }}</span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 4px; min-width: 200px; flex: 1">
+              <span style="font-size: 12px; color: #5B6679">Latest run</span>
+              <span style="font-size: 14px">{{ sel.run }}</span>
+            </div>
+            <a href="Backfill.dc.html" style="display: flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 8px; background: #030615; color: #FFFFFF; font-size: 14px; font-weight: 500; text-decoration: none">Materialize this partition</a>
+          </div>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{ isEvents }}" hint-placeholder-val="{{ false }}">
+        <section style="background: #FFFFFF; border: 1px solid #E1E3E8; border-radius: 12px; overflow: hidden">
+          <div style="padding: 14px 18px; border-bottom: 1px solid #E1E3E8"><h2 style="margin: 0; font-size: 15px; font-weight: 600">Events</h2></div>
+          <sc-for list="{{ events }}" as="e" hint-placeholder-count="6">
+            <div style="display: grid; grid-template-columns: 96px 20px minmax(0, 1fr); gap: 12px; align-items: start; padding: 12px 18px; border-bottom: 1px solid #F0F1F3">
+              <span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #5B6679; padding-top: 1px">{{ e.time }}</span>
+              <span style="width: 10px; height: 10px; border-radius: 50%; background: {{ e.dot }}; margin-top: 4px; display: block"></span>
+              <span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 13px; font-weight: 500">{{ e.title }}</span><span style="font-size: 12px; color: #5B6679">{{ e.meta }}</span></span>
+            </div>
+          </sc-for>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{ isChecks }}" hint-placeholder-val="{{ false }}">
+        <section style="background: #FFFFFF; border: 1px solid #E1E3E8; border-radius: 12px; overflow: hidden">
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-bottom: 1px solid #E1E3E8"><h2 style="margin: 0; font-size: 15px; font-weight: 600">Asset checks</h2><a href="Checks.dc.html" style="font-size: 13px; font-weight: 500; text-decoration: none">All checks</a></div>
+          <table class="mt" style="width: 100%">
+            <thead>
+              <tr>
+                <th scope="col" style="width: 34%">Check</th>
+                <th scope="col" style="width: 18%">Severity</th>
+                <th scope="col" style="width: 22%">Result</th>
+                <th scope="col" style="width: 26%">Last run</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td style="font-family: 'Geist Mono', monospace; font-size: 12px">unique_customer_id</td><td>Blocking</td><td style="color: #1C7D56; font-weight: 500">Passed</td><td>11:10</td></tr>
+              <tr><td style="font-family: 'Geist Mono', monospace; font-size: 12px">not_null_account_owner</td><td>Blocking</td><td style="color: #1C7D56; font-weight: 500">Passed</td><td>11:10</td></tr>
+              <tr><td style="font-family: 'Geist Mono', monospace; font-size: 12px">row_count_within_5pct</td><td>Warning</td><td style="color: #1C7D56; font-weight: 500">Passed</td><td>11:10</td></tr>
+              <tr><td style="font-family: 'Geist Mono', monospace; font-size: 12px">freshness_6h</td><td>Warning</td><td style="color: #1C7D56; font-weight: 500">Passed</td><td>11:10</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </sc-if>
+    </div>
+
+    <aside style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+      <section style="background: #FFFFFF; border: 1px solid #E1E3E8; border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px">
+        <h2 style="margin: 0; font-size: 15px; font-weight: 600">Definition</h2>
+        <dl style="margin: 0; display: flex; flex-direction: column; gap: 10px; font-size: 13px">
+          <div style="display: flex; justify-content: space-between; gap: 12px"><dt style="color: #5B6679">Snowflake table</dt><dd style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; text-align: right">ANALYTICS.SEMANTIC.CUSTOMER_360</dd></div>
+          <div style="display: flex; justify-content: space-between; gap: 12px"><dt style="color: #5B6679">dbt model</dt><dd style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; text-align: right">models/semantic/customer_360.sql</dd></div>
+          <div style="display: flex; justify-content: space-between; gap: 12px"><dt style="color: #5B6679">Workflow</dt><dd style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px">DbtBuildWorkflow</dd></div>
+          <div style="display: flex; justify-content: space-between; gap: 12px"><dt style="color: #5B6679">Task queue</dt><dd style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px">dbt-workers</dd></div>
+          <div style="display: flex; justify-content: space-between; gap: 12px"><dt style="color: #5B6679">Partitions</dt><dd style="margin: 0">Daily, from 2024-01-01</dd></div>
+          <div style="display: flex; justify-content: space-between; gap: 12px"><dt style="color: #5B6679">Automation</dt><dd style="margin: 0">Eager</dd></div>
+          <div style="display: flex; justify-content: space-between; gap: 12px"><dt style="color: #5B6679">Freshness</dt><dd style="margin: 0">Within 6 hours</dd></div>
+          <div style="display: flex; justify-content: space-between; gap: 12px"><dt style="color: #5B6679">Owner</dt><dd style="margin: 0">analytics</dd></div>
+        </dl>
+      </section>
+      <section style="background: #FFFFFF; border: 1px solid #E1E3E8; border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-size: 15px; font-weight: 600">Upstream</h2><a href="AssetGraph.dc.html" style="font-size: 13px; font-weight: 500; text-decoration: none">Open lineage</a></div>
+        <a href="AssetDetail.dc.html" style="display: flex; justify-content: space-between; align-items: center; min-height: 36px; padding: 0 10px; border-radius: 8px; background: #F7F8F9; font-family: 'Geist Mono', monospace; font-size: 12px; color: #030615; text-decoration: none">clean_crm_accounts<span style="width: 8px; height: 8px; border-radius: 50%; background: #2ECC81; display: inline-block"></span></a>
+        <a href="AssetDetail.dc.html" style="display: flex; justify-content: space-between; align-items: center; min-height: 36px; padding: 0 10px; border-radius: 8px; background: #F7F8F9; font-family: 'Geist Mono', monospace; font-size: 12px; color: #030615; text-decoration: none">clean_billing_invoices<span style="width: 8px; height: 8px; border-radius: 50%; background: #C72A1C; display: inline-block"></span></a>
+        <a href="AssetDetail.dc.html" style="display: flex; justify-content: space-between; align-items: center; min-height: 36px; padding: 0 10px; border-radius: 8px; background: #F7F8F9; font-family: 'Geist Mono', monospace; font-size: 12px; color: #030615; text-decoration: none">clean_support_tickets<span style="width: 8px; height: 8px; border-radius: 50%; background: #858FA1; display: inline-block"></span></a>
+        <span style="font-size: 12px; line-height: 18px; color: #5B6679">The reconciler waits for running parents and debounces changes before it starts a new materialization.</span>
+      </section>
+    </aside>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 'overview', part: 89 };
+  }
+  renderVals() {
+    const tab = this.state.tab;
+    const tabs = [['overview', 'Overview'], ['partitions', 'Partitions'], ['events', 'Events'], ['checks', 'Checks']].map(([id, label]) => ({
+      label,
+      sel: tab === id ? 'true' : 'false',
+      c: tab === id ? '#030615' : '#5B6679',
+      b: tab === id ? '#4F43DD' : 'transparent',
+      pick: () => this.setState({ tab: id }),
+    }));
+    const mins = [3.1, 2.9, 3.4, 3.0, 2.6, 3.3, 3.6, 4.1, 3.5, 3.2, 3.0, 3.4, 3.3, 3.2];
+    const days = ['3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16'];
+    const spark = mins.map((m, i) => {
+      const h = Math.round((m / 4.5) * 130);
+      return { x: i * 50 + 8, y: 130 - h, h, fill: i === 7 ? '#4F43DD' : '#B9B4F1', d: 'Dec ' + days[i] };
+    });
+    const start = new Date(Date.UTC(2026, 8, 18));
+    const fmt = (i) => new Date(start.getTime() + i * 86400000).toISOString().slice(0, 10);
+    const stateOf = (i) => {
+      if (i === 41 || i === 63) return 'failed';
+      if (i >= 31 && i <= 34) return 'running';
+      if (i >= 35 && i <= 83) return 'missing';
+      return 'ok';
+    };
+    const look = {
+      ok: { fill: '#2ECC81', name: 'Materialized', color: '#1C7D56' },
+      failed: { fill: '#C72A1C', name: 'Failed', color: '#7F2A29' },
+      running: { fill: '#4F43DD', name: 'In progress, bf-1042', color: '#302B8D' },
+      missing: { fill: '#E1E3E8', name: 'Missing, queued in bf-1042', color: '#3F485B' },
+    };
+    const parts = [];
+    for (let i = 0; i < 90; i++) {
+      const s = stateOf(i);
+      parts.push({
+        label: fmt(i) + ', ' + look[s].name,
+        fill: look[s].fill,
+        ring: this.state.part === i ? '#030615' : 'transparent',
+        pick: () => this.setState({ part: i }),
+      });
+    }
+    const ps = stateOf(this.state.part);
+    const runText = {
+      ok: 'b4e1c972, succeeded in 3m 12s',
+      failed: '9d02aa41, failed: blocking check unique_customer_id',
+      running: '5aa07c6e, running in backfill bf-1042',
+      missing: 'Not run yet. Queued in backfill bf-1042.',
+    };
+    const sel = { date: fmt(this.state.part), state: look[ps].name, color: look[ps].color, run: runText[ps] };
+    const events = [
+      { time: '11:10', dot: '#2ECC81', title: 'Materialized partition 2026-12-16', meta: 'Run b4e1c972 · reconciler, after clean_crm_accounts changed' },
+      { time: '11:10', dot: '#2ECC81', title: '4 checks passed', meta: 'unique_customer_id, not_null_account_owner, row_count_within_5pct, freshness_6h' },
+      { time: '11:07', dot: '#858FA1', title: 'Reconciler debounced 2 parent updates', meta: 'clean_crm_accounts and clean_product_events changed within 90 seconds' },
+      { time: '10:18', dot: '#FEA319', title: 'Held back while clean_billing_invoices check failed', meta: 'Blocking check amount_non_negative' },
+      { time: '06:00', dot: '#4F43DD', title: 'Backfill bf-1042 started', meta: '90 daily partitions, priority 4, 4 at a time' },
+      { time: '05:10', dot: '#2ECC81', title: 'Materialized partition 2026-12-16', meta: 'Run 1fe8d020 · schedule' },
+    ];
+    return {
+      tabs,
+      spark,
+      parts,
+      sel,
+      events,
+      isOverview: tab === 'overview',
+      isPartitions: tab === 'partitions',
+      isEvents: tab === 'events',
+      isChecks: tab === 'checks',
+    };
+  }
+}
+</script>
+</body>
+</html>

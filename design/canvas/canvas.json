@@ -14,108 +14,116 @@
    "x": 0,
    "y": 0,
    "w": 1440,
-   "h": 1240,
+   "h": 880,
    "title": "Overview",
    "expand": "fill",
    "is_interactive": true
   },
-  "AssetDetail.dc.html": {
-   "x": 0,
-   "y": 1360,
+  "Assets.dc.html": {
+   "x": 1520,
+   "y": 0,
    "w": 1440,
-   "h": 1180,
+   "h": 900,
+   "title": "Assets",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AssetDetail.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 860,
    "title": "Asset detail",
    "expand": "fill",
    "is_interactive": true
   },
-  "Backfill.dc.html": {
-   "x": 3040,
-   "y": 1360,
-   "w": 1440,
-   "h": 1060,
-   "title": "Backfills",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "TopNav.dc.html": {
-   "x": 0,
-   "y": 4140,
-   "w": 1440,
-   "h": 56,
-   "title": "Top navigation (component)"
-  },
-  "AssetGraph.dc.html": {
-   "x": 1520,
-   "y": 0,
-   "w": 1440,
-   "h": 1240,
-   "title": "Asset lineage",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "Catalog.dc.html": {
-   "x": 3040,
-   "y": 0,
-   "w": 1440,
-   "h": 1100,
-   "title": "Asset catalog",
-   "expand": "fill",
-   "is_interactive": true
-  },
   "Runs.dc.html": {
-   "x": 1520,
-   "y": 1360,
+   "x": 0,
+   "y": 1020,
    "w": 1440,
-   "h": 1100,
+   "h": 760,
    "title": "Runs",
    "expand": "fill",
    "is_interactive": true
   },
-  "Automation.dc.html": {
-   "x": 0,
-   "y": 2780,
+  "RunDetail.dc.html": {
+   "x": 1520,
+   "y": 1020,
    "w": 1440,
-   "h": 920,
-   "title": "Automation",
+   "h": 820,
+   "title": "Run detail",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Backfills.dc.html": {
+   "x": 3040,
+   "y": 1020,
+   "w": 1440,
+   "h": 760,
+   "title": "Backfills",
    "expand": "fill",
    "is_interactive": true
   },
   "Checks.dc.html": {
-   "x": 1520,
-   "y": 2780,
+   "x": 0,
+   "y": 1960,
    "w": 1440,
-   "h": 1020,
-   "title": "Asset checks",
+   "h": 1000,
+   "title": "Checks",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Automation.dc.html": {
+   "x": 1520,
+   "y": 1960,
+   "w": 1440,
+   "h": 860,
+   "title": "Automation",
    "expand": "fill",
    "is_interactive": true
   },
   "Migration.dc.html": {
    "x": 3040,
-   "y": 2780,
+   "y": 1960,
    "w": 1440,
-   "h": 1240,
+   "h": 1060,
    "title": "Migration from Dagster",
    "expand": "fill",
    "is_interactive": true
+  },
+  "SideNav.dc.html": {
+   "x": 0,
+   "y": 3140,
+   "w": 232,
+   "h": 900,
+   "title": "Sidebar (component)"
+  },
+  "TopBar.dc.html": {
+   "x": 312,
+   "y": 3140,
+   "w": 1208,
+   "h": 64,
+   "title": "Top bar (component)"
   }
  },
  "order": [
   "Main.dc.html",
-  "AssetGraph.dc.html",
-  "Catalog.dc.html",
+  "Assets.dc.html",
   "AssetDetail.dc.html",
   "Runs.dc.html",
-  "Backfill.dc.html",
-  "Automation.dc.html",
+  "RunDetail.dc.html",
+  "Backfills.dc.html",
   "Checks.dc.html",
+  "Automation.dc.html",
   "Migration.dc.html",
-  "TopNav.dc.html"
+  "SideNav.dc.html",
+  "TopBar.dc.html"
  ],
  "notes": {
   "intro": {
    "x": 0,
    "y": -300,
-   "text": "Data UI for Temporal, Dagster-inspired look: what engineers see in place of the Dagster UI (sample data)",
+   "text": "Data UI for Temporal, Acquia-inspired look: lean pages, details on click and hover (sample data)",
    "kind": "title1",
    "maxW": 4480
   }

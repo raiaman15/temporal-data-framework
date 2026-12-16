@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Assets</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F6FA}
+a{color:#B80E59}a:hover{color:#8F0B45}
+.tb{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px}
+.tb th{font-weight:500;font-size:12px;color:#5F6485;text-align:left;padding:12px 16px;border-bottom:1px solid #E3E5EE;background:#FAFBFD}
+.tb td{padding:14px 16px;border-bottom:1px solid #EEF0F5;color:#141938;vertical-align:middle}
+.tb tbody tr:last-child td{border-bottom:none}
+</style>
+</helmet>
+<div style="position: relative; display: flex; flex-wrap: wrap; min-height: 100vh; background: #F5F6FA; font-family: Inter, system-ui, sans-serif; color: #141938">
+  <div style="flex: 0 0 232px; align-self: stretch; display: flex; flex-direction: column">
+    <dc-import name="SideNav" active="assets" hint-size="232px,100%"></dc-import>
+  </div>
+  <div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="TopBar" hint-size="100%,64px"></dc-import>
+    <main style="width: 100%; max-width: 1160px; margin: 0 auto; box-sizing: border-box; padding: 28px 32px 56px; display: flex; flex-direction: column; gap: 24px">
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+        <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+          
+          <h1 style="margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.01em">Assets</h1>
+          <p style="margin: 0; font-size: 14px; line-height: 20px; color: #5F6485">Every table the pipelines produce, from raw sources to the semantic models. Hover over an asset for its status, click to open it.</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px"><div role="group" style="display: inline-flex; padding: 3px; gap: 2px; background: #EEF0F5; border-radius: 10px">
+            <sc-for list="{{ views }}" as="v" hint-placeholder-count="2">
+              <button type="button" onClick="{{ v.pick }}" aria-pressed="{{ v.pressed }}" style="min-height: 34px; padding: 0 14px; border: none; border-radius: 8px; background: {{ v.bg }}; color: {{ v.c }}; box-shadow: {{ v.sh }}; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer">{{ v.label }}</button>
+            </sc-for>
+          </div></div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <sc-for list="{{ groups }}" as="g" hint-placeholder-count="4">
+          <button type="button" onClick="{{ g.pick }}" aria-pressed="{{ g.pressed }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid {{ g.border }}; background: {{ g.bg }}; color: {{ g.c }}; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer">{{ g.label }}<span style="font-size: 12px; color: {{ g.nc }}">{{ g.n }}</span></button>
+        </sc-for>
+      </div>
+      <sc-if value="{{ isGraph }}" hint-placeholder-val="{{ true }}">
+        <section aria-label="Asset lineage graph" style="background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; box-shadow: 0 1px 2px rgba(20, 25, 56, 0.04); overflow-x: auto">
+          <div style="position: relative; width: 1016px; height: 544px; margin: 0 auto">
+            <div style="position: absolute; left: 16px; top: 12px; width: 264px; height: 520px; box-sizing: border-box; background: #FAFBFD; border: 1px solid #EEF0F5; border-radius: 12px"></div><div style="position: absolute; left: 32px; top: 24px; font-size: 12px; font-weight: 600; color: #4A4F6E; white-space: nowrap">Sources <span style="font-weight: 400; color: #5F6485">· 6</span></div><div style="position: absolute; left: 356px; top: 12px; width: 264px; height: 520px; box-sizing: border-box; background: #FAFBFD; border: 1px solid #EEF0F5; border-radius: 12px"></div><div style="position: absolute; left: 372px; top: 24px; font-size: 12px; font-weight: 600; color: #4A4F6E; white-space: nowrap">Clean models <span style="font-weight: 400; color: #5F6485">· 6</span></div><div style="position: absolute; left: 736px; top: 12px; width: 264px; height: 520px; box-sizing: border-box; background: #FAFBFD; border: 1px solid #EEF0F5; border-radius: 12px"></div><div style="position: absolute; left: 752px; top: 24px; font-size: 12px; font-weight: 600; color: #4A4F6E; white-space: nowrap">Semantic models <span style="font-weight: 400; color: #5F6485">· 3</span></div>
+            <svg role="img" aria-label="From src_crm_accounts to clean_crm_accounts" width="107" height="8" viewBox="0 0 107 8" preserveAspectRatio="none" style="position: absolute; left: 264px; top: 82px; width: 107px; height: 8px; overflow: visible; fill: none; stroke: #B9BDD6; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-1" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#B9BDD6" stroke="none" style="stroke: none; fill: #B9BDD6; fill: context-stroke"></path></marker></defs><path d="M 0 4 L 103 4" marker-end="url(#dc-arrow-head-filled-1)"></path></svg><svg role="img" aria-label="From src_billing_invoices to clean_billing_invoices" width="107" height="8" viewBox="0 0 107 8" preserveAspectRatio="none" style="position: absolute; left: 264px; top: 162px; width: 107px; height: 8px; overflow: visible; fill: none; stroke: #B9BDD6; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-2" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#B9BDD6" stroke="none" style="stroke: none; fill: #B9BDD6; fill: context-stroke"></path></marker></defs><path d="M 0 4 L 103 4" marker-end="url(#dc-arrow-head-filled-2)"></path></svg><svg role="img" aria-label="From src_support_tickets to clean_support_tickets" width="107" height="8" viewBox="0 0 107 8" preserveAspectRatio="none" style="position: absolute; left: 264px; top: 242px; width: 107px; height: 8px; overflow: visible; fill: none; stroke: #B9BDD6; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-3" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#B9BDD6" stroke="none" style="stroke: none; fill: #B9BDD6; fill: context-stroke"></path></marker></defs><path d="M 0 4 L 103 4" marker-end="url(#dc-arrow-head-filled-3)"></path></svg><svg role="img" aria-label="From src_marketing_leads to clean_marketing_leads" width="107" height="8" viewBox="0 0 107 8" preserveAspectRatio="none" style="position: absolute; left: 264px; top: 322px; width: 107px; height: 8px; overflow: visible; fill: none; stroke: #B9BDD6; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-4" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#B9BDD6" stroke="none" style="stroke: none; fill: #B9BDD6; fill: context-stroke"></path></marker></defs><path d="M 0 4 L 103 4" marker-end="url(#dc-arrow-head-filled-4)"></path></svg><svg role="img" aria-label="From src_web_sessions to clean_web_sessions" width="107" height="8" viewBox="0 0 107 8" preserveAspectRatio="none" style="position: absolute; left: 264px; top: 402px; width: 107px; height: 8px; overflow: visible; fill: none; stroke: #B9BDD6; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-5" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#B9BDD6" stroke="none" style="stroke: none; fill: #B9BDD6; fill: context-stroke"></path></marker></defs><path d="M 0 4 L 103 4" marker-end="url(#dc-arrow-head-filled-5)"></path></svg><svg role="img" aria-label="From src_product_events to clean_product_events" width="107" height="8" viewBox="0 0 107 8" preserveAspectRatio="none" style="position: absolute; left: 264px; top: 482px; width: 107px; height: 8px; overflow: visible; fill: none; stroke: #B9BDD6; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-6" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#B9BDD6" stroke="none" style="stroke: none; fill: #B9BDD6; fill: context-stroke"></path></marker></defs><path d="M 0 4 L 103 4" marker-end="url(#dc-arrow-head-filled-6)"></path></svg><svg aria-hidden="true" width="104" height="8" viewBox="0 0 104 8" preserveAspectRatio="none" style="position: absolute; left: 604px; top: 82px; width: 104px; height: 8px; overflow: visible; fill: none; stroke: #B9BDD6; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 104 4"></path></svg><svg aria-hidden="true" width="104" height="8" viewBox="0 0 104 8" preserveAspectRatio="none" style="position: absolute; left: 604px; top: 162px; width: 104px; height: 8px; overflow: visible; fill: none; stroke: #B9BDD6; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 104 4"></path></svg><svg aria-hidden="true" width="64" height="8" viewBox="0 0 64 8" preserveAspectRatio="none" style="position: absolute; left: 604px; top: 242px; width: 64px; height: 8px; overflow: visible; fill: none; stroke: #B9BDD6; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 64 4"></path></svg><svg aria-hidden="true" width="84" height="8" viewBox="0 0 84 8" preserveAspectRatio="none" style="position: absolute; left: 604px; top: 322px; width: 84px; height: 8px; overflow: visible; fill: none; stroke: #B9BDD6; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 84 4"></path></svg><svg aria-hidden="true" width="84" height="8" viewBox="0 0 84 8" preserveAspectRatio="none" style="position: absolute; left: 604px; top: 402px; width: 84px; height: 8px; overflow: visible; fill: none; stroke: #B9BDD6; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 84 4"></path></svg><svg aria-hidden="true" width="84" height="8" viewBox="0 0 84 8" preserveAspectRatio="none" style="position: absolute; left: 604px; top: 482px; width: 84px; height: 8px; overflow: visible; fill: none; stroke: #B9BDD6; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 84 4"></path></svg><svg aria-hidden="true" width="8" height="160" viewBox="0 0 8 160" preserveAspectRatio="none" style="position: absolute; left: 664px; top: 86px; width: 8px; height: 160px; overflow: visible; fill: none; stroke: #B9BDD6; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M 4 0 L 4 160"></path></svg><svg aria-hidden="true" width="8" height="80" viewBox="0 0 8 80" preserveAspectRatio="none" style="position: absolute; left: 704px; top: 86px; width: 8px; height: 80px; overflow: visible; fill: none; stroke: #B9BDD6; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M 4 0 L 4 80"></path></svg><svg aria-hidden="true" width="8" height="160" viewBox="0 0 8 160" preserveAspectRatio="none" style="position: absolute; left: 684px; top: 326px; width: 8px; height: 160px; overflow: visible; fill: none; stroke: #B9BDD6; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M 4 0 L 4 160"></path></svg><svg role="img" aria-label="From clean_crm_accounts and clean_billing_invoices to sem_revenue_daily" width="43" height="8" viewBox="0 0 43 8" preserveAspectRatio="none" style="position: absolute; left: 708px; top: 82px; width: 43px; height: 8px; overflow: visible; fill: none; stroke: #B9BDD6; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-16" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#B9BDD6" stroke="none" style="stroke: none; fill: #B9BDD6; fill: context-stroke"></path></marker></defs><path d="M 0 4 L 39 4" marker-end="url(#dc-arrow-head-filled-16)"></path></svg><svg role="img" aria-label="From clean_crm_accounts, clean_billing_invoices and clean_support_tickets to sem_customer_360" width="83" height="8" viewBox="0 0 83 8" preserveAspectRatio="none" style="position: absolute; left: 668px; top: 222px; width: 83px; height: 8px; overflow: visible; fill: none; stroke: #B9BDD6; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-17" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#B9BDD6" stroke="none" style="stroke: none; fill: #B9BDD6; fill: context-stroke"></path></marker></defs><path d="M 0 4 L 79 4" marker-end="url(#dc-arrow-head-filled-17)"></path></svg><svg role="img" aria-label="From clean_marketing_leads, clean_web_sessions and clean_product_events to sem_pipeline_funnel" width="63" height="8" viewBox="0 0 63 8" preserveAspectRatio="none" style="position: absolute; left: 688px; top: 402px; width: 63px; height: 8px; overflow: visible; fill: none; stroke: #B9BDD6; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-18" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#B9BDD6" stroke="none" style="stroke: none; fill: #B9BDD6; fill: context-stroke"></path></marker></defs><path d="M 0 4 L 59 4" marker-end="url(#dc-arrow-head-filled-18)"></path></svg>
+            <sc-for list="{{ nodes }}" as="d" hint-placeholder-count="15">
+              <a href="AssetDetail.dc.html" onMouseEnter="{{ d.enter }}" onMouseLeave="{{ d.leave }}" onFocus="{{ d.enter }}" onBlur="{{ d.leave }}" style="position: absolute; left: {{ d.left }}px; top: {{ d.top }}px; width: 232px; height: 52px; box-sizing: border-box; padding: 0 14px; display: flex; align-items: center; gap: 10px; background: #FFFFFF; border: 1px solid {{ d.border }}; border-radius: 10px; box-shadow: {{ d.shadow }}; opacity: {{ d.op }}; text-decoration: none; color: #141938">
+                <span style="width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex: none; width: 8px; height: 8px; background: {{ d.td }}"></span>
+                <span style="flex: 1; min-width: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12.5px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ d.name }}</span>
+              </a>
+            </sc-for>
+            <sc-if value="{{ tip.on }}" hint-placeholder-val="{{ true }}">
+              <div role="tooltip" style="position: absolute; z-index: 20; box-sizing: border-box; background: #141938; color: #FFFFFF; border-radius: 8px; padding: 10px 12px; font-size: 12px; line-height: 18px; box-shadow: 0 8px 24px rgba(20, 25, 56, 0.24); pointer-events: none; left: {{ tip.left }}px; top: {{ tip.top }}px; width: 260px">
+                <span style="display: flex; align-items: center; gap: 8px; font-weight: 600; margin-bottom: 6px"><span style="width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex: none; width: 8px; height: 8px; background: {{ tip.td }}"></span>{{ tip.status }}</span>
+                <sc-for list="{{ tip.rows }}" as="t" hint-placeholder-count="3">
+                  <span style="display: flex; justify-content: space-between; gap: 12px; color: #C9CCE0"><span>{{ t.l }}</span><span style="color: #FFFFFF">{{ t.v }}</span></span>
+                </sc-for>
+                <span style="display: block; margin-top: 6px; color: #9AA0C3">Click to open</span>
+              </div>
+            </sc-if>
+          </div>
+        </section>
+      </sc-if>
+      <sc-if value="{{ isList }}" hint-placeholder-val="{{ false }}">
+        <section aria-label="Asset list" style="background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; box-shadow: 0 1px 2px rgba(20, 25, 56, 0.04); overflow-x: auto">
+          <table class="tb" style="min-width: 760px">
+            <thead>
+              <tr>
+                <th scope="col" style="width: 34%">Asset</th>
+                <th scope="col" style="width: 18%">Group</th>
+                <th scope="col" style="width: 22%">Status</th>
+                <th scope="col" style="width: 26%">Last updated</th>
+              </tr>
+            </thead>
+            <tbody>
+              <sc-for list="{{ rows }}" as="d" hint-placeholder-count="15">
+                <tr>
+                  <td><a href="AssetDetail.dc.html" style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; font-weight: 500; text-decoration: none">{{ d.name }}</a></td>
+                  <td style="color: #4A4F6E">{{ d.group }}</td>
+                  <td><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; border-radius: 999px; padding: 3px 10px; white-space: nowrap; color: {{ d.tc }}; background: {{ d.tb }}"><span style="width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex: none; background: {{ d.td }}"></span>{{ d.status }}</span></td>
+                  <td style="color: #4A4F6E">{{ d.updated }}</td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </section>
+      </sc-if>
+    </main>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 900}}'>
+class Component extends DCLogic {
+  seg(opts, cur, key) {
+    return opts.map(([id, label]) => ({
+      label,
+      pressed: cur === id ? 'true' : 'false',
+      bg: cur === id ? '#FFFFFF' : 'transparent',
+      c: cur === id ? '#141938' : '#4A4F6E',
+      sh: cur === id ? '0 1px 2px rgba(20, 25, 56, 0.12)' : 'none',
+      pick: () => this.setState({ [key]: id }),
+    }));
+  }
+  st(k) {
+    const S = {
+      ok: { tc: '#0B6B4B', tb: '#E6F5EF', td: '#14A06F' },
+      fail: { tc: '#B42318', tb: '#FDECEA', td: '#E5483B' },
+      warn: { tc: '#8A5300', tb: '#FFF3DC', td: '#F5A524' },
+      run: { tc: '#2453D4', tb: '#E9EEFC', td: '#3B6BF0' },
+      idle: { tc: '#4A4F6E', tb: '#EEF0F5', td: '#8E93B5' },
+    };
+    return S[k];
+  }
+  constructor(props) {
+    super(props);
+    this.state = { view: 'graph', group: 'all', hover: 'sem_customer_360' };
+  }
+  renderVals() {
+    const T = [60, 140, 220, 300, 380, 460];
+    const A = [
+      ['src_crm_accounts', 'src', 'ok', 'Up to date', '11:04', 'Salesforce, hourly'],
+      ['src_billing_invoices', 'src', 'ok', 'Up to date', '10:09', 'Stripe, every 2 hours'],
+      ['src_support_tickets', 'src', 'run', 'Retrying', '11:02', 'Zendesk, hourly'],
+      ['src_marketing_leads', 'src', 'ok', 'Up to date', '08:14', 'HubSpot, every 4 hours'],
+      ['src_web_sessions', 'src', 'warn', 'Late', '06:31', 'S3 export, every 3 hours'],
+      ['src_product_events', 'src', 'ok', 'Up to date', '11:22', 'Kafka, hourly'],
+      ['clean_crm_accounts', 'clean', 'ok', 'Up to date', '11:09', 'dbt, eager'],
+      ['clean_billing_invoices', 'clean', 'fail', 'Check failed', '10:18', 'dbt, eager'],
+      ['clean_support_tickets', 'clean', 'idle', 'Waiting on upstream', '09:07', 'dbt, eager'],
+      ['clean_marketing_leads', 'clean', 'ok', 'Up to date', '08:20', 'dbt, eager'],
+      ['clean_web_sessions', 'clean', 'warn', 'Late', '06:36', 'dbt, eager'],
+      ['clean_product_events', 'clean', 'ok', 'Up to date', '11:26', 'dbt, eager'],
+      ['sem_revenue_daily', 'sem', 'warn', 'Held back by a check', '06:12', 'dbt, eager, daily partitions'],
+      ['sem_customer_360', 'sem', 'run', 'Backfill running', '11:09', 'dbt, eager, daily partitions'],
+      ['sem_pipeline_funnel', 'sem', 'warn', 'Late', '06:40', 'dbt, eager, daily partitions'],
+    ];
+    const GN = { src: 'Sources', clean: 'Clean models', sem: 'Semantic models' };
+    const X = { src: 32, clean: 372, sem: 752 };
+    const SEMTOP = { sem_revenue_daily: 60, sem_customer_360: 200, sem_pipeline_funnel: 380 };
+    const g = this.state.group;
+    let ci = { src: 0, clean: 0 };
+    const all = A.map(([name, grp, k, status, updated, src]) => {
+      const top = grp === 'sem' ? SEMTOP[name] : T[ci[grp]++];
+      return { name, grp, k, status, updated, src, top, left: X[grp] };
+    });
+    const nodes = all.map((a) => {
+      const on = this.state.hover === a.name;
+      const dim = g !== 'all' && g !== a.grp;
+      return { ...a, ...this.st(a.k), op: dim ? 0.35 : 1,
+        border: on ? '#E1126E' : '#D5D8E5', shadow: on ? '0 0 0 3px #FCE8F1' : '0 1px 2px rgba(20, 25, 56, 0.06)',
+        enter: () => this.setState({ hover: a.name }), leave: () => this.setState({ hover: null }) };
+    });
+    const h = all.find((a) => a.name === this.state.hover);
+    const tip = h
+      ? { on: true, left: h.left, top: h.top + 60, status: h.status, ...this.st(h.k),
+          rows: [['Last updated', h.updated], ['Runs on', h.src], ['Group', GN[h.grp]]].map(([l, v]) => ({ l, v })) }
+      : { on: false, left: 0, top: 0, status: '', td: '', rows: [] };
+    const counts = { all: 15, src: 6, clean: 6, sem: 3 };
+    const groups = [['all', 'All assets'], ['src', 'Sources'], ['clean', 'Clean models'], ['sem', 'Semantic models']].map(([id, label]) => {
+      const on = g === id;
+      return { label, n: counts[id], pressed: on ? 'true' : 'false', border: on ? '#141938' : '#D5D8E5', bg: on ? '#141938' : '#FFFFFF', c: on ? '#FFFFFF' : '#141938', nc: on ? '#C9CCE0' : '#5F6485',
+        pick: () => this.setState({ group: id }) };
+    });
+    const rows = all.filter((a) => g === 'all' || a.grp === g).map((a) => ({ name: a.name, group: GN[a.grp], updated: 'Today, ' + a.updated, ...this.st(a.k), status: a.status }));
+    return {
+      views: this.seg([['graph', 'Graph'], ['list', 'List']], this.state.view, 'view'),
+      groups, nodes, tip, rows,
+      isGraph: this.state.view === 'graph',
+      isList: this.state.view === 'list',
+    };
+  }
+}
+</script>
+</body>
+</html>

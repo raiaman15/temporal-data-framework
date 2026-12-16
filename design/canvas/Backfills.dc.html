@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Backfills</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F6FA}
+a{color:#B80E59}a:hover{color:#8F0B45}
+.tb{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px}
+.tb th{font-weight:500;font-size:12px;color:#5F6485;text-align:left;padding:12px 16px;border-bottom:1px solid #E3E5EE;background:#FAFBFD}
+.tb td{padding:14px 16px;border-bottom:1px solid #EEF0F5;color:#141938;vertical-align:middle}
+.tb tbody tr:last-child td{border-bottom:none}
+</style>
+</helmet>
+<div style="position: relative; display: flex; flex-wrap: wrap; min-height: 100vh; background: #F5F6FA; font-family: Inter, system-ui, sans-serif; color: #141938">
+  <div style="flex: 0 0 232px; align-self: stretch; display: flex; flex-direction: column">
+    <dc-import name="SideNav" active="backfills" hint-size="232px,100%"></dc-import>
+  </div>
+  <div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="TopBar" hint-size="100%,64px"></dc-import>
+    <main style="width: 100%; max-width: 1160px; margin: 0 auto; box-sizing: border-box; padding: 28px 32px 56px; display: flex; flex-direction: column; gap: 24px">
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+        <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+          
+          <h1 style="margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.01em">Backfills</h1>
+          <p style="margin: 0; font-size: 14px; line-height: 20px; color: #5F6485">Rebuild past partitions in the background, with a priority and a limit on how many run at once.</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px"><button type="button" onClick="{{ openNew }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border: none; border-radius: 8px; background: #E1126E; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M12 5v14M5 12h14"></path></svg>New backfill</button></div>
+      </div>
+      <section aria-label="Backfills" style="background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; box-shadow: 0 1px 2px rgba(20, 25, 56, 0.04); overflow-x: auto">
+        <table class="tb" style="min-width: 820px">
+          <thead><tr><th scope="col" style="width: 12%">Backfill</th><th scope="col" style="width: 24%">Asset</th><th scope="col" style="width: 16%">Status</th><th scope="col" style="width: 26%">Progress</th><th scope="col" style="width: 12%">Started</th><th scope="col" style="width: 10%"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Actions</span></th></tr></thead>
+          <tbody>
+            <sc-for list="{{ rows }}" as="r" hint-placeholder-count="3">
+              <tr>
+                <td style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; font-weight: 500">{{ r.id }}</td>
+                <td style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px">{{ r.asset }}</td>
+                <td><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; border-radius: 999px; padding: 3px 10px; white-space: nowrap; color: {{ r.tc }}; background: {{ r.tb }}"><span style="width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex: none; background: {{ r.td }}"></span>{{ r.status }}</span></td>
+                <td><span style="display: flex; align-items: center; gap: 10px"><span style="flex: 1; height: 6px; border-radius: 999px; background: #EEF0F5; overflow: hidden; display: flex"><span style="width: {{ r.pct }}%; background: {{ r.td }}"></span></span><span style="font-size: 13px; color: #4A4F6E; min-width: 92px">{{ r.prog }}</span></span></td>
+                <td style="color: #4A4F6E">{{ r.start }}</td>
+                <td style="text-align: right"><button type="button" onClick="{{ r.open }}" aria-label="{{ r.aria }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 1px solid #D5D8E5; border-radius: 8px; background: #FFFFFF; color: #141938; font: inherit; font-size: 14px; font-weight: 500; text-decoration: none; cursor: pointer; min-height: 34px; font-size: 13px">View</button></td>
+              </tr>
+            </sc-for>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+  <sc-if value="{{ drawer.open }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; z-index: 30">
+      <button type="button" aria-label="Close panel" onClick="{{ drawer.close }}" style="position: absolute; inset: 0; width: 100%; height: 100%; border: none; padding: 0; background: rgba(20, 25, 56, 0.32); cursor: pointer"></button>
+      <aside role="dialog" aria-modal="true" aria-labelledby="dr-h" style="position: absolute; top: 0; right: 0; bottom: 0; width: min(480px, 100%); box-sizing: border-box; background: #FFFFFF; box-shadow: -12px 0 32px rgba(20, 25, 56, 0.18); display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif; color: #141938">
+        <div style="display: flex; align-items: flex-start; gap: 12px; padding: 20px 24px; border-bottom: 1px solid #E3E5EE">
+          <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+            <h2 id="dr-h" style="margin: 0; font-size: 18px; font-weight: 600">{{ drawer.title }}</h2>
+            <span style="font-size: 13px; color: #5F6485">{{ drawer.sub }}</span>
+          </div>
+          <button type="button" aria-label="Close" onClick="{{ drawer.close }}" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border: none; border-radius: 8px; background: #F5F6FA; color: #141938; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+        </div>
+        <div style="flex: 1; overflow-y: auto; padding: 20px 24px; display: flex; flex-direction: column; gap: 20px">
+          <sc-if value="{{ drawer.isView }}" hint-placeholder-val="{{ true }}">
+            <div style="display: flex; flex-direction: column; gap: 20px">
+              <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+                <sc-for list="{{ drawer.stats }}" as="s" hint-placeholder-count="4">
+                  <span style="display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 10px; background: #F5F6FA"><span style="font-size: 12px; color: #4A4F6E">{{ s.l }}</span><span style="font-size: 18px; font-weight: 600">{{ s.v }}</span></span>
+                </sc-for>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 8px">
+                <span style="font-size: 13px; font-weight: 600">Partitions</span>
+                <div style="display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 3px">
+                  <sc-for list="{{ drawer.cells }}" as="c" hint-placeholder-count="90"><span title="{{ c.tip }}" style="height: 18px; border-radius: 3px; background: {{ c.fill }}; display: block"></span></sc-for>
+                </div>
+              </div>
+              <dl style="margin: 0; display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 10px 12px; font-size: 13px">
+                <dt style="color: #5F6485">Priority</dt><dd style="margin: 0">{{ drawer.prio }}</dd>
+                <dt style="color: #5F6485">Runs at once</dt><dd style="margin: 0">{{ drawer.conc }}</dd>
+                <dt style="color: #5F6485">Started by</dt><dd style="margin: 0">{{ drawer.by }}</dd>
+              </dl>
+            </div>
+          </sc-if>
+          <sc-if value="{{ drawer.isNew }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; gap: 20px">
+              <div style="display: flex; flex-direction: column; gap: 6px">
+                <label for="bf-asset" style="font-size: 13px; font-weight: 600">Asset</label>
+                <select id="bf-asset" style="min-height: 40px; padding: 0 10px; border: 1px solid #D5D8E5; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: 14px; font-family: 'JetBrains Mono', ui-monospace, monospace"><option>sem_customer_360</option><option>sem_revenue_daily</option><option>sem_pipeline_funnel</option></select>
+              </div>
+              <fieldset style="margin: 0; padding: 0; border: none; display: flex; flex-direction: column; gap: 8px">
+                <legend style="font-size: 13px; font-weight: 600; padding: 0 0 8px">Partitions</legend>
+                <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+                  <sc-for list="{{ form.ranges }}" as="o" hint-placeholder-count="4">
+                    <button type="button" onClick="{{ o.pick }}" aria-pressed="{{ o.pressed }}" style="min-height: 44px; padding: 0 12px; border-radius: 8px; border: 1px solid {{ o.border }}; background: {{ o.bg }}; color: #141938; font: inherit; font-size: 13px; font-weight: 500; text-align: left; cursor: pointer">{{ o.label }}</button>
+                  </sc-for>
+                </div>
+              </fieldset>
+              <fieldset style="margin: 0; padding: 0; border: none">
+                <legend style="font-size: 13px; font-weight: 600; padding: 0 0 8px">Priority <span style="font-weight: 400; color: #5F6485">(1 runs first)</span></legend>
+                <div role="group" style="display: inline-flex; padding: 3px; gap: 2px; background: #EEF0F5; border-radius: 10px">
+            <sc-for list="{{ form.prios }}" as="o" hint-placeholder-count="2">
+              <button type="button" onClick="{{ o.pick }}" aria-pressed="{{ o.pressed }}" style="min-height: 34px; padding: 0 14px; border: none; border-radius: 8px; background: {{ o.bg }}; color: {{ o.c }}; box-shadow: {{ o.sh }}; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer">{{ o.label }}</button>
+            </sc-for>
+          </div>
+              </fieldset>
+              <fieldset style="margin: 0; padding: 0; border: none">
+                <legend style="font-size: 13px; font-weight: 600; padding: 0 0 8px">Partitions running at once</legend>
+                <div role="group" style="display: inline-flex; padding: 3px; gap: 2px; background: #EEF0F5; border-radius: 10px">
+            <sc-for list="{{ form.concs }}" as="o" hint-placeholder-count="2">
+              <button type="button" onClick="{{ o.pick }}" aria-pressed="{{ o.pressed }}" style="min-height: 34px; padding: 0 14px; border: none; border-radius: 8px; background: {{ o.bg }}; color: {{ o.c }}; box-shadow: {{ o.sh }}; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer">{{ o.label }}</button>
+            </sc-for>
+          </div>
+              </fieldset>
+              <div style="padding: 14px 16px; border-radius: 10px; background: #F5F6FA; font-size: 13px; line-height: 20px; color: #4A4F6E"><span style="display: block; font-weight: 600; color: #141938">{{ form.est }}</span>{{ form.estNote }}</div>
+            </div>
+          </sc-if>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; padding: 16px 24px; border-top: 1px solid #E3E5EE">
+          <sc-if value="{{ drawer.isView }}" hint-placeholder-val="{{ true }}">
+            <span style="display: flex; gap: 10px"><button type="button" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 1px solid #D5D8E5; border-radius: 8px; background: #FFFFFF; color: #141938; font: inherit; font-size: 14px; font-weight: 500; text-decoration: none; cursor: pointer; color: #B42318">Cancel backfill</button><button type="button" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 1px solid #D5D8E5; border-radius: 8px; background: #FFFFFF; color: #141938; font: inherit; font-size: 14px; font-weight: 500; text-decoration: none; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M9 5v14M15 5v14"></path></svg>Pause</button></span>
+          </sc-if>
+          <sc-if value="{{ drawer.isNew }}" hint-placeholder-val="{{ false }}">
+            <span style="display: flex; gap: 10px"><button type="button" onClick="{{ drawer.close }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 1px solid #D5D8E5; border-radius: 8px; background: #FFFFFF; color: #141938; font: inherit; font-size: 14px; font-weight: 500; text-decoration: none; cursor: pointer">Cancel</button><button type="button" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border: none; border-radius: 8px; background: #E1126E; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer">Start backfill</button></span>
+          </sc-if>
+        </div>
+      </aside>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 760}}'>
+class Component extends DCLogic {
+  seg(opts, cur, key) {
+    return opts.map(([id, label]) => ({
+      label,
+      pressed: cur === id ? 'true' : 'false',
+      bg: cur === id ? '#FFFFFF' : 'transparent',
+      c: cur === id ? '#141938' : '#4A4F6E',
+      sh: cur === id ? '0 1px 2px rgba(20, 25, 56, 0.12)' : 'none',
+      pick: () => this.setState({ [key]: id }),
+    }));
+  }
+  st(k) {
+    const S = {
+      ok: { tc: '#0B6B4B', tb: '#E6F5EF', td: '#14A06F' },
+      fail: { tc: '#B42318', tb: '#FDECEA', td: '#E5483B' },
+      warn: { tc: '#8A5300', tb: '#FFF3DC', td: '#F5A524' },
+      run: { tc: '#2453D4', tb: '#E9EEFC', td: '#3B6BF0' },
+      idle: { tc: '#4A4F6E', tb: '#EEF0F5', td: '#8E93B5' },
+    };
+    return S[k];
+  }
+  constructor(props) {
+    super(props);
+    this.state = { mode: null, bf: 'bf-1042', range: 3, prio: 3, conc: 4 };
+  }
+  renderVals() {
+    const B = {
+      'bf-1042': { asset: 'sem_customer_360', k: 'run', status: 'Running', done: 37, run: 4, fail: 2, total: 90, start: 'Today, 08:40', prio: '3 of 5', conc: '4', by: 'Aman' },
+      'bf-1041': { asset: 'sem_revenue_daily', k: 'ok', status: 'Completed', done: 30, run: 0, fail: 0, total: 30, start: 'Yesterday, 17:05', prio: '2 of 5', conc: '8', by: 'Aman' },
+      'bf-1040': { asset: 'clean_web_sessions', k: 'idle', status: 'Canceled', done: 7, run: 0, fail: 0, total: 60, start: '14 Dec, 10:12', prio: '4 of 5', conc: '2', by: 'Data platform team' },
+    };
+    const rows = Object.entries(B).map(([id, b]) => ({
+      id, asset: b.asset, ...this.st(b.k), status: b.status, start: b.start,
+      pct: Math.round((b.done / b.total) * 100), prog: b.done + ' of ' + b.total + ' done',
+      aria: 'View backfill ' + id, open: () => this.setState({ mode: 'view', bf: id }),
+    }));
+    const b = B[this.state.bf];
+    const cells = [];
+    for (let i = 0; i < b.total; i++) {
+      let fill = '#D5D8E5', tip = 'Queued';
+      if (this.state.bf === 'bf-1042') {
+        if (i < 39) { fill = '#14A06F'; tip = 'Done'; }
+        if (i === 12 || i === 29) { fill = '#E5483B'; tip = 'Failed'; }
+        if (i >= 39 && i < 43) { fill = '#3B6BF0'; tip = 'Running'; }
+      } else if (i < b.done) { fill = '#14A06F'; tip = 'Done'; }
+      else if (this.state.bf === 'bf-1040') { tip = 'Canceled'; }
+      cells.push({ fill, tip });
+    }
+    const queued = b.total - b.done - b.run - b.fail;
+    const R = [[7, 'Last 7 days'], [30, 'Last 30 days'], [90, 'Last 90 days'], [47, 'Only missing (47)']];
+    const ri = this.state.range;
+    const n = R[ri][0];
+    const waves = Math.ceil(n / this.state.conc);
+    const mins = waves * 4;
+    const pick = (on) => ({ border: on ? '#E1126E' : '#D5D8E5', bg: on ? '#FCE8F1' : '#FFFFFF', pressed: on ? 'true' : 'false' });
+    const mode = this.state.mode;
+    return {
+      rows,
+      openNew: () => this.setState({ mode: 'new' }),
+      drawer: {
+        open: !!mode, isView: mode === 'view', isNew: mode === 'new',
+        title: mode === 'new' ? 'New backfill' : this.state.bf,
+        sub: mode === 'new' ? 'Partitions run as Temporal child workflows' : b.asset + ' · ' + b.status.toLowerCase(),
+        close: () => this.setState({ mode: null }),
+        stats: [['Done', b.done], ['Running', b.run], ['Failed', b.fail], [this.state.bf === 'bf-1040' ? 'Canceled' : 'Queued', queued]].map(([l, v]) => ({ l, v })),
+        cells, prio: b.prio, conc: b.conc, by: b.by,
+      },
+      form: {
+        ranges: R.map(([, label], i) => ({ label, ...pick(ri === i), pick: () => this.setState({ range: i }) })),
+        prios: this.seg([1, 2, 3, 4, 5].map((p) => [p, String(p)]), this.state.prio, 'prio'),
+        concs: this.seg([1, 2, 4, 8].map((p) => [p, String(p)]), this.state.conc, 'conc'),
+        est: n + ' partitions, about ' + (mins >= 60 ? Math.floor(mins / 60) + 'h ' + (mins % 60) + 'm' : mins + 'm'),
+        estNote: waves + ' rounds of ' + this.state.conc + ' at about 4 minutes each. Eager runs keep priority 1, so they are never held up.',
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>
