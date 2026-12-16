@@ -5,14 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Schedules</title>
 <script src="./support.js"></script>
+<link rel="stylesheet" href="./ds/brand/styles.css">
 </head>
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Hanken+Grotesk:wght@400..800&amp;family=JetBrains+Mono:wght@400..700&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#F5F6FA}
-a{color:#B80E59}a:hover{color:#8F0B45}
+body{margin:0;background:var(--color-bg-subtle, #F4F6FA)}
+a{color:var(--color-text-link, #1450C9)}a:hover{color:var(--blue-700, #103F9E)}
 .rs{min-height:100vh;min-height:100dvh}
 .r-side{display:flex}
 .r-mbar{display:none}
@@ -41,6 +42,8 @@ a{color:#B80E59}a:hover{color:#8F0B45}
 .r-sb{min-height:36px;padding:0 14px}
 .r-pp{padding:20px 24px}
 .r-pf{padding:16px 24px}
+.r-routes{padding:0 20px 0 4px}
+.r-rt{min-height:32px;padding:0 10px}
 @media (max-width: 899px){
 .rs:not(.is-d) .r-side{display:none}
 .rs:not(.is-d) .r-top{display:none}
@@ -74,6 +77,8 @@ a{color:#B80E59}a:hover{color:#8F0B45}
 .rs:not(.is-d) .r-sb{flex:1 1 auto;min-height:40px;padding:0 10px}
 .rs:not(.is-d) .r-pp{padding:16px}
 .rs:not(.is-d) .r-pf{padding:12px 16px}
+.rs:not(.is-d) .r-routes{width:100%;box-sizing:border-box;padding:0 16px 12px}
+.rs:not(.is-d) .r-rt{min-height:40px;padding:0 12px;flex:1 1 0;justify-content:center}
 }
 @media (max-width: 360px){
 .rs:not(.is-d) .r-tile{padding:10px}
@@ -110,11 +115,13 @@ a{color:#B80E59}a:hover{color:#8F0B45}
 .rs.is-m .r-sb{flex:1 1 auto;min-height:40px;padding:0 10px}
 .rs.is-m .r-pp{padding:16px}
 .rs.is-m .r-pf{padding:12px 16px}
+.rs.is-m .r-routes{width:100%;box-sizing:border-box;padding:0 16px 12px}
+.rs.is-m .r-rt{min-height:40px;padding:0 12px;flex:1 1 0;justify-content:center}
 .rs.is-m .r-main{padding:16px 16px 40px}
-.rs button:focus-visible,.rs a:focus-visible{outline:2px solid #E1126E;outline-offset:2px}
+.rs button:focus-visible,.rs a:focus-visible{outline:2px solid var(--color-primary, #1F63E8);outline-offset:2px}
 </style>
 </helmet>
-<div class="rs {{ L.mode }}" style="position: relative; display: flex; background: #F5F6FA; font-family: Inter, system-ui, sans-serif; color: #141938">
+<div class="rs {{ L.mode }}" style="position: relative; display: flex; background: var(--color-bg-subtle, #F4F6FA); font-family: var(--font-sans, 'Hanken Grotesk', system-ui, sans-serif); color: var(--ink-900, #071224)">
   <div class="r-side" style="flex: 0 0 232px; align-self: stretch; flex-direction: column">
     <dc-import name="SideNav" active="schedules" hint-size="232px,100%"></dc-import>
   </div>
@@ -122,12 +129,12 @@ a{color:#B80E59}a:hover{color:#8F0B45}
     <div class="r-top">
       <dc-import name="TopBar" hint-size="100%,64px"></dc-import>
     </div>
-    <header class="r-mbar" style="position: sticky; top: 0; z-index: 10; align-items: center; gap: 6px; height: 56px; padding: 0 6px; background: #141938; color: #FFFFFF">
+    <header class="r-mbar" style="position: sticky; top: 0; z-index: 10; align-items: center; gap: 6px; height: 56px; padding: 0 6px; background: var(--ink-900, #071224); color: #FFFFFF">
         <button type="button" aria-label="Open menu" aria-expanded="{{ nav.exp }}" onClick="{{ nav.show }}" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: none; border-radius: 8px; background: transparent; color: #FFFFFF; cursor: pointer; flex: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
-        <a href="{{ nl.Main }}" style="display: flex; align-items: center; gap: 10px; min-width: 0; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 600"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" style="flex: none"><rect width="32" height="32" rx="9" fill="#E1126E"></rect><path d="M10 11h6.5a3 3 0 0 1 0 6h-1a3 3 0 0 0 0 6H22" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"></path><circle cx="10" cy="11" r="2.4" fill="#FFFFFF"></circle><circle cx="22" cy="23" r="2.4" fill="#FFFFFF"></circle></svg><span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">[Framework name]</span></a>
+        <a href="{{ nl.Main }}" style="display: flex; align-items: center; gap: 10px; min-width: 0; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 600"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" style="flex: none"><rect width="32" height="32" rx="9" fill="var(--color-primary, #1F63E8)"></rect><path d="M10 11h6.5a3 3 0 0 1 0 6h-1a3 3 0 0 0 0 6H22" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"></path><circle cx="10" cy="11" r="2.4" fill="#FFFFFF"></circle><circle cx="22" cy="23" r="2.4" fill="#FFFFFF"></circle></svg><span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">[Framework name]</span></a>
         <a href="http://localhost:8080/namespaces/data-prod" target="_blank" rel="noopener" aria-label="Open Temporal UI in a new tab" title="Temporal UI" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: none; border-radius: 8px; background: transparent; color: #FFFFFF; cursor: pointer; flex: none; margin-left: auto"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M14 5h5v5M19 5l-8 8M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4"></path></svg></a>
         <button type="button" aria-label="Search" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: none; border-radius: 8px; background: transparent; color: #FFFFFF; cursor: pointer; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></button>
-        <button type="button" aria-label="Notifications, 3 new" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: none; border-radius: 8px; background: transparent; color: #FFFFFF; cursor: pointer; flex: none; position: relative"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg><span style="position: absolute; top: 11px; right: 12px; width: 8px; height: 8px; border-radius: 50%; background: #E1126E; border: 2px solid #141938"></span></button>
+        <button type="button" aria-label="Notifications, 3 new" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: none; border-radius: 8px; background: transparent; color: #FFFFFF; cursor: pointer; flex: none; position: relative"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg><span style="position: absolute; top: 11px; right: 12px; width: 8px; height: 8px; border-radius: 50%; background: var(--color-primary, #1F63E8); border: 2px solid var(--ink-900, #071224)"></span></button>
     </header>
     <main style="width: 100%; max-width: 1160px; margin: 0 auto; box-sizing: border-box; display: flex; flex-direction: column" class="r-main">
       <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 16px">
@@ -135,27 +142,27 @@ a{color:#B80E59}a:hover{color:#8F0B45}
           <sc-if value="{{ h.hasCrumb }}" hint-placeholder-val="{{ false }}">
             <a href="{{ h.crumbHref }}" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; min-height: 28px; font-size: 13px; font-weight: 500; text-decoration: none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M15 6l-6 6 6 6"></path></svg>{{ h.crumb }}</a>
           </sc-if>
-          <h1 class="r-h1" style="margin: 0; font-weight: 600; letter-spacing: -0.01em; overflow-wrap: anywhere">{{ h.title }}</h1>
-          <p style="margin: 0; font-size: 14px; line-height: 20px; color: #5F6485">{{ h.sub }}</p>
+          <h1 class="r-h1" style="margin: 0; font-family: var(--font-display, 'Bricolage Grotesque', system-ui, sans-serif); font-weight: 700; letter-spacing: -0.01em; overflow-wrap: anywhere">{{ h.title }}</h1>
+          <p style="margin: 0; font-size: 14px; line-height: 20px; color: var(--neutral-600, #51607B)">{{ h.sub }}</p>
         </div>
         <sc-if value="{{ h.hasAction }}" hint-placeholder-val="{{ false }}">
-          <button type="button" class="r-act" onClick="{{ h.act }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border: none; border-radius: 8px; background: #E1126E; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; justify-content: center">{{ h.action }}</button>
+          <button type="button" class="r-act" onClick="{{ h.act }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border: none; border-radius: 10px; background: var(--color-primary, #1F63E8); color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; justify-content: center">{{ h.action }}</button>
         </sc-if>
       </div>
 
       <div class="r-tiles" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr))">
         <sc-for list="{{ tiles }}" as="t" hint-placeholder-count="3">
-          <div class="r-tile" style="background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; box-shadow: 0 1px 2px rgba(20, 25, 56, 0.04); min-width: 0; display: flex; flex-direction: column; gap: 4px">
-            <span class="r-tl" style="display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 12px; line-height: 16px; font-weight: 500; color: #5F6485"><span style="width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex: none; background: {{ t.td }}"></span><span class="r-tlt" style="overflow: hidden; text-overflow: ellipsis">{{ t.label }}</span></span>
-            <span class="r-tv" style="line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; overflow-wrap: anywhere">{{ t.value }}</span>
-            <span class="r-tn" style="font-size: 12px; color: #5F6485; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ t.note }}</span>
+          <div class="r-tile" style="background: #FFFFFF; border: 1px solid var(--color-border, #DDE3EC); border-radius: 16px; box-shadow: 0 1px 2px rgba(11, 31, 59, 0.04); min-width: 0; display: flex; flex-direction: column; gap: 4px">
+            <span class="r-tl" style="display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--neutral-600, #51607B)"><span style="width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex: none; background: {{ t.td }}"></span><span class="r-tlt" style="overflow: hidden; text-overflow: ellipsis">{{ t.label }}</span></span>
+            <span class="r-tv" style="line-height: 1.3; font-family: var(--font-display, 'Bricolage Grotesque', system-ui, sans-serif); font-weight: 700; letter-spacing: -0.01em; overflow-wrap: anywhere">{{ t.value }}</span>
+            <span class="r-tn" style="font-size: 12px; color: var(--neutral-600, #51607B); overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ t.note }}</span>
           </div>
         </sc-for>
       </div>
 
       <sc-if value="{{ hasSeg }}" hint-placeholder-val="{{ true }}">
         <div style="display: flex; max-width: 100%; overflow-x: auto">
-          <div role="group" class="r-seg" style="padding: 3px; gap: 2px; background: #E9EBF2; border-radius: 10px">
+          <div role="group" class="r-seg" style="padding: 3px; gap: 2px; background: var(--neutral-100, #EBEEF4); border-radius: 10px">
             <sc-for list="{{ segs }}" as="o" hint-placeholder-count="3">
               <button type="button" onClick="{{ o.pick }}" aria-pressed="{{ o.pressed }}" class="r-sb" style="border: none; border-radius: 8px; background: {{ o.bg }}; color: {{ o.c }}; box-shadow: {{ o.sh }}; font: inherit; font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer">{{ o.label }}</button>
             </sc-for>
@@ -163,52 +170,59 @@ a{color:#B80E59}a:hover{color:#8F0B45}
         </div>
       </sc-if>
 
-      <section aria-labelledby="card-h" style="background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; box-shadow: 0 1px 2px rgba(20, 25, 56, 0.04); overflow: hidden; display: flex; flex-direction: column; min-width: 0">
-        <div class="r-ch" style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; border-bottom: 1px solid #E3E5EE">
+      <section aria-labelledby="card-h" style="background: #FFFFFF; border: 1px solid var(--color-border, #DDE3EC); border-radius: 16px; box-shadow: 0 1px 2px rgba(11, 31, 59, 0.04); overflow: hidden; display: flex; flex-direction: column; min-width: 0">
+        <div class="r-ch" style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; border-bottom: 1px solid var(--color-border, #DDE3EC)">
           <h2 id="card-h" style="margin: 0; font-size: 15px; line-height: 22px; font-weight: 600">{{ card.title }}</h2>
-          <span style="font-size: 13px; color: #5F6485">{{ card.note }}</span>
+          <span style="font-size: 13px; color: var(--neutral-600, #51607B)">{{ card.note }}</span>
         </div>
         <sc-if value="{{ card.isRows }}" hint-placeholder-val="{{ true }}">
           <ul style="margin: 0; padding: 0; list-style: none">
             <sc-for list="{{ card.rows }}" as="r" hint-placeholder-count="6">
-              <li style="border-top: 1px solid {{ r.bt }}">
-                <button type="button" onClick="{{ r.open }}" onMouseEnter="{{ r.enter }}" onMouseLeave="{{ r.leave }}" class="r-rp" style="width: 100%; display: flex; align-items: center; gap: 12px; border: none; background: {{ r.bg }}; font: inherit; color: inherit; text-align: left; cursor: pointer">
+              <li style="border-top: 1px solid {{ r.bt }}; display: flex; flex-wrap: wrap; align-items: center; background: {{ r.bg }}">
+                <button type="button" onClick="{{ r.open }}" onMouseEnter="{{ r.enter }}" onMouseLeave="{{ r.leave }}" class="r-rp" style="flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 12px; border: none; background: {{ r.bg }}; font: inherit; color: inherit; text-align: left; cursor: pointer">
                   <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
                     <span class="r-rn" style="font-size: 14px; line-height: 20px; font-weight: 600">{{ r.name }}</span>
-                    <span class="r-meta" style="line-height: 17px; color: #5F6485">{{ r.meta }}</span>
+                    <span class="r-meta" style="line-height: 17px; color: var(--neutral-600, #51607B)">{{ r.meta }}</span>
                     <sc-if value="{{ r.hasBar }}" hint-placeholder-val="{{ false }}">
-                      <span style="position: relative; display: block; height: 6px; margin-top: 4px; border-radius: 999px; background: #EEF0F5; overflow: hidden"><span style="position: absolute; top: 0; bottom: 0; left: {{ r.bo }}%; width: {{ r.bw }}%; border-radius: 999px; background: {{ r.bc }}"></span></span>
+                      <span style="position: relative; display: block; height: 6px; margin-top: 4px; border-radius: 999px; background: var(--color-divider, #EBEEF4); overflow: hidden"><span style="position: absolute; top: 0; bottom: 0; left: {{ r.bo }}%; width: {{ r.bw }}%; border-radius: 999px; background: {{ r.bc }}"></span></span>
                     </sc-if>
                   </span>
                   <sc-if value="{{ r.showLead }}" hint-placeholder-val="{{ false }}">
-                    <span class="r-lead" style="flex: none; width: 88px; text-align: right; font-size: 13px; color: #4A4F6E; font-variant-numeric: tabular-nums">{{ r.lead }}</span>
+                    <span class="r-lead" style="flex: none; width: 88px; text-align: right; font-size: 13px; color: var(--neutral-700, #3A475E); font-variant-numeric: tabular-nums">{{ r.lead }}</span>
                   </sc-if>
                   <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; border-radius: 999px; padding: 3px 10px; white-space: nowrap; color: {{ r.tc }}; background: {{ r.tb }}"><span style="width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex: none; background: {{ r.td }}"></span>{{ r.status }}</span>
-                  <span style="flex: none; color: #8E93B5; display: flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M9 6l6 6-6 6"></path></svg></span>
+                  <span style="flex: none; color: var(--neutral-400, #9AA6BC); display: flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M9 6l6 6-6 6"></path></svg></span>
                 </button>
+                <sc-if value="{{ r.hasRoutes }}" hint-placeholder-val="{{ false }}">
+                  <span class="r-routes" role="group" aria-label="{{ r.routesAria }}" style="display: flex; align-items: center; gap: 6px">
+                    <sc-for list="{{ r.routes }}" as="ro" hint-placeholder-count="2">
+                      <button type="button" aria-pressed="{{ ro.pressed }}" aria-label="{{ ro.aria }}" title="{{ ro.aria }}" onClick="{{ ro.flip }}" class="r-rt" style="display: inline-flex; align-items: center; gap: 6px; border: 1px solid {{ ro.bd }}; border-radius: 999px; background: {{ ro.bg }}; color: {{ ro.c }}; font: inherit; font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer"><span style="width: 8px; height: 8px; border-radius: 50%; flex: none; background: {{ ro.dot }}"></span>{{ ro.label }}</button>
+                    </sc-for>
+                  </span>
+                </sc-if>
               </li>
             </sc-for>
           </ul>
           <sc-if value="{{ card.hasMore }}" hint-placeholder-val="{{ false }}">
-            <button type="button" onClick="{{ card.more }}" style="min-height: 44px; border: none; border-top: 1px solid #EEF0F5; background: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600; color: #B80E59; cursor: pointer">{{ card.moreLabel }}</button>
+            <button type="button" onClick="{{ card.more }}" style="min-height: 44px; border: none; border-top: 1px solid var(--color-divider, #EBEEF4); background: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600; color: var(--color-text-link, #1450C9); cursor: pointer">{{ card.moreLabel }}</button>
           </sc-if>
         </sc-if>
         <sc-if value="{{ card.isChart }}" hint-placeholder-val="{{ false }}">
           <div class="r-cp" style="display: flex; flex-direction: column; gap: 10px">
-            <div class="r-bars" style="display: flex; align-items: flex-end; height: 200px; border-bottom: 1px solid #D5D8E5">
+            <div class="r-bars" style="display: flex; align-items: flex-end; height: 200px; border-bottom: 1px solid var(--color-border-strong, #C7D0DE)">
               <sc-for list="{{ chart.bars }}" as="b" hint-placeholder-count="24">
                 <button type="button" aria-label="{{ b.aria }}" aria-pressed="{{ b.on }}" onClick="{{ b.pick }}" onMouseEnter="{{ b.pick }}" onFocus="{{ b.pick }}" style="flex: 1 1 0; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding: 0; border: none; background: transparent; cursor: pointer">
-                  <span style="display: flex; flex-direction: column; width: 100%; height: {{ b.h }}%; border-radius: 3px 3px 0 0; overflow: hidden; background: {{ b.fill }}"><span style="display: block; height: {{ b.fh }}%; background: #E5483B"></span></span>
+                  <span style="display: flex; flex-direction: column; width: 100%; height: {{ b.h }}%; border-radius: 3px 3px 0 0; overflow: hidden; background: {{ b.fill }}"><span style="display: block; height: {{ b.fh }}%; background: #E5484D"></span></span>
                 </button>
               </sc-for>
             </div>
-            <div style="display: flex; justify-content: space-between; font-size: 12px; color: #5F6485"><span>{{ chart.a0 }}</span><span>{{ chart.a1 }}</span><span>{{ chart.a2 }}</span></div>
+            <div style="display: flex; justify-content: space-between; font-size: 12px; color: var(--neutral-600, #51607B)"><span>{{ chart.a0 }}</span><span>{{ chart.a1 }}</span><span>{{ chart.a2 }}</span></div>
             <div style="display: flex; align-items: center; gap: 8px">
-            <p aria-live="polite" style="margin: 0; flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 10px 12px; border-radius: 10px; background: #F5F6FA; font-size: 13px; line-height: 19px">
-            <span style="width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex: none; width: 8px; height: 8px; background: {{ chart.rdot }}"></span><span style="font-weight: 600">{{ chart.rt }}</span><span style="color: #4A4F6E">{{ chart.rv }}</span>
+            <p aria-live="polite" style="margin: 0; flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 10px 12px; border-radius: 10px; background: var(--color-bg-subtle, #F4F6FA); font-size: 13px; line-height: 19px">
+            <span style="width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex: none; width: 8px; height: 8px; background: {{ chart.rdot }}"></span><span style="font-weight: 600">{{ chart.rt }}</span><span style="color: var(--neutral-700, #3A475E)">{{ chart.rv }}</span>
           </p>
-            <button type="button" aria-label="Previous" onClick="{{ chart.prev }}" style="width: 40px; height: 40px; flex: none; display: flex; align-items: center; justify-content: center; border: 1px solid #E3E5EE; border-radius: 8px; background: #FFFFFF; color: #141938; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M15 6l-6 6 6 6"></path></svg></button>
-            <button type="button" aria-label="Next" onClick="{{ chart.next }}" style="width: 40px; height: 40px; flex: none; display: flex; align-items: center; justify-content: center; border: 1px solid #E3E5EE; border-radius: 8px; background: #FFFFFF; color: #141938; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M9 6l6 6-6 6"></path></svg></button>
+            <button type="button" aria-label="Previous" onClick="{{ chart.prev }}" style="width: 40px; height: 40px; flex: none; display: flex; align-items: center; justify-content: center; border: 1px solid var(--color-border, #DDE3EC); border-radius: 8px; background: #FFFFFF; color: var(--ink-900, #071224); cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M15 6l-6 6 6 6"></path></svg></button>
+            <button type="button" aria-label="Next" onClick="{{ chart.next }}" style="width: 40px; height: 40px; flex: none; display: flex; align-items: center; justify-content: center; border: 1px solid var(--color-border, #DDE3EC); border-radius: 8px; background: #FFFFFF; color: var(--ink-900, #071224); cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M9 6l6 6-6 6"></path></svg></button>
           </div>
           </div>
         </sc-if>
@@ -219,17 +233,17 @@ a{color:#B80E59}a:hover{color:#8F0B45}
                 <button type="button" aria-label="{{ g.aria }}" aria-pressed="{{ g.on }}" onClick="{{ g.pick }}" onMouseEnter="{{ g.pick }}" onFocus="{{ g.pick }}" class="r-cell" style="padding: 0; border: none; border-radius: 4px; background: {{ g.fill }}; box-shadow: {{ g.ring }}; cursor: pointer"></button>
               </sc-for>
             </div>
-            <div style="display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: #4A4F6E">
+            <div style="display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--neutral-700, #3A475E)">
               <sc-for list="{{ grid.legend }}" as="lg" hint-placeholder-count="4">
                 <span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: {{ lg.c }}"></span>{{ lg.label }}</span>
               </sc-for>
             </div>
             <div style="display: flex; align-items: center; gap: 8px">
-            <p aria-live="polite" style="margin: 0; flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 10px 12px; border-radius: 10px; background: #F5F6FA; font-size: 13px; line-height: 19px">
-            <span style="width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex: none; width: 8px; height: 8px; background: {{ grid.rdot }}"></span><span style="font-weight: 600">{{ grid.rt }}</span><span style="color: #4A4F6E">{{ grid.rv }}</span>
+            <p aria-live="polite" style="margin: 0; flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 10px 12px; border-radius: 10px; background: var(--color-bg-subtle, #F4F6FA); font-size: 13px; line-height: 19px">
+            <span style="width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex: none; width: 8px; height: 8px; background: {{ grid.rdot }}"></span><span style="font-weight: 600">{{ grid.rt }}</span><span style="color: var(--neutral-700, #3A475E)">{{ grid.rv }}</span>
           </p>
-            <button type="button" aria-label="Previous" onClick="{{ grid.prev }}" style="width: 40px; height: 40px; flex: none; display: flex; align-items: center; justify-content: center; border: 1px solid #E3E5EE; border-radius: 8px; background: #FFFFFF; color: #141938; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M15 6l-6 6 6 6"></path></svg></button>
-            <button type="button" aria-label="Next" onClick="{{ grid.next }}" style="width: 40px; height: 40px; flex: none; display: flex; align-items: center; justify-content: center; border: 1px solid #E3E5EE; border-radius: 8px; background: #FFFFFF; color: #141938; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M9 6l6 6-6 6"></path></svg></button>
+            <button type="button" aria-label="Previous" onClick="{{ grid.prev }}" style="width: 40px; height: 40px; flex: none; display: flex; align-items: center; justify-content: center; border: 1px solid var(--color-border, #DDE3EC); border-radius: 8px; background: #FFFFFF; color: var(--ink-900, #071224); cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M15 6l-6 6 6 6"></path></svg></button>
+            <button type="button" aria-label="Next" onClick="{{ grid.next }}" style="width: 40px; height: 40px; flex: none; display: flex; align-items: center; justify-content: center; border: 1px solid var(--color-border, #DDE3EC); border-radius: 8px; background: #FFFFFF; color: var(--ink-900, #071224); cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M9 6l6 6-6 6"></path></svg></button>
           </div>
           </div>
         </sc-if>
@@ -238,21 +252,57 @@ a{color:#B80E59}a:hover{color:#8F0B45}
             <div class="r-lanes" style="display: grid; gap: 16px 24px">
               <sc-for list="{{ lanes.cols }}" as="col" hint-placeholder-count="3">
                 <div style="min-width: 0; display: flex; flex-direction: column; gap: 8px">
-                  <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5F6485">{{ col.label }}</span>
+                  <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--neutral-600, #51607B)">{{ col.label }}</span>
                   <div class="r-ldir" style="display: flex; flex-wrap: wrap; gap: 6px">
                     <sc-for list="{{ col.nodes }}" as="nd" hint-placeholder-count="6">
-                      <button type="button" aria-pressed="{{ nd.on }}" onClick="{{ nd.pick }}" onMouseEnter="{{ nd.pick }}" onFocus="{{ nd.pick }}" style="max-width: 100%; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; box-sizing: border-box; padding: 0 12px; border: 1px solid {{ nd.bd }}; border-radius: 8px; background: {{ nd.bg }}; font: inherit; font-size: 13px; font-weight: 500; color: #141938; text-align: left; cursor: pointer"><span style="width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex: none; background: {{ nd.td }}"></span><span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ nd.name }}</span></button>
+                      <button type="button" aria-pressed="{{ nd.on }}" onClick="{{ nd.pick }}" onMouseEnter="{{ nd.pick }}" onFocus="{{ nd.pick }}" style="max-width: 100%; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; box-sizing: border-box; padding: 0 12px; border: 1px solid {{ nd.bd }}; border-radius: 8px; background: {{ nd.bg }}; font: inherit; font-size: 13px; font-weight: 500; color: var(--ink-900, #071224); text-align: left; cursor: pointer"><span style="width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex: none; background: {{ nd.td }}"></span><span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ nd.name }}</span></button>
                     </sc-for>
                   </div>
                 </div>
               </sc-for>
             </div>
-            <p aria-live="polite" style="margin: 0; flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 10px 12px; border-radius: 10px; background: #F5F6FA; font-size: 13px; line-height: 19px">
-            <span style="width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex: none; width: 8px; height: 8px; background: {{ lanes.rdot }}"></span><span style="font-weight: 600">{{ lanes.rt }}</span><span style="color: #4A4F6E">{{ lanes.rv }}</span>
+            <p aria-live="polite" style="margin: 0; flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 10px 12px; border-radius: 10px; background: var(--color-bg-subtle, #F4F6FA); font-size: 13px; line-height: 19px">
+            <span style="width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex: none; width: 8px; height: 8px; background: {{ lanes.rdot }}"></span><span style="font-weight: 600">{{ lanes.rt }}</span><span style="color: var(--neutral-700, #3A475E)">{{ lanes.rv }}</span>
           </p>
             <sc-if value="{{ lanes.hasLink }}" hint-placeholder-val="{{ false }}">
               <a href="{{ lanes.href }}" style="align-self: flex-start; font-size: 13px; font-weight: 600">{{ lanes.linkLabel }}</a>
             </sc-if>
+          </div>
+        </sc-if>
+        <sc-if value="{{ card.isFlow }}" hint-placeholder-val="{{ false }}">
+          <div class="r-cp" style="display: flex; flex-direction: column; gap: 14px">
+            <div style="overflow-x: auto; margin: 0 -4px; padding: 0 4px">
+              <div role="group" aria-label="Lineage flowchart" style="position: relative; min-width: 760px; height: {{ flow.h }}px">
+                <sc-for list="{{ flow.heads }}" as="fh" hint-placeholder-count="4">
+                  <span style="position: absolute; top: 0; left: {{ fh.left }}; width: {{ fh.w }}; font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace); font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--neutral-500, #6E7B94)">{{ fh.label }}</span>
+                </sc-for>
+                <svg viewBox="{{ flow.vb }}" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible">
+                  <path d="{{ flow.dOff }}" fill="none" stroke="var(--neutral-300, #C7D0DE)" stroke-width="1.5" vector-effect="non-scaling-stroke"></path>
+                  <path d="{{ flow.dDash }}" fill="none" stroke="var(--neutral-300, #C7D0DE)" stroke-width="1.5" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"></path>
+                  <path d="{{ flow.dOn }}" fill="none" stroke="var(--color-primary, #1F63E8)" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+                  <path d="{{ flow.dDashOn }}" fill="none" stroke="var(--color-primary, #1F63E8)" stroke-width="2" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"></path>
+                </svg>
+                <sc-for list="{{ flow.nodes }}" as="fn" hint-placeholder-count="12">
+                  <button type="button" aria-pressed="{{ fn.on }}" onClick="{{ fn.pick }}" onFocus="{{ fn.pick }}" style="position: absolute; left: {{ fn.left }}; top: {{ fn.top }}px; width: {{ fn.w }}; height: 44px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 10px; border: 1px solid {{ fn.bd }}; border-radius: 10px; background: {{ fn.bg }}; box-shadow: {{ fn.sh }}; opacity: {{ fn.op }}; font: inherit; color: var(--ink-900, #071224); text-align: left; cursor: pointer">
+                    <span style="width: 8px; height: 8px; border-radius: 50%; flex: none; background: {{ fn.td }}"></span>
+                    <span style="min-width: 0; display: flex; flex-direction: column">
+                      <span style="font-size: 12px; line-height: 16px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ fn.label }}</span>
+                      <span style="font-size: 11px; line-height: 14px; color: var(--neutral-600, #51607B); overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ fn.sub }}</span>
+                    </span>
+                  </button>
+                </sc-for>
+              </div>
+            </div>
+            <p aria-live="polite" style="margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 10px 12px; border-radius: 10px; background: var(--color-bg-subtle, #F4F6FA); font-size: 13px; line-height: 19px">
+              <span style="width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: none; background: {{ flow.rdot }}"></span><span style="font-weight: 600">{{ flow.rt }}</span><span style="color: var(--neutral-700, #3A475E)">{{ flow.rv }}</span>
+            </p>
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; font-size: 12px; color: var(--neutral-600, #51607B)">
+              <span style="display: inline-flex; align-items: center; gap: 6px"><svg width="24" height="8" aria-hidden="true"><path d="M0 4h24" stroke="var(--neutral-400, #9AA6BC)" stroke-width="1.5"></path></svg>Runs right after its parent</span>
+              <span style="display: inline-flex; align-items: center; gap: 6px"><svg width="24" height="8" aria-hidden="true"><path d="M0 4h24" stroke="var(--neutral-400, #9AA6BC)" stroke-width="1.5" stroke-dasharray="5 5"></path></svg>Auto dbt off, runs on its own schedule</span>
+              <sc-if value="{{ flow.hasLink }}" hint-placeholder-val="{{ false }}">
+                <a href="{{ flow.href }}" style="margin-left: auto; font-size: 13px; font-weight: 600">{{ flow.linkLabel }}</a>
+              </sc-if>
+            </div>
           </div>
         </sc-if>
       </section>
@@ -261,35 +311,35 @@ a{color:#B80E59}a:hover{color:#8F0B45}
 
   <sc-if value="{{ nav.open }}" hint-placeholder-val="{{ false }}">
     <div style="position: fixed; inset: 0; z-index: 40">
-      <button type="button" aria-label="Close menu" onClick="{{ nav.hide }}" style="position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: none; background: rgba(20, 25, 56, 0.4); cursor: pointer"></button>
-      <nav aria-label="Main" style="position: absolute; top: 0; left: 0; bottom: 0; width: min(300px, 85%); box-sizing: border-box; overflow-y: auto; padding: 6px 12px 20px; background: #141938; color: #C9CCE0; display: flex; flex-direction: column; gap: 18px">
-        <div style="display: flex; align-items: center; gap: 10px; min-height: 52px; padding-left: 6px; color: #FFFFFF; font-size: 15px; font-weight: 600"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" style="flex: none"><rect width="32" height="32" rx="9" fill="#E1126E"></rect><path d="M10 11h6.5a3 3 0 0 1 0 6h-1a3 3 0 0 0 0 6H22" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"></path><circle cx="10" cy="11" r="2.4" fill="#FFFFFF"></circle><circle cx="22" cy="23" r="2.4" fill="#FFFFFF"></circle></svg><span style="flex: 1">[Framework name]</span><button type="button" aria-label="Close menu" onClick="{{ nav.hide }}" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: none; border-radius: 8px; background: transparent; color: #FFFFFF; cursor: pointer; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
-        <div style="display: flex; flex-direction: column; gap: 2px"><span style="padding: 0 10px 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #9AA0C3">Monitor</span>
-          <a href="{{ nl.Main }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: #C9CCE0; background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg><span style="flex: 1">Overview</span></a>
-          <a href="{{ nl.Runs }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: #C9CCE0; background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M3 12h4l3-8 4 16 3-8h4"></path></svg><span style="flex: 1">Runs</span></a>
-          <a href="{{ nl.Deadlines }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: #C9CCE0; background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 1.5M9 2h6"></path></svg><span style="flex: 1">Deadlines</span></a>
-          <a href="{{ nl.Backfills }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: #C9CCE0; background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"></path><path d="M3.5 3.5v5h5"></path><path d="M12 7.5V12l3 2"></path></svg><span style="flex: 1">Backfills</span></a>
-          <a href="{{ nl.Cost }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: #C9CCE0; background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"></circle><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.6 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v12"></path></svg><span style="flex: 1">Cost</span></a>
+      <button type="button" aria-label="Close menu" onClick="{{ nav.hide }}" style="position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: none; background: rgba(11, 31, 59, 0.4); cursor: pointer"></button>
+      <nav aria-label="Main" style="position: absolute; top: 0; left: 0; bottom: 0; width: min(300px, 85%); box-sizing: border-box; overflow-y: auto; padding: 6px 12px 20px; background: var(--ink-900, #071224); color: rgba(255, 255, 255, 0.76); display: flex; flex-direction: column; gap: 18px">
+        <div style="display: flex; align-items: center; gap: 10px; min-height: 52px; padding-left: 6px; color: #FFFFFF; font-size: 15px; font-weight: 600"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" style="flex: none"><rect width="32" height="32" rx="9" fill="var(--color-primary, #1F63E8)"></rect><path d="M10 11h6.5a3 3 0 0 1 0 6h-1a3 3 0 0 0 0 6H22" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"></path><circle cx="10" cy="11" r="2.4" fill="#FFFFFF"></circle><circle cx="22" cy="23" r="2.4" fill="#FFFFFF"></circle></svg><span style="flex: 1">[Framework name]</span><button type="button" aria-label="Close menu" onClick="{{ nav.hide }}" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: none; border-radius: 8px; background: transparent; color: #FFFFFF; cursor: pointer; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+        <div style="display: flex; flex-direction: column; gap: 2px"><span style="padding: 0 10px 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--neutral-400, #9AA6BC)">Monitor</span>
+          <a href="{{ nl.Main }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: rgba(255, 255, 255, 0.76); background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg><span style="flex: 1">Overview</span></a>
+          <a href="{{ nl.Runs }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: rgba(255, 255, 255, 0.76); background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M3 12h4l3-8 4 16 3-8h4"></path></svg><span style="flex: 1">Runs</span></a>
+          <a href="{{ nl.Deadlines }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: rgba(255, 255, 255, 0.76); background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 1.5M9 2h6"></path></svg><span style="flex: 1">Deadlines</span></a>
+          <a href="{{ nl.Backfills }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: rgba(255, 255, 255, 0.76); background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"></path><path d="M3.5 3.5v5h5"></path><path d="M12 7.5V12l3 2"></path></svg><span style="flex: 1">Backfills</span></a>
+          <a href="{{ nl.Cost }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: rgba(255, 255, 255, 0.76); background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"></circle><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.6 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v12"></path></svg><span style="flex: 1">Cost</span></a>
         </div>
-        <div style="display: flex; flex-direction: column; gap: 2px"><span style="padding: 0 10px 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #9AA0C3">Data</span>
-          <a href="{{ nl.Assets }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: #C9CCE0; background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="6" cy="6" r="2.5"></circle><circle cx="18" cy="12" r="2.5"></circle><circle cx="6" cy="18" r="2.5"></circle><path d="M8.5 7l7 3.8M8.5 17l7-3.8"></path></svg><span style="flex: 1">Assets</span></a>
-          <a href="{{ nl.Jobs }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: #C9CCE0; background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><path d="M3 13h18"></path></svg><span style="flex: 1">Jobs</span></a>
-          <a href="{{ nl.Checks }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: #C9CCE0; background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg><span style="flex: 1">Quality</span></a>
-          <a href="{{ nl.Governance }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: #C9CCE0; background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path><path d="M12 14v3"></path></svg><span style="flex: 1">Governance</span></a>
+        <div style="display: flex; flex-direction: column; gap: 2px"><span style="padding: 0 10px 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--neutral-400, #9AA6BC)">Data</span>
+          <a href="{{ nl.Assets }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: rgba(255, 255, 255, 0.76); background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="6" cy="6" r="2.5"></circle><circle cx="18" cy="12" r="2.5"></circle><circle cx="6" cy="18" r="2.5"></circle><path d="M8.5 7l7 3.8M8.5 17l7-3.8"></path></svg><span style="flex: 1">Assets</span></a>
+          <a href="{{ nl.Jobs }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: rgba(255, 255, 255, 0.76); background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><path d="M3 13h18"></path></svg><span style="flex: 1">Jobs</span></a>
+          <a href="{{ nl.Checks }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: rgba(255, 255, 255, 0.76); background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg><span style="flex: 1">Quality</span></a>
+          <a href="{{ nl.Governance }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: rgba(255, 255, 255, 0.76); background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path><path d="M12 14v3"></path></svg><span style="flex: 1">Governance</span></a>
         </div>
-        <div style="display: flex; flex-direction: column; gap: 2px"><span style="padding: 0 10px 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #9AA0C3">Operate</span>
-          <a href="{{ nl.Schedules }}" aria-current="page" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: #FFFFFF; background: #262C55"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M4 10h16M9 3v4M15 3v4"></path></svg><span style="flex: 1">Schedules</span><span style="width: 6px; height: 6px; border-radius: 50%; background: #E1126E"></span></a>
-          <a href="{{ nl.Automation }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: #C9CCE0; background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M13 2L4 14h7l-1 8 9-12h-7z"></path></svg><span style="flex: 1">Automation</span></a>
-          <a href="{{ nl.Workers }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: #C9CCE0; background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="4" y="4" width="16" height="7" rx="2"></rect><rect x="4" y="13" width="16" height="7" rx="2"></rect><path d="M8 7.5h.01M8 16.5h.01"></path></svg><span style="flex: 1">Workers</span></a>
-          <a href="{{ nl.SmokeTests }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: #C9CCE0; background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"></path><path d="M7.5 15h9"></path></svg><span style="flex: 1">Smoke tests</span></a>
-          <a href="{{ nl.InternalJobs }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: #C9CCE0; background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M7 9l2.5 2L7 13M12 13h4"></path><path d="M8 20h8M12 16v4"></path></svg><span style="flex: 1">Internal jobs</span></a>
-          <a href="{{ nl.Credentials }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: #C9CCE0; background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="8" cy="15" r="4"></circle><path d="M11 12l9-9M17 6l3 3M14.5 8.5l2 2"></path></svg><span style="flex: 1">Credentials</span></a>
-          <a href="{{ nl.Alerts }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: #C9CCE0; background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg><span style="flex: 1">Alerts</span></a>
+        <div style="display: flex; flex-direction: column; gap: 2px"><span style="padding: 0 10px 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--neutral-400, #9AA6BC)">Operate</span>
+          <a href="{{ nl.Schedules }}" aria-current="page" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: #FFFFFF; background: rgba(255, 255, 255, 0.12)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M4 10h16M9 3v4M15 3v4"></path></svg><span style="flex: 1">Schedules</span><span style="width: 6px; height: 6px; border-radius: 50%; background: var(--color-primary, #1F63E8)"></span></a>
+          <a href="{{ nl.Automation }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: rgba(255, 255, 255, 0.76); background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M13 2L4 14h7l-1 8 9-12h-7z"></path></svg><span style="flex: 1">Automation</span></a>
+          <a href="{{ nl.Workers }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: rgba(255, 255, 255, 0.76); background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="4" y="4" width="16" height="7" rx="2"></rect><rect x="4" y="13" width="16" height="7" rx="2"></rect><path d="M8 7.5h.01M8 16.5h.01"></path></svg><span style="flex: 1">Workers</span></a>
+          <a href="{{ nl.SmokeTests }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: rgba(255, 255, 255, 0.76); background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"></path><path d="M7.5 15h9"></path></svg><span style="flex: 1">Smoke tests</span></a>
+          <a href="{{ nl.InternalJobs }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: rgba(255, 255, 255, 0.76); background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M7 9l2.5 2L7 13M12 13h4"></path><path d="M8 20h8M12 16v4"></path></svg><span style="flex: 1">Internal jobs</span></a>
+          <a href="{{ nl.Credentials }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: rgba(255, 255, 255, 0.76); background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="8" cy="15" r="4"></circle><path d="M11 12l9-9M17 6l3 3M14.5 8.5l2 2"></path></svg><span style="flex: 1">Credentials</span></a>
+          <a href="{{ nl.Alerts }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: rgba(255, 255, 255, 0.76); background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg><span style="flex: 1">Alerts</span></a>
         </div>
-        <div style="display: flex; flex-direction: column; gap: 2px"><span style="padding: 0 10px 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #9AA0C3">Admin</span>
-          <a href="{{ nl.Activity }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: #C9CCE0; background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"></path></svg><span style="flex: 1">Activity</span></a>
-          <a href="{{ nl.Settings }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: #C9CCE0; background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"></path><circle cx="16" cy="7" r="2"></circle><circle cx="10" cy="17" r="2"></circle></svg><span style="flex: 1">Settings</span></a>
-          <a href="{{ nl.Migration }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: #C9CCE0; background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5"></path></svg><span style="flex: 1">Migration</span></a>
+        <div style="display: flex; flex-direction: column; gap: 2px"><span style="padding: 0 10px 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--neutral-400, #9AA6BC)">Admin</span>
+          <a href="{{ nl.Activity }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: rgba(255, 255, 255, 0.76); background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"></path></svg><span style="flex: 1">Activity</span></a>
+          <a href="{{ nl.Settings }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: rgba(255, 255, 255, 0.76); background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"></path><circle cx="16" cy="7" r="2"></circle><circle cx="10" cy="17" r="2"></circle></svg><span style="flex: 1">Settings</span></a>
+          <a href="{{ nl.Migration }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: rgba(255, 255, 255, 0.76); background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5"></path></svg><span style="flex: 1">Migration</span></a>
         </div>
       </nav>
     </div>
@@ -297,14 +347,14 @@ a{color:#B80E59}a:hover{color:#8F0B45}
 
   <sc-if value="{{ p.open }}" hint-placeholder-val="{{ false }}">
     <div style="position: fixed; inset: 0; z-index: 30">
-      <button type="button" aria-label="Close panel" onClick="{{ p.close }}" style="position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: none; background: rgba(20, 25, 56, 0.32); cursor: pointer"></button>
-      <aside role="dialog" aria-modal="true" aria-labelledby="pn-h" class="r-pw" style="position: absolute; top: 0; right: 0; bottom: 0; box-sizing: border-box; background: #FFFFFF; box-shadow: -12px 0 32px rgba(20, 25, 56, 0.18); display: flex; flex-direction: column">
-        <div class="r-pp" style="display: flex; align-items: flex-start; gap: 12px; border-bottom: 1px solid #E3E5EE">
+      <button type="button" aria-label="Close panel" onClick="{{ p.close }}" style="position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: none; background: rgba(11, 31, 59, 0.32); cursor: pointer"></button>
+      <aside role="dialog" aria-modal="true" aria-labelledby="pn-h" class="r-pw" style="position: absolute; top: 0; right: 0; bottom: 0; box-sizing: border-box; background: #FFFFFF; box-shadow: -12px 0 32px rgba(11, 31, 59, 0.18); display: flex; flex-direction: column">
+        <div class="r-pp" style="display: flex; align-items: flex-start; gap: 12px; border-bottom: 1px solid var(--color-border, #DDE3EC)">
           <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
             <h2 id="pn-h" style="margin: 0; font-size: 18px; line-height: 26px; font-weight: 600; overflow-wrap: anywhere">{{ p.title }}</h2>
-            <span style="font-size: 13px; line-height: 19px; color: #5F6485">{{ p.sub }}</span>
+            <span style="font-size: 13px; line-height: 19px; color: var(--neutral-600, #51607B)">{{ p.sub }}</span>
           </div>
-          <button type="button" aria-label="Close" onClick="{{ p.close }}" style="width: 44px; height: 44px; flex: none; display: flex; align-items: center; justify-content: center; border: none; border-radius: 8px; background: #F5F6FA; color: #141938; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+          <button type="button" aria-label="Close" onClick="{{ p.close }}" style="width: 44px; height: 44px; flex: none; display: flex; align-items: center; justify-content: center; border: none; border-radius: 8px; background: var(--color-bg-subtle, #F4F6FA); color: var(--ink-900, #071224); cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
         </div>
         <div class="r-pp" style="flex: 1; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 20px">
           <sc-if value="{{ p.hasStatus }}" hint-placeholder-val="{{ true }}"><span style="align-self: flex-start"><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; border-radius: 999px; padding: 3px 10px; white-space: nowrap; color: {{ p.tc }}; background: {{ p.tb }}"><span style="width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex: none; background: {{ p.td }}"></span>{{ p.status }}</span></span></sc-if>
@@ -312,7 +362,7 @@ a{color:#B80E59}a:hover{color:#8F0B45}
           <sc-if value="{{ p.hasFacts }}" hint-placeholder-val="{{ true }}">
             <dl style="margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px">
               <sc-for list="{{ p.facts }}" as="f" hint-placeholder-count="4">
-                <div style="min-width: 0"><dt style="font-size: 12px; color: #5F6485">{{ f.k }}</dt><dd style="margin: 2px 0 0; font-size: 14px; font-weight: 500; overflow-wrap: anywhere">{{ f.v }}</dd></div>
+                <div style="min-width: 0"><dt style="font-size: 12px; color: var(--neutral-600, #51607B)">{{ f.k }}</dt><dd style="margin: 2px 0 0; font-size: 14px; font-weight: 500; overflow-wrap: anywhere">{{ f.v }}</dd></div>
               </sc-for>
             </dl>
           </sc-if>
@@ -320,7 +370,7 @@ a{color:#B80E59}a:hover{color:#8F0B45}
             <sc-for list="{{ p.segs }}" as="sg" hint-placeholder-count="2">
               <fieldset style="margin: 0; padding: 0; border: none; min-width: 0">
                 <legend style="padding: 0 0 8px; font-size: 13px; font-weight: 600">{{ sg.legend }}</legend>
-                <div class="r-pseg"><div role="group" class="r-seg" style="padding: 3px; gap: 2px; background: #E9EBF2; border-radius: 10px">
+                <div class="r-pseg"><div role="group" class="r-seg" style="padding: 3px; gap: 2px; background: var(--neutral-100, #EBEEF4); border-radius: 10px">
             <sc-for list="{{ sg.opts }}" as="po" hint-placeholder-count="3">
               <button type="button" onClick="{{ po.pick }}" aria-pressed="{{ po.pressed }}" class="r-sb" style="border: none; border-radius: 8px; background: {{ po.bg }}; color: {{ po.c }}; box-shadow: {{ po.sh }}; font: inherit; font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer">{{ po.label }}</button>
             </sc-for>
@@ -328,16 +378,21 @@ a{color:#B80E59}a:hover{color:#8F0B45}
               </fieldset>
             </sc-for>
           </sc-if>
-          <sc-if value="{{ p.hasToggle }}" hint-placeholder-val="{{ false }}">
-            <button type="button" onClick="{{ p.toggle }}" aria-pressed="{{ p.tPressed }}" style="display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border: 1px solid #E3E5EE; border-radius: 10px; background: #FFFFFF; font: inherit; color: #141938; text-align: left; cursor: pointer">
-              <span style="flex: none; margin-top: 2px; position: relative; display: block; width: 36px; height: 20px; border-radius: 999px; background: {{ p.track }}"><span style="position: absolute; top: 2px; left: {{ p.knob }}px; width: 16px; height: 16px; border-radius: 50%; background: #FFFFFF"></span></span>
-              <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 600">{{ p.tLabel }}</span><span style="font-size: 13px; line-height: 19px; color: #4A4F6E">{{ p.tNote }}</span></span>
-            </button>
+          <sc-if value="{{ p.hasToggles }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; gap: 8px">
+              <sc-if value="{{ p.hasTgTitle }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; font-weight: 600">{{ p.tgTitle }}</span></sc-if>
+              <sc-for list="{{ p.toggles }}" as="tg" hint-placeholder-count="2">
+                <button type="button" onClick="{{ tg.flip }}" aria-pressed="{{ tg.pressed }}" style="display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border: 1px solid var(--color-border, #DDE3EC); border-radius: 10px; background: #FFFFFF; font: inherit; color: var(--ink-900, #071224); text-align: left; cursor: pointer">
+                  <span style="flex: none; margin-top: 2px; position: relative; display: block; width: 36px; height: 20px; border-radius: 999px; background: {{ tg.track }}"><span style="position: absolute; top: 2px; left: {{ tg.knob }}px; width: 16px; height: 16px; border-radius: 50%; background: #FFFFFF"></span></span>
+                  <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 600">{{ tg.label }}</span><span style="font-size: 13px; line-height: 19px; color: var(--neutral-700, #3A475E)">{{ tg.note }}</span></span>
+                </button>
+              </sc-for>
+            </div>
           </sc-if>
           <sc-if value="{{ p.hasSteps }}" hint-placeholder-val="{{ false }}">
             <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px">
               <sc-for list="{{ p.steps }}" as="s" hint-placeholder-count="5">
-                <li style="display: flex; gap: 12px"><span style="flex: none; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; background: {{ s.cb }}; color: {{ s.cc }}">{{ s.n }}</span><span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 14px; font-weight: 600">{{ s.t }}</span><span style="font-size: 13px; line-height: 19px; color: #4A4F6E">{{ s.sub }}</span></span></li>
+                <li style="display: flex; gap: 12px"><span style="flex: none; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; background: {{ s.cb }}; color: {{ s.cc }}">{{ s.n }}</span><span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 14px; font-weight: 600">{{ s.t }}</span><span style="font-size: 13px; line-height: 19px; color: var(--neutral-700, #3A475E)">{{ s.sub }}</span></span></li>
               </sc-for>
             </ol>
           </sc-if>
@@ -345,31 +400,31 @@ a{color:#B80E59}a:hover{color:#8F0B45}
             <div style="display: flex; flex-direction: column">
               <span style="padding-bottom: 4px; font-size: 13px; font-weight: 600">{{ p.itemsTitle }}</span>
               <sc-for list="{{ p.items }}" as="it" hint-placeholder-count="3">
-                <span style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; border-bottom: 1px solid #EEF0F5"><span style="min-width: 0; font-size: 13px; font-family: {{ it.ff }}; overflow-wrap: anywhere">{{ it.t }}</span><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; border-radius: 999px; padding: 3px 10px; white-space: nowrap; color: {{ it.tc }}; background: {{ it.tb }}"><span style="width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex: none; background: {{ it.td }}"></span>{{ it.status }}</span></span>
+                <span style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; border-bottom: 1px solid var(--color-divider, #EBEEF4)"><span style="min-width: 0; font-size: 13px; font-family: {{ it.ff }}; overflow-wrap: anywhere">{{ it.t }}</span><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; border-radius: 999px; padding: 3px 10px; white-space: nowrap; color: {{ it.tc }}; background: {{ it.tb }}"><span style="width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex: none; background: {{ it.td }}"></span>{{ it.status }}</span></span>
               </sc-for>
             </div>
           </sc-if>
           <sc-if value="{{ p.hasCode }}" hint-placeholder-val="{{ false }}">
             <div style="display: flex; flex-direction: column; gap: 8px">
               <span style="font-size: 13px; font-weight: 600">{{ p.codeLabel }}</span>
-              <code style="display: block; padding: 12px 14px; border-radius: 10px; background: #141938; color: #E9EBF5; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; line-height: 19px; white-space: pre-wrap; overflow-wrap: anywhere">{{ p.code }}</code>
+              <code style="display: block; padding: 12px 14px; border-radius: 10px; background: var(--ink-900, #071224); color: #E6EBF5; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; line-height: 19px; white-space: pre-wrap; overflow-wrap: anywhere">{{ p.code }}</code>
             </div>
           </sc-if>
         </div>
         <sc-if value="{{ p.hasReason }}" hint-placeholder-val="{{ false }}">
           <div class="r-pp" style="padding-top: 0; padding-bottom: 12px; display: flex; flex-direction: column; gap: 6px">
-            <label for="pn-reason" style="font-size: 13px; font-weight: 600">Reason <span style="font-weight: 400; color: #5F6485">(saved in the activity log)</span></label>
-            <input id="pn-reason" type="text" placeholder="{{ p.reason }}" style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid #D5D8E5; border-radius: 10px; background: #FFFFFF; font: inherit; font-size: 16px; color: #141938">
+            <label for="pn-reason" style="font-size: 13px; font-weight: 600">Reason <span style="font-weight: 400; color: var(--neutral-600, #51607B)">(saved in the activity log)</span></label>
+            <input id="pn-reason" type="text" placeholder="{{ p.reason }}" style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid var(--color-border-strong, #C7D0DE); border-radius: 10px; background: #FFFFFF; font: inherit; font-size: 16px; color: var(--ink-900, #071224)">
           </div>
         </sc-if>
         <sc-if value="{{ p.hasExt }}" hint-placeholder-val="{{ false }}">
           <div class="r-pp" style="padding-top: 0; padding-bottom: 12px"><a href="{{ p.extHref }}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 6px; min-height: 40px; font-size: 13px; font-weight: 600">{{ p.extLabel }}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M14 5h5v5M19 5l-8 8M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4"></path></svg><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">(opens in a new tab)</span></a></div>
         </sc-if>
-        <div class="r-pf" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; border-top: 1px solid #E3E5EE">
+        <div class="r-pf" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; border-top: 1px solid var(--color-border, #DDE3EC)">
           <sc-if value="{{ p.hasLink }}" hint-placeholder-val="{{ true }}"><a href="{{ p.href }}" style="margin-right: auto; display: inline-flex; align-items: center; min-height: 40px; font-size: 14px; font-weight: 600">{{ p.linkLabel }}</a></sc-if>
           <span style="margin-left: auto; display: flex; flex-wrap: wrap; gap: 10px">
-            <button type="button" onClick="{{ p.close }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 1px solid #D5D8E5; border-radius: 8px; background: #FFFFFF; color: #141938; font: inherit; font-size: 14px; font-weight: 500; text-decoration: none; cursor: pointer">{{ p.closeLabel }}</button>
-            <sc-if value="{{ p.hasPrimary }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ p.primaryAct }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border: none; border-radius: 8px; background: #E1126E; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; background: {{ p.pbg }}">{{ p.primary }}</button></sc-if>
+            <button type="button" onClick="{{ p.close }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 1px solid var(--color-border-strong, #C7D0DE); border-radius: 8px; background: #FFFFFF; color: var(--ink-900, #071224); font: inherit; font-size: 14px; font-weight: 500; text-decoration: none; cursor: pointer">{{ p.closeLabel }}</button>
+            <sc-if value="{{ p.hasPrimary }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ p.primaryAct }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border: none; border-radius: 10px; background: var(--color-primary, #1F63E8); color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; background: {{ p.pbg }}">{{ p.primary }}</button></sc-if>
           </span>
         </div>
       </aside>
@@ -390,12 +445,12 @@ class Component extends DCLogic {
 
     const v = this.state.view;
     const S = [
-      ['ingest_crm_accounts', 'Every hour at :00', 'Every day', '12:00', ''],
-      ['ingest_billing_invoices', 'Every 2 hours, 06:00 to 22:00', 'India business days', '12:00', ''],
-      ['ingest_support_tickets', 'Every hour at :00', 'Every day', '12:00', ''],
-      ['ingest_marketing_leads', 'Every 4 hours', 'Every day', 'On hold', 'HubSpot API outage, waiting for their fix'],
-      ['ingest_web_sessions', 'Every 3 hours, as a backup to the sensor', 'Every day', '12:00', ''],
-      ['ingest_product_events', 'Every hour at :15', 'Every day', '11:45', ''],
+      ['ingest_salesforce', 'Every hour at :00', 'Every day', '12:00', ''],
+      ['ingest_cxsmapi', 'Every 2 hours, 06:00 to 22:00', 'India business days', '12:00', ''],
+      ['ingest_intercom', 'Every hour at :00', 'Every day', '12:00', ''],
+      ['ingest_clari', 'Every 4 hours', 'Every day', 'On hold', 'Clari API outage, waiting for their fix'],
+      ['ingest_gainsight_px', 'Every 3 hours, as a backup to the sensor', 'Every day', '12:00', ''],
+      ['ingest_cloud_api', 'Every hour at :15', 'Every day', '11:45', ''],
     ];
     const HOLD = { plan: 'Runs as planned', skip: 'Skips the next run', hold: 'On hold' };
     const onCount = S.filter((s, i) => this.state['on' + i] && this.state['h' + i] !== 'hold').length;
@@ -417,22 +472,22 @@ class Component extends DCLogic {
     const HOL = { 9: 'Christmas', 16: 'New Year' };
     const kind = (i) => HOL[i] ? 'idle' : (dow(i) === 0 || dow(i) === 6) ? 'idle' : 'run';
     const read = (i) => {
-      if (HOL[i]) return [day(i), 'Holiday (' + HOL[i] + ') in India business days. ingest_billing_invoices does not run. 120 other runs.', 'idle'];
-      if (dow(i) === 0 || dow(i) === 6) return [day(i), 'Weekend. ingest_billing_invoices does not run. 120 other runs.', 'idle'];
-      return [day(i), '129 runs planned across 5 schedules. ingest_marketing_leads is on hold.', 'run'];
+      if (HOL[i]) return [day(i), 'Holiday (' + HOL[i] + ') in India business days. ingest_cxsmapi does not run. 120 other runs.', 'idle'];
+      if (dow(i) === 0 || dow(i) === 6) return [day(i), 'Weekend. ingest_cxsmapi does not run. 120 other runs.', 'idle'];
+      return [day(i), '129 runs planned across 5 schedules. ingest_clari is on hold.', 'run'];
     };
     const cals = [
       { name: 'India business days', meta: 'Monday to Friday, 14 public holidays removed · used by 1 schedule', k: 'ok', status: 'In use',
         p: { title: 'India business days', sub: 'Calendar, time zone Asia/Kolkata', k: 'ok', status: 'In use',
           note: 'Schedules that use this calendar skip weekends and these holidays. Temporal stores them as exclusions on each schedule.',
           itemsTitle: 'Next holidays', items: [['25 Dec 2026, Christmas', 'Skipped', 'idle'], ['1 Jan 2027, New Year', 'Skipped', 'idle'], ['26 Jan 2027, Republic Day', 'Skipped', 'idle']],
-          facts: [['Used by', 'ingest_billing_invoices'], ['Holidays', '14 in 2026 and 2027']], primary: 'Edit holidays' } },
+          facts: [['Used by', 'ingest_cxsmapi'], ['Holidays', '14 in 2026 and 2027']], primary: 'Edit holidays' } },
       { name: 'Month-end close', meta: 'Last 3 business days of each month · used by no schedule yet', k: 'idle', status: 'Not used',
         p: { title: 'Month-end close', sub: 'Calendar, time zone Asia/Kolkata', k: 'idle', status: 'Not used',
-          note: 'Use it for extra runs during finance close, for example billing every hour instead of every 2 hours.',
+          note: 'Use it for extra runs during finance close, for example CXSMAPI every hour instead of every 2 hours.',
           facts: [['Next dates', '29 to 31 Dec'], ['Used by', 'None']], primary: 'Edit dates' } },
     ];
-    const N = { crm: 'ingest_crm_accounts', bill: 'ingest_billing_invoices', prod: 'ingest_product_events' };
+    const N = { crm: 'ingest_salesforce', bill: 'ingest_cxsmapi', prod: 'ingest_cloud_api' };
     const cards = { sched: { kind: 'rows', title: 'Schedules', note: onCount + ' of 6 running as planned', rows: sched },
       next: { kind: 'grid', title: 'Next 30 days, 16 Dec to 14 Jan', note: 'Grey days skip the business-day schedule', grid: { n: 30, def: 9, kind, read,
         legend: [['All schedules run', 'run'], ['Weekend or holiday', 'idle']] } },
@@ -440,20 +495,20 @@ class Component extends DCLogic {
     return {
       title: 'Schedules', sub: 'When jobs run. Hold or skip runs, use business-day calendars, and backfill dates you missed.',
       action: { label: 'Run now', p: { title: 'Run a schedule now', sub: 'Starts one run outside the plan', note: 'The regular plan stays the same. The run uses the schedule\'s normal settings.',
-        segs: [{ legend: 'Schedule', key: 'rn', opts: [['crm', 'ingest_crm_accounts'], ['bill', 'ingest_billing_invoices'], ['prod', 'ingest_product_events']] }],
+        segs: [{ legend: 'Schedule', key: 'rn', opts: [['crm', 'ingest_salesforce'], ['bill', 'ingest_cxsmapi'], ['prod', 'ingest_cloud_api']] }],
         reason: 'Why run it now', primary: 'Start ' + N[this.state.rn] } },
-      tiles: [['Running as planned', onCount + ' of 6', '1 on hold', onCount < 6 ? 'warn' : 'ok'], ['Next run', '11:45', 'ingest_product_events', 'run'], ['Runs planned', '3,780', 'next 30 days', 'idle']],
+      tiles: [['Running as planned', onCount + ' of 6', '1 on hold', onCount < 6 ? 'warn' : 'ok'], ['Next run', '11:45', 'ingest_cloud_api', 'run'], ['Runs planned', '3,780', 'next 30 days', 'idle']],
       seg: { key: 'view', opts: [['sched', 'Schedules 6'], ['next', 'Next 30 days'], ['cal', 'Calendars 2']] },
       card: cards[v],
     };
   }
   st(k) {
     const S = {
-      ok: { tc: '#0B6B4B', tb: '#E6F5EF', td: '#14A06F' },
-      fail: { tc: '#B42318', tb: '#FDECEA', td: '#E5483B' },
-      warn: { tc: '#8A5300', tb: '#FFF3DC', td: '#F5A524' },
-      run: { tc: '#2453D4', tb: '#E9EEFC', td: '#3B6BF0' },
-      idle: { tc: '#4A4F6E', tb: '#EEF0F5', td: '#8E93B5' },
+      ok: { tc: '#0C7A3C', tb: '#E5F5EC', td: '#12A150' },
+      fail: { tc: '#B7383C', tb: '#FCE9E9', td: '#E5484D' },
+      warn: { tc: '#8A5300', tb: '#FCF1DE', td: '#E0921A' },
+      run: { tc: '#1450C9', tb: '#EAF1FE', td: '#1F63E8' },
+      idle: { tc: 'var(--neutral-700, #3A475E)', tb: 'var(--color-divider, #EBEEF4)', td: 'var(--neutral-400, #9AA6BC)' },
     };
     return S[k];
   }
@@ -462,8 +517,8 @@ class Component extends DCLogic {
       label,
       pressed: cur === id ? 'true' : 'false',
       bg: cur === id ? '#FFFFFF' : 'transparent',
-      c: cur === id ? '#141938' : '#4A4F6E',
-      sh: cur === id ? '0 1px 2px rgba(20, 25, 56, 0.14)' : 'none',
+      c: cur === id ? 'var(--ink-900, #071224)' : 'var(--neutral-700, #3A475E)',
+      sh: cur === id ? '0 1px 2px rgba(11, 31, 59, 0.14)' : 'none',
       pick: () => this.setState({ [key]: id, pk: null, hov: null, sel: null, all: false }),
     }));
   }
@@ -472,14 +527,22 @@ class Component extends DCLogic {
   }
   row(r, i) {
     return {
-      name: r.name, meta: r.meta, ...this.st(r.k), status: r.status,
+      name: String(r.name).replace(/\./g, '.\u200b'), meta: r.meta, ...this.st(r.k), status: r.status,
       showLead: !!r.lead, lead: r.lead || '',
-      hasBar: r.bw != null, bo: r.bo || 0, bw: r.bw || 0, bc: r.bc || '#3D4785',
-      bt: i === 0 ? 'transparent' : '#EEF0F5',
-      bg: this.state.hov === i ? '#F7F8FB' : '#FFFFFF',
+      hasBar: r.bw != null, bo: r.bo || 0, bw: r.bw || 0, bc: r.bc || 'var(--blue-500, #1F63E8)',
+      bt: i === 0 ? 'transparent' : 'var(--color-divider, #EBEEF4)',
+      bg: this.state.hov === i ? 'var(--neutral-25, #FAFBFD)' : '#FFFFFF',
       enter: () => this.setState({ hov: i }), leave: () => this.setState({ hov: null }),
       open: () => this.setState({ pk: 'r' + i }),
+      hasRoutes: !!r.routes, routesAria: 'Alerts for ' + r.name,
+      routes: (r.routes || []).map(([label, key, def]) => { const on = this.isOn(key, def); return { label, pressed: on ? 'true' : 'false',
+        aria: label + ' alert on failure for ' + r.name + (on ? ', on' : ', off'),
+        bd: on ? 'var(--color-primary, #1F63E8)' : 'var(--color-border-strong, #C7D0DE)', bg: on ? 'var(--color-primary-tint, #EAF1FE)' : '#FFFFFF', c: on ? 'var(--blue-700, #103F9E)' : 'var(--neutral-600, #51607B)', dot: on ? 'var(--color-primary, #1F63E8)' : 'var(--neutral-300, #C7D0DE)',
+        flip: () => this.setState({ [key]: !on }) }; }),
     };
+  }
+  isOn(key, def) {
+    return this.state[key] === undefined ? !!def : !!this.state[key];
   }
   chart(C) {
     const max = Math.max(...C.vals);
@@ -487,7 +550,7 @@ class Component extends DCLogic {
     const bars = C.vals.map((v, i) => {
       const f = C.fails ? C.fails[i] : 0;
       return { h: Math.max(4, Math.round((v / max) * 100)), fh: f ? Math.max(8, Math.round((f / v) * 100)) : 0,
-        fill: sel === i ? '#141938' : '#7C84B8', on: sel === i ? 'true' : 'false', aria: C.read(i).slice(0, 2).join(': '),
+        fill: sel === i ? 'var(--ink-900, #071224)' : 'var(--blue-300, #7AA5F7)', on: sel === i ? 'true' : 'false', aria: C.read(i).slice(0, 2).join(': '),
         pick: () => this.setState({ sel: i }) };
     });
     const [rt, rv, k] = C.read(sel);
@@ -496,13 +559,13 @@ class Component extends DCLogic {
       prev: () => this.setState({ sel: Math.max(0, sel - 1) }), next: () => this.setState({ sel: Math.min(n - 1, sel + 1) }) };
   }
   grid(G) {
-    const F = { ok: '#14A06F', run: '#3B6BF0', fail: '#E5483B', warn: '#F5A524', idle: '#D5D8E5' };
+    const F = { ok: '#12A150', run: '#1F63E8', fail: '#E5484D', warn: '#E0921A', idle: 'var(--color-border-strong, #C7D0DE)' };
     const sel = this.state.sel ?? G.def;
     const cells = [];
     for (let i = 0; i < G.n; i++) {
       const k = G.kind(i);
       cells.push({ fill: F[k], on: sel === i ? 'true' : 'false', aria: G.read(i).slice(0, 2).join(': '),
-        ring: sel === i ? '0 0 0 2px #FFFFFF, 0 0 0 4px #141938' : 'none', pick: () => this.setState({ sel: i }) });
+        ring: sel === i ? '0 0 0 2px #FFFFFF, 0 0 0 4px var(--ink-900, #071224)' : 'none', pick: () => this.setState({ sel: i }) });
     }
     const [rt, rv, k] = G.read(sel);
     return { cells, legend: G.legend.map(([label, kk]) => ({ label, c: F[kk] })), rt, rv, rdot: this.st(k).td,
@@ -515,7 +578,7 @@ class Component extends DCLogic {
     const cols = N.cols.map(([label, names]) => ({ label, nodes: names.map((name) => {
       const on = name === sel, linked = par.includes(name) || kids.includes(name);
       return { name, td: this.st(N.st[name]).td, on: on ? 'true' : 'false',
-        bd: on ? '#E1126E' : linked ? '#3D4785' : '#E3E5EE', bg: on ? '#FCE8F1' : linked ? '#EEF0F8' : '#FFFFFF',
+        bd: on ? 'var(--color-primary, #1F63E8)' : linked ? 'var(--blue-500, #1F63E8)' : 'var(--color-border, #DDE3EC)', bg: on ? 'var(--color-primary-tint, #EAF1FE)' : linked ? 'var(--blue-50, #EAF1FE)' : '#FFFFFF',
         pick: () => this.setState({ sel: name }) };
     }) }));
     const parts = [];
@@ -525,14 +588,100 @@ class Component extends DCLogic {
     return { cols, rt: sel, rv: parts.join(' · '), rdot: this.st(N.st[sel]).td,
       hasLink: !!link, href: link ? this.href(link[0]) : '#', linkLabel: link ? link[1] : '' };
   }
+  model() {
+    // One shared, configurable model. Layers come from framework config; each source job lands RAW tables,
+    // dbt mirrors them 1:1 into CLEAN, and semantic models join CLEAN tables.
+    const layers = [
+      { id: 'SRC', label: 'Source', db: null },
+      { id: 'RAW', label: 'RAW', db: 'RAW', rule: 'Written by ingestion jobs, data as is' },
+      { id: 'CLEAN', label: 'CLEAN', db: 'CLEAN', rule: 'Same schemas and tables as RAW, built by dbt' },
+      { id: 'SEMANTIC', label: 'SEMANTIC', db: 'SEMANTIC', rule: 'Own schemas, joins and filters, built by dbt' },
+    ];
+    const S = [
+      ['ingest_salesforce', 'SALESFORCE', 'Salesforce', ['ACCOUNT', 'OPPORTUNITY', 'USER'], 'Every hour', 'dlt Salesforce source', 'ok', 'Succeeded', true, '10:02', 'ingest-api'],
+      ['ingest_clari', 'CLARI', 'Clari', ['FORECAST', 'OPPORTUNITY_HISTORY'], 'Every 4 hours', 'dlt REST source', 'ok', 'Succeeded', false, '08:00', 'ingest-api'],
+      ['ingest_cxsmapi', 'CXSMAPI', 'CXSMAPI (internal)', ['SUBSCRIPTIONS', 'SUBSCRIPTION_CHILD', 'WORK_ORDER'], 'Every 2 hours', 'dlt REST source, paged', 'fail', 'Check failed', true, '10:18', 'ingest-api'],
+      ['ingest_intercom', 'INTERCOM', 'Intercom', ['CONVERSATIONS', 'CONTACTS'], 'Every hour', 'dlt REST source', 'run', 'Retrying', true, '09:31', 'ingest-api'],
+      ['ingest_toggl', 'TOGGL', 'Toggl', ['TIME_ENTRIES', 'PROJECTS'], 'Daily at 03:00', 'dlt REST source', 'ok', 'Succeeded', true, '03:06', 'ingest-api'],
+      ['ingest_gainsight_px', 'GAINSIGHT_PX', 'Gainsight PX', ['EVENTS'], 'New files in S3', 'dlt filesystem source', 'warn', 'Late', true, '06:31', 'ingest-files'],
+      ['ingest_cloud_api', 'CLOUD_API', 'Cloud API (internal)', ['APPLICATIONS', 'ENVIRONMENTS', 'ORGANIZATIONS'], 'Every hour at :15', 'dlt REST source, chunked', 'ok', 'Succeeded', true, '10:15', 'ingest-bulk'],
+    ].map(([job, schema, name, tables, every, tool, k, status, autoDef, at, queue]) => ({ job, schema, name, tables, every, tool, k, status, autoDef, at, queue,
+      auto: this.isOn('dbt_' + job, autoDef) }));
+    const sem = [
+      ['CUSTOMER.CUSTOMER_360', ['SALESFORCE', 'CXSMAPI', 'CLOUD_API', 'INTERCOM'], 'run', 'Building'],
+      ['REVENUE.ARR_DAILY', ['CXSMAPI', 'SALESFORCE'], 'warn', 'Held back'],
+      ['REVENUE.PIPELINE_FORECAST', ['SALESFORCE', 'CLARI'], 'ok', 'Up to date'],
+      ['SERVICES.TIME_BY_PROJECT', ['TOGGL', 'CXSMAPI'], 'ok', 'Up to date'],
+      ['PRODUCT.USAGE_DAILY', ['GAINSIGHT_PX', 'CLOUD_API'], 'warn', 'Late'],
+    ].map(([name, from, k, status]) => ({ name, from, k, status }));
+    return { layers, S, sem };
+  }
+  lineage(focus) {
+    // Schema-level flow by default; focus = a RAW/CLEAN schema shows its tables.
+    const M = this.model();
+    const nodes = [], edges = [];
+    const ck = (s) => (s.k === 'fail' ? 'warn' : s.k === 'run' ? 'idle' : s.k);
+    M.S.forEach((s, i) => {
+      nodes.push({ id: 'SRC.' + s.schema, label: s.name, sub: s.job, col: 0, row: i, k: s.k, link: ['Jobs', 'Open ' + s.job] });
+      nodes.push({ id: 'RAW.' + s.schema, label: 'RAW.' + s.schema, sub: s.tables.length + (s.tables.length === 1 ? ' table · ' : ' tables · ') + s.at, col: 1, row: i, k: s.k });
+      nodes.push({ id: 'CLEAN.' + s.schema, label: 'CLEAN.' + s.schema, sub: s.tables.length + (s.tables.length === 1 ? ' table · ' : ' tables · ') + (s.auto ? 'auto dbt' : 'dbt nightly'), col: 2, row: i, k: s.k === 'fail' ? 'fail' : ck(s) });
+      edges.push(['SRC.' + s.schema, 'RAW.' + s.schema, false]);
+      edges.push(['RAW.' + s.schema, 'CLEAN.' + s.schema, !s.auto]);
+    });
+    const off = (M.S.length - M.sem.length) / 2;
+    M.sem.forEach((m, i) => {
+      nodes.push({ id: 'SEMANTIC.' + m.name, label: m.name, sub: m.status, col: 3, row: i + off, k: m.k, link: m.name === 'CUSTOMER.CUSTOMER_360' ? ['AssetDetail', 'Open CUSTOMER_360'] : null });
+      m.from.forEach((f) => edges.push(['CLEAN.' + f, 'SEMANTIC.' + m.name, false]));
+    });
+    return { cols: M.layers.map((l) => l.label), rows: M.S.length, nodes, edges, def: focus || 'SEMANTIC.CUSTOMER.CUSTOMER_360' };
+  }
+  flow(F) {
+    const sel = this.state.sel && F.nodes.some((n) => n.id === this.state.sel) ? this.state.sel : F.def;
+    const up = new Set(), down = new Set();
+    const walk = (id, set, dir) => F.edges.forEach(([a, b]) => { const [from, to] = dir ? [a, b] : [b, a]; if (from === id && !set.has(to)) { set.add(to); walk(to, set, dir); } });
+    walk(sel, up, false); walk(sel, down, true);
+    const PITCH = 56, TOP = 34, NH = 44, NC = F.cols.length, W = (1000 - 60 * (NC - 1)) / NC;
+    const X = F.cols.map((c, i) => i * (W + 60));
+    const pos = {};
+    F.nodes.forEach((n) => { pos[n.id] = { x: X[n.col], y: TOP + n.row * PITCH }; });
+    const H = TOP + F.rows * PITCH;
+    let dOn = '', dOff = '', dDash = '', dDashOn = '';
+    F.edges.forEach(([a, b, dashed]) => {
+      const p = pos[a], q = pos[b];
+      const x1 = p.x + W, y1 = p.y + NH / 2, x2 = q.x, y2 = q.y + NH / 2, m = (x2 - x1) / 2;
+      const d = 'M' + x1 + ' ' + y1 + ' C' + (x1 + m) + ' ' + y1 + ' ' + (x2 - m) + ' ' + y2 + ' ' + x2 + ' ' + y2 + ' ';
+      const lit = (a === sel || up.has(a)) && (b === sel || up.has(b)) || (a === sel || down.has(a)) && (b === sel || down.has(b));
+      if (dashed) { if (lit) dDashOn += d; else dDash += d; } else if (lit) dOn += d; else dOff += d;
+    });
+    const nodes = F.nodes.map((n) => {
+      const on = n.id === sel, linked = up.has(n.id) || down.has(n.id);
+      return { label: n.label, sub: n.sub, td: this.st(n.k).td, on: on ? 'true' : 'false',
+        left: (X[n.col] / 10) + '%', w: (W / 10) + '%', top: pos[n.id].y, op: on || linked ? 1 : 0.72,
+        bd: on ? 'var(--color-primary, #1F63E8)' : linked ? 'var(--blue-300, #7AA5F7)' : 'var(--color-border, #DDE3EC)',
+        bg: on ? 'var(--color-primary-tint, #EAF1FE)' : '#FFFFFF', sh: on ? '0 4px 12px rgba(11, 31, 59, 0.10)' : '0 1px 2px rgba(11, 31, 59, 0.04)',
+        pick: () => this.setState({ sel: n.id }) };
+    });
+    const node = F.nodes.find((n) => n.id === sel);
+    const ups = F.edges.filter((e) => e[1] === sel).map((e) => e[0]);
+    const downs = F.edges.filter((e) => e[0] === sel).map((e) => e[1]);
+    const name = (id) => { const n = F.nodes.find((x) => x.id === id) || { label: id }; return n.full || n.label; };
+    const parts = [];
+    if (ups.length) parts.push('built from ' + ups.map(name).join(', '));
+    if (downs.length) parts.push('feeds ' + downs.map(name).join(', '));
+    if (F.edges.some((e) => e[2] && (e[0] === sel || e[1] === sel))) parts.push('auto dbt is off, CLEAN builds nightly');
+    const link = node.link;
+    return { h: H, vb: '0 0 1000 ' + H, nodes, dOn, dOff, dDash, dDashOn,
+      heads: F.cols.map((label, i) => ({ label, left: (X[i] / 10) + '%', w: (W / 10) + '%' })),
+      rt: node.full || node.label, rv: parts.join(' · '), rdot: this.st(node.k).td,
+      hasLink: !!link, href: link ? this.href(link[0]) : '#', linkLabel: link ? link[1] : '' };
+  }
   panel(P) {
     const on = !!P;
     P = P || {};
-    const tones = { info: ['#F5F6FA', '#4A4F6E'], warn: ['#FFF3DC', '#8A5300'], fail: ['#FDECEA', '#B42318'], ok: ['#E6F5EF', '#0B6B4B'] };
+    const tones = { info: ['var(--color-bg-subtle, #F4F6FA)', 'var(--neutral-700, #3A475E)'], warn: ['#FCF1DE', '#8A5300'], fail: ['#FCE9E9', '#B7383C'], ok: ['#E5F5EC', '#0C7A3C'] };
     const [nb, nc] = tones[P.tone || 'info'];
     const segs = (P.segs || []).map((g) => ({ legend: g.legend, opts: this.seg(g.opts, this.state[g.key], g.key).map((o, n) => ({ ...o, pick: () => this.setState({ [g.key]: g.opts[n][0] }) })) }));
-    const tg = P.toggle || {};
-    const tOn = !!this.state[tg.key];
+    const tgl = P.toggles || (P.toggle ? [P.toggle] : []);
     return {
       open: on, close: () => this.setState({ pk: null }),
       title: P.title || '', sub: P.sub || '',
@@ -540,13 +689,14 @@ class Component extends DCLogic {
       hasNote: !!P.note, note: P.note || '', nb, nc,
       hasFacts: !!P.facts, facts: (P.facts || []).map(([k, v]) => ({ k, v })),
       hasSegs: segs.length > 0, segs,
-      hasToggle: !!P.toggle, tLabel: tg.label || '', tNote: tOn ? tg.on || '' : tg.off || '', tPressed: tOn ? 'true' : 'false',
-      track: tOn ? '#E1126E' : '#B9BDD6', knob: tOn ? 18 : 2, toggle: () => this.setState({ [tg.key]: !tOn }),
+      hasToggles: tgl.length > 0, hasTgTitle: !!P.tgTitle, tgTitle: P.tgTitle || '',
+      toggles: tgl.map((tg) => { const on = this.isOn(tg.key, tg.def); return { label: tg.label, note: on ? tg.on || '' : tg.off || '', pressed: on ? 'true' : 'false',
+        track: on ? 'var(--color-primary, #1F63E8)' : 'var(--neutral-300, #C7D0DE)', knob: on ? 18 : 2, flip: () => this.setState({ [tg.key]: !on }) }; }),
       hasSteps: !!P.steps, steps: (P.steps || []).map(([t, sub, k], n) => { const c = this.st(k); return { n: n + 1, t, sub, cb: c.tb, cc: c.tc }; }),
       hasItems: !!P.items, itemsTitle: P.itemsTitle || '',
       items: (P.items || []).map(([t, status, k, mono]) => ({ t, ...this.st(k), status, ff: mono ? 'JetBrains Mono, ui-monospace, monospace' : 'inherit' })),
       hasCode: !!P.code, codeLabel: P.codeLabel || '', code: P.code || '',
-      hasReason: !!P.reason, reason: P.reason || '', pbg: P.danger ? '#B42318' : '#E1126E',
+      hasReason: !!P.reason, reason: P.reason || '', pbg: P.danger ? '#B7383C' : 'var(--color-primary, #1F63E8)',
       hasExt: !!P.ext, extLabel: P.ext ? P.ext[0] : '', extHref: P.ext ? "http://localhost:8080/namespaces/data-prod" + P.ext[1] : '#',
       hasLink: !!P.link, href: P.link ? this.href(P.link[0]) : '#', linkLabel: P.link ? P.link[1] : '',
       closeLabel: P.primary ? 'Cancel' : 'Close',
@@ -562,7 +712,7 @@ class Component extends DCLogic {
     for (const f of ["Main", "Assets", "AssetDetail", "Jobs", "Runs", "RunDetail", "Backfills", "Checks", "Automation", "Migration", "InternalJobs", "InternalJobDetail", "Deadlines", "Schedules", "Workers", "Activity", "Settings", "Alerts", "Credentials", "Governance", "Cost", "SmokeTests"]) nl[f] = this.href(f);
     const no = this.state.navOpen;
     const nav = { open: no, exp: no ? 'true' : 'false', show: () => this.setState({ navOpen: true }), hide: () => this.setState({ navOpen: false }) };
-    const h = { title: D.title, sub: D.sub, hasCrumb: !!D.crumb, crumb: D.crumb ? D.crumb[1] : '', crumbHref: D.crumb ? this.href(D.crumb[0]) : '#',
+    const h = { title: String(D.title).replace(/\./g, '.\u200b'), sub: D.sub, hasCrumb: !!D.crumb, crumb: D.crumb ? D.crumb[1] : '', crumbHref: D.crumb ? this.href(D.crumb[0]) : '#',
       hasAction: !!D.action, action: D.action ? D.action.label : '', act: () => this.setState({ pk: 'a' }) };
     const tiles = D.tiles.map(([label, value, note, k]) => ({ label, value, note, ...this.st(k) }));
     const hasSeg = !!D.seg;
@@ -572,17 +722,18 @@ class Component extends DCLogic {
     const lim = c.limit || 6;
     const cut = all.length > lim && !this.state.all;
     const shown = cut ? all.slice(0, lim) : all;
-    const card = { title: c.title, note: c.note, isRows: c.kind === 'rows', isChart: c.kind === 'chart', isGrid: c.kind === 'grid', isLanes: c.kind === 'lanes',
+    const card = { title: c.title, note: c.note, isRows: c.kind === 'rows', isChart: c.kind === 'chart', isGrid: c.kind === 'grid', isLanes: c.kind === 'lanes', isFlow: c.kind === 'flow',
       rows: shown.map((r, i) => this.row(r, i)), hasMore: cut, moreLabel: 'Show all ' + all.length, more: () => this.setState({ all: true }) };
     const nop = () => {};
     const chart = c.kind === 'chart' ? this.chart(c.chart) : { bars: [], a0: '', a1: '', a2: '', rt: '', rv: '', rdot: '', prev: nop, next: nop };
     const grid = c.kind === 'grid' ? this.grid(c.grid) : { cells: [], legend: [], rt: '', rv: '', rdot: '', prev: nop, next: nop };
     const lanes = c.kind === 'lanes' ? this.lanes(c.lanes) : { cols: [], rt: '', rv: '', rdot: '', hasLink: false, href: '#', linkLabel: '' };
+    const flow = c.kind === 'flow' ? this.flow(c.flow) : { h: 0, vb: '0 0 1000 1', nodes: [], heads: [], dOn: '', dOff: '', dDash: '', dDashOn: '', rt: '', rv: '', rdot: '', hasLink: false, href: '#', linkLabel: '' };
     const pk = this.state.pk;
     let P = null;
     if (pk === 'a' && D.action) P = D.action.p;
     else if (pk && pk[0] === 'r' && card.isRows) { const r = shown[+pk.slice(1)]; P = r ? r.p : null; }
-    return { L, nl, nav, h, tiles, hasSeg, segs, card, chart, grid, lanes, p: this.panel(P) };
+    return { L, nl, nav, h, tiles, hasSeg, segs, card, chart, grid, lanes, flow, p: this.panel(P) };
   }
 }
 </script>

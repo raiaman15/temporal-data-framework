@@ -4,7 +4,7 @@ UI designs for the framework's data UI, made in Claude design. All data is sampl
 
 ## Current design: `canvas/`
 
-A clean, professional look based on the company's public brand colours: navy sidebar, magenta for primary actions, Inter and JetBrains Mono fonts. It uses our own logo mark and name; no the company logo is used. Credentials are always shown masked; the design holds no real secrets.
+Follows the Framework Design System from Claude design (tokens copied into the canvas at `project/ds/brand/`): Primary blue `#1F63E8` for primary actions, ink sidebar, Bricolage Grotesque headings, Hanken Grotesk text, JetBrains Mono labels. Screens use the system's tokens (`var(--color-primary)` and so on) in plain markup, not its React components, so the coded UI can use the same tokens with Tailwind. It uses our own logo mark and name; no the company logo is used. Credentials are always shown masked; the design holds no real secrets.
 
 ### One layout on every screen ("less is more")
 
@@ -39,9 +39,9 @@ Tested on Dec 16 in Chrome at 375, 390, 1440 and 1512 wide: no sideways scroll a
 | Monitor | Deadlines | `Deadlines.dc.html` | Finish-by, start-by, max run time and freshness deadlines, with predicted finish | Needs attention / All |
 | Monitor | Backfills | `Backfills.dc.html` | Backfills with progress; new backfill with priority | All / Running / Ended |
 | Monitor | Cost | `Cost.dc.html` | Snowflake credits per day, per job (from query tags), and monthly budgets that alert or pause schedules | By day / By job / Budgets |
-| Data | Assets | `Assets.dc.html` | Assets that need a look, or lineage of all 15 | Needs a look / Lineage |
-| Data | Asset detail | `AssetDetail.dc.html` | Build time chart, partition grid or checks | Build time / Partitions / Checks |
-| Data | Jobs | `Jobs.dc.html` | Data and operations jobs. Each row has Slack and PagerDuty on-failure toggles; the panel adds Jira, retries, time limit, concurrency pool, tier and cost | All / Data / Operations |
+| Data | Assets | `Assets.dc.html` | Lineage flowchart Source → RAW → CLEAN → SEMANTIC by schema, or assets that need a look | Lineage / Needs a look |
+| Data | Asset detail | `AssetDetail.dc.html` | Table-level lineage flowchart, build time chart, partition grid or checks | Lineage / Build time / Partitions / Checks |
+| Data | Jobs | `Jobs.dc.html` | Ingestion, dbt and operations jobs. Each ingestion row has Auto dbt, Slack and PagerDuty switches; the panel shows source, RAW tables, retries, queue and tier | All / Ingestion / dbt / Operations |
 | Data | Quality | `Checks.dc.html` | Checks (tests, freshness, volume; panel shows the SQL), data contracts, and schema changes held for a decision | Checks / Contracts / Schema changes |
 | Data | Governance | `Governance.dc.html` | Retention policies with dry run and approval over 1M rows, personal data (PII) classes and masking, column lineage, tags and OpenMetadata sync | Retention / PII / Lineage / Tags |
 | Operate | Schedules | `Schedules.dc.html` | Schedules (hold, skip next run, overlap policy), next 30 days, business calendars | Schedules / Next 30 days / Calendars |
@@ -53,7 +53,7 @@ Tested on Dec 16 in Chrome at 375, 390, 1440 and 1512 wide: no sideways scroll a
 | Operate | Credentials | `Credentials.dc.html` | Every Snowflake key pair with age against the 90-day policy; Rotate runs the 5-step rotation on this machine, old-key removal off by default | All / Due soon / History |
 | Operate | Alerts | `Alerts.dc.html` | Alert routes (event, jobs, destination, grouping, quiet hours), alerts sent, channels (Slack, PagerDuty, Jira) | Routes / Sent / Channels |
 | Admin | Activity | `Activity.dc.html` | Every action with who, why and the Temporal filter used | All / Bulk actions |
-| Admin | Settings | `Settings.dc.html` | Connections (Temporal, Temporal UI, state database, Snowflake, 1Password) and which Temporal features the server supports | Connections / Temporal features |
+| Admin | Settings | `Settings.dc.html` | Connections (Temporal, Temporal UI, state database, Snowflake, 1Password) the RAW, CLEAN and SEMANTIC layer config, and which Temporal features the server supports | Connections / Data layers / Temporal features |
 | Admin | Migration | `Migration.dc.html` | 4 waves, or the pipelines in one wave with switch-over steps | All / Wave 1 to 4 |
 | | Sidebar, Top bar | `SideNav.dc.html`, `TopBar.dc.html` | Shared desktop components; the top bar has a "Temporal UI" link | |
 
@@ -62,22 +62,38 @@ The top bar (and the mobile header) links to the standard Temporal UI, and side 
 Detail screens (asset, run, internal job) show one sample each. `canvas.json` holds the board layout: desktop screens three to a row, mobile screens in one row below. These are Claude design canvas files and need the Claude design runtime to render. The earlier, denser version of this design is in the git history (commit `5eb5708`).
 View the live canvas here: [Temporal data framework UI mockup](https://claude.ai/artifact/HvMo74QQk8GpukmP74mYK3).
 
+## Sample data model
+
+Every screen uses one shared, configurable model (the `model()` method in each screen file):
+
+- Ingestion jobs `ingest_salesforce`, `ingest_clari`, `ingest_cxsmapi`, `ingest_intercom`, `ingest_toggl`, `ingest_gainsight_px` and `ingest_cloud_api` load each source as is into `RAW.<SOURCE>.<TABLE>`.
+- dbt builds `CLEAN.<SOURCE>.<TABLE>`: same schemas and tables as RAW.
+- `dbt_semantic` builds SEMANTIC models with their own schemas (for example `SEMANTIC.CUSTOMER.CUSTOMER_360`, `SEMANTIC.REVENUE.ARR_DAILY`), joining CLEAN tables.
+- Each ingestion job has an **Auto dbt** switch (Jobs row pill and side panel). On: CLEAN and then SEMANTIC build right after the load. Off: CLEAN builds in the nightly dbt run, drawn as a dashed line in lineage.
+- Layers are configuration, shown in Settings, Data layers (`[layers.raw]`, `[layers.clean] mirror = "raw"`, `[layers.semantic]`).
+
+## Lineage flowchart
+
+Assets (by schema), Asset detail (by table) and Governance (by column) show lineage as a left-to-right flowchart: one column per layer, boxes with status, curved links. Picking a box highlights everything upstream and downstream and names its parents and children below. In the canvas this is plain HTML boxes over one SVG link layer.
+
+For the coded UI: because the layers fix the columns, layout is simple and needs no library; keep the same HTML plus SVG approach. For large free-form graphs (column lineage across many models), use Cytoscape.js with the dagre layout (both MIT) for pan and zoom. Mermaid (MIT) is fine for static diagrams in docs.
+
 ## Colours
 
-Based on the company's public brand colours (magenta `#E1126E`, navy `#141938`), with supporting shades checked for text contrast.
+From the Framework Design System tokens.
 
-| Use | Colour |
+| Use | Token |
 |---|---|
-| Sidebar | `#141938` (hover and active `#262C55`) |
-| Primary action | `#E1126E` (white text), tint `#FCE8F1` |
-| Links | `#B80E59` (hover `#8F0B45`) |
-| Success | dot `#14A06F`, text `#0B6B4B`, background `#E6F5EF` |
-| Failure | dot `#E5483B`, text `#B42318`, background `#FDECEA` |
-| Warning | dot `#F5A524`, text `#8A5300`, background `#FFF3DC` |
-| Running | dot `#3B6BF0`, text `#2453D4`, background `#E9EEFC` |
-| Page | `#F5F6FA`, borders `#E3E5EE`, muted text `#5F6485` |
+| Sidebar | `--ink-900` `#071224`, active item white at 12% |
+| Primary action | `--color-primary` `#1F63E8`, tint `#EAF1FE` |
+| Links | `--color-text-link` `#1450C9` |
+| Success | dot `#12A150`, text `#0C7A3C`, background `#E5F5EC` |
+| Failure | dot `#E5484D`, text `#B7383C`, background `#FCE9E9` |
+| Warning | dot `#E0921A`, text `#8A5300`, background `#FCF1DE` |
+| Running | dot `#1F63E8`, text `#1450C9`, background `#EAF1FE` |
+| Page | `#F4F6FA`, borders `#DDE3EC`, muted text `#51607B` |
 
-Fonts: Inter and JetBrains Mono (SIL Open Font License), standing in for the company's own typeface.
+Fonts: Bricolage Grotesque, Hanken Grotesk and JetBrains Mono (SIL Open Font License).
 
 ## Earlier design: `archive/dagster-style/`
 
