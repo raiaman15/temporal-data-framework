@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Snowflake key-pair rotation</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F6FA}
+a{color:#B80E59}a:hover{color:#8F0B45}
+.tb{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px}
+.tb th{font-weight:500;font-size:12px;color:#5F6485;text-align:left;padding:12px 16px;border-bottom:1px solid #E3E5EE;background:#FAFBFD}
+.tb td{padding:14px 16px;border-bottom:1px solid #EEF0F5;color:#141938;vertical-align:middle}
+.tb tbody tr:last-child td{border-bottom:none}
+</style>
+</helmet>
+<div style="position: relative; display: flex; flex-wrap: wrap; min-height: 100vh; background: #F5F6FA; font-family: Inter, system-ui, sans-serif; color: #141938">
+  <div style="flex: 0 0 232px; align-self: stretch; display: flex; flex-direction: column">
+    <dc-import name="SideNav" active="internal" hint-size="232px,100%"></dc-import>
+  </div>
+  <div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="TopBar" hint-size="100%,64px"></dc-import>
+    <main style="width: 100%; max-width: 1160px; margin: 0 auto; box-sizing: border-box; padding: 28px 32px 56px; display: flex; flex-direction: column; gap: 24px">
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+        <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+          <nav aria-label="Breadcrumb" style="font-size: 13px; color: #5F6485; display: flex; align-items: center; gap: 6px"><a href="InternalJobs.dc.html">Internal jobs</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M9 6l6 6-6 6"></path></svg><span>Snowflake key-pair rotation</span></nav>
+          <h1 style="margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.01em">Snowflake key-pair rotation</h1>
+          <p style="margin: 0; font-size: 14px; line-height: 20px; color: #5F6485">Runs jobs/internal/snowflake_keypair_rotation.py on this machine. Snowflake allows two keys per user, so the old key keeps working until you remove it.</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px"><button type="button" onClick="{{ openRun }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border: none; border-radius: 8px; background: #E1126E; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M7 5l12 7-12 7z"></path></svg>Run on this machine</button></div>
+      </div>
+      <div role="tablist" aria-label="Job sections" style="display: flex; gap: 4px; border-bottom: 1px solid #E3E5EE">
+        <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="2">
+          <button type="button" role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.pick }}" style="min-height: 44px; padding: 0 16px; background: none; border: none; border-bottom: 2px solid {{ t.b }}; margin-bottom: -1px; color: {{ t.c }}; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer">{{ t.label }}</button>
+        </sc-for>
+      </div>
+
+      <sc-if value="{{ isOverview }}" hint-placeholder-val="{{ true }}">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+          <sc-for list="{{ stats }}" as="s" hint-placeholder-count="3">
+            <span style="background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; box-shadow: 0 1px 2px rgba(20, 25, 56, 0.04); padding: 16px 18px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; color: #4A4F6E">{{ s.l }}</span><span style="font-size: 24px; font-weight: 700; letter-spacing: -0.01em">{{ s.v }}</span><span style="font-size: 12px; color: #5F6485">{{ s.n }}</span></span>
+          </sc-for>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 16px; align-items: start">
+          <section aria-labelledby="steps-h" style="background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; box-shadow: 0 1px 2px rgba(20, 25, 56, 0.04); padding: 18px 20px; display: flex; flex-direction: column; gap: 6px">
+            <h2 id="steps-h" style="margin: 0 0 6px; font-size: 15px; font-weight: 600">What it does</h2>
+            <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
+              <sc-for list="{{ steps }}" as="s" hint-placeholder-count="5">
+                <li style="position: relative; display: flex; gap: 12px; padding: 10px 8px; border-radius: 8px; background: {{ s.bg }}" onMouseEnter="{{ s.enter }}" onMouseLeave="{{ s.leave }}">
+                  <span style="flex: none; width: 24px; height: 24px; border-radius: 50%; background: #F5F6FA; border: 1px solid #D5D8E5; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">{{ s.n }}</span>
+                  <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 600">{{ s.label }}</span><span style="font-size: 13px; color: #4A4F6E">{{ s.desc }}</span></span>
+                  <sc-if value="{{ s.tipOn }}" hint-placeholder-val="{{ false }}">
+                    <span role="tooltip" style="position: absolute; z-index: 20; box-sizing: border-box; background: #141938; color: #FFFFFF; border-radius: 8px; padding: 10px 12px; font-size: 12px; line-height: 18px; box-shadow: 0 8px 24px rgba(20, 25, 56, 0.24); pointer-events: none; left: 44px; right: 8px; top: calc(100% - 4px)"><span style="display: block; color: #C9CCE0; margin-bottom: 2px">Runs</span><span style="display: block; font-family: 'JetBrains Mono', ui-monospace, monospace; white-space: pre-wrap; word-break: break-all">{{ s.cmd }}</span></span>
+                  </sc-if>
+                </li>
+              </sc-for>
+            </ol>
+          </section>
+          <section aria-labelledby="cred-h" style="background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; box-shadow: 0 1px 2px rgba(20, 25, 56, 0.04); padding: 18px 20px; display: flex; flex-direction: column; gap: 6px">
+            <h2 id="cred-h" style="margin: 0 0 6px; font-size: 15px; font-weight: 600">Credentials from 1Password</h2>
+            <sc-for list="{{ creds }}" as="k" hint-placeholder-count="3">
+              <span style="display: flex; flex-direction: column; gap: 2px; padding: 10px 0; border-bottom: 1px solid #EEF0F5"><span style="display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px"><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 500">{{ k.env }}</span><span style="display: inline-flex; align-items: center; gap: 6px; color: #5F6485"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>hidden</span></span><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #5F6485">{{ k.ref }}</span></span>
+            </sc-for>
+            <p style="margin: 6px 0 0; font-size: 13px; line-height: 20px; color: #4A4F6E">The .env file holds these references only. <code style="font-family: 'JetBrains Mono', ui-monospace, monospace">op run</code> turns them into values for the Python process when you approve in 1Password.</p>
+          </section>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isRuns }}" hint-placeholder-val="{{ false }}">
+        <section aria-label="Run history" style="background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; box-shadow: 0 1px 2px rgba(20, 25, 56, 0.04); overflow-x: auto">
+          <table class="tb" style="min-width: 720px">
+            <thead><tr><th scope="col" style="width: 22%">Started</th><th scope="col" style="width: 18%">User rotated</th><th scope="col" style="width: 18%">Result</th><th scope="col" style="width: 12%">Took</th><th scope="col" style="width: 30%">Notes</th></tr></thead>
+            <tbody>
+              <sc-for list="{{ runs }}" as="x" hint-placeholder-count="4">
+                <tr><td style="color: #4A4F6E">{{ x.t }}</td><td style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px">{{ x.u }}</td><td><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; border-radius: 999px; padding: 3px 10px; white-space: nowrap; color: {{ x.tc }}; background: {{ x.tb }}"><span style="width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex: none; background: {{ x.td }}"></span>{{ x.status }}</span></td><td style="color: #4A4F6E">{{ x.took }}</td><td style="color: #4A4F6E">{{ x.note }}</td></tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </section>
+      </sc-if>
+    </main>
+  </div>
+  <sc-if value="{{ drawer.open }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; z-index: 30">
+      <button type="button" aria-label="Close panel" onClick="{{ drawer.close }}" style="position: absolute; inset: 0; width: 100%; height: 100%; border: none; padding: 0; background: rgba(20, 25, 56, 0.32); cursor: pointer"></button>
+      <aside role="dialog" aria-modal="true" aria-labelledby="dr-h" style="position: absolute; top: 0; right: 0; bottom: 0; width: min(480px, 100%); box-sizing: border-box; background: #FFFFFF; box-shadow: -12px 0 32px rgba(20, 25, 56, 0.18); display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif; color: #141938">
+        <div style="display: flex; align-items: flex-start; gap: 12px; padding: 20px 24px; border-bottom: 1px solid #E3E5EE">
+          <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+            <h2 id="dr-h" style="margin: 0; font-size: 18px; font-weight: 600">{{ drawer.title }}</h2>
+            <span style="font-size: 13px; color: #5F6485">{{ drawer.sub }}</span>
+          </div>
+          <button type="button" aria-label="Close" onClick="{{ drawer.close }}" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border: none; border-radius: 8px; background: #F5F6FA; color: #141938; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+        </div>
+        <div style="flex: 1; overflow-y: auto; padding: 20px 24px; display: flex; flex-direction: column; gap: 20px">
+          <sc-if value="{{ run.hasUser }}" hint-placeholder-val="{{ true }}">
+            <fieldset style="margin: 0; padding: 0; border: none">
+              <legend style="font-size: 13px; font-weight: 600; padding: 0 0 8px">Snowflake user to rotate</legend>
+              <div role="group" style="display: inline-flex; padding: 3px; gap: 2px; background: #EEF0F5; border-radius: 10px">
+            <sc-for list="{{ run.users }}" as="o" hint-placeholder-count="2">
+              <button type="button" onClick="{{ o.pick }}" aria-pressed="{{ o.pressed }}" style="min-height: 34px; padding: 0 14px; border: none; border-radius: 8px; background: {{ o.bg }}; color: {{ o.c }}; box-shadow: {{ o.sh }}; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer">{{ o.label }}</button>
+            </sc-for>
+          </div>
+            </fieldset>
+            <button type="button" onClick="{{ run.toggleOld }}" aria-pressed="{{ run.oldPressed }}" style="display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border: 1px solid #E3E5EE; border-radius: 10px; background: #FFFFFF; font: inherit; color: #141938; text-align: left; cursor: pointer">
+              <span style="flex: none; margin-top: 2px; width: 36px; height: 20px; border-radius: 999px; background: {{ run.track }}; position: relative; display: inline-block"><span style="position: absolute; top: 2px; left: {{ run.knob }}px; width: 16px; height: 16px; border-radius: 50%; background: #FFFFFF; display: block"></span></span>
+              <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 600">Remove the old key at the end</span><span style="font-size: 13px; line-height: 19px; color: #4A4F6E">{{ run.oldNote }}</span></span>
+            </button>
+          </sc-if>
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <span style="font-size: 13px; font-weight: 600">Command it runs on this machine</span>
+            <code style="display: block; padding: 12px 14px; border-radius: 10px; background: #141938; color: #E9EBF5; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; line-height: 19px; white-space: pre-wrap; word-break: break-all">{{ run.cmd }}</code>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <span style="font-size: 13px; font-weight: 600">Credentials from 1Password</span>
+            <sc-for list="{{ run.creds }}" as="k" hint-placeholder-count="3">
+              <span style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid #EEF0F5; font-size: 13px"><span style="font-family: 'JetBrains Mono', ui-monospace, monospace">{{ k.env }}</span><span style="display: inline-flex; align-items: center; gap: 6px; color: #5F6485"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>hidden</span></span>
+            </sc-for>
+          </div>
+          <div style="padding: 12px 14px; border-radius: 10px; background: #F5F6FA; font-size: 13px; line-height: 20px; color: #4A4F6E">1Password asks you to approve access when the run starts. Values go to the Python process only, are never shown here and are never saved or sent to Temporal.</div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; padding: 16px 24px; border-top: 1px solid #E3E5EE">
+          <button type="button" onClick="{{ drawer.close }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 1px solid #D5D8E5; border-radius: 8px; background: #FFFFFF; color: #141938; font: inherit; font-size: 14px; font-weight: 500; text-decoration: none; cursor: pointer">Cancel</button><button type="button" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border: none; border-radius: 8px; background: #E1126E; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M7 5l12 7-12 7z"></path></svg>Start run</button>
+        </div>
+      </aside>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 920}}'>
+class Component extends DCLogic {
+  seg(opts, cur, key) {
+    return opts.map(([id, label]) => ({
+      label,
+      pressed: cur === id ? 'true' : 'false',
+      bg: cur === id ? '#FFFFFF' : 'transparent',
+      c: cur === id ? '#141938' : '#4A4F6E',
+      sh: cur === id ? '0 1px 2px rgba(20, 25, 56, 0.12)' : 'none',
+      pick: () => this.setState({ [key]: id }),
+    }));
+  }
+  st(k) {
+    const S = {
+      ok: { tc: '#0B6B4B', tb: '#E6F5EF', td: '#14A06F' },
+      fail: { tc: '#B42318', tb: '#FDECEA', td: '#E5483B' },
+      warn: { tc: '#8A5300', tb: '#FFF3DC', td: '#F5A524' },
+      run: { tc: '#2453D4', tb: '#E9EEFC', td: '#3B6BF0' },
+      idle: { tc: '#4A4F6E', tb: '#EEF0F5', td: '#8E93B5' },
+    };
+    return S[k];
+  }
+  runVals(j) {
+    const isSf = j.id === 'snowflake_keypair_rotation';
+    const u = this.state.user, old = this.state.removeOld;
+    const args = isSf ? ' --user ' + u + (old ? ' --remove-old-key' : '') : '';
+    return {
+      hasUser: isSf,
+      users: this.seg([['svc_ingest', 'svc_ingest'], ['svc_dbt', 'svc_dbt'], ['svc_reporting', 'svc_reporting']], u, 'user'),
+      track: old ? '#E1126E' : '#C9CCE0', knob: old ? 18 : 2, oldPressed: old ? 'true' : 'false',
+      oldNote: old ? 'On: the old key is removed after the test sign-in passes. Workers must already use the new key.' : 'Off: both keys stay valid so workers can switch over. Run again later to remove the old one.',
+      toggleOld: () => this.setState({ removeOld: !old }),
+      cmd: 'op run --env-file=jobs/internal/' + j.id + '.env -- uv run jobs/internal/' + j.id + '.py' + args,
+      creds: j.creds.map((env) => ({ env })),
+    };
+  }
+  constructor(props) {
+    super(props);
+    this.state = { tab: 'overview', hover: 1, open: false, user: 'svc_ingest', removeOld: false };
+  }
+  renderVals() {
+    const JOBS = [
+      { id: 'snowflake_keypair_rotation', label: 'Snowflake key-pair rotation', what: 'Rotates the key pair of a Snowflake service user', creds: ['SNOWFLAKE_ACCOUNT', 'SNOWFLAKE_ADMIN_USER', 'SNOWFLAKE_ADMIN_PRIVATE_KEY'], k: 'ok', status: 'Succeeded', last: '30 Oct', due: 'Due 28 Jan' },
+      { id: 's3_ingest_key_rotation', label: 'S3 ingest key rotation', what: 'Rotates the AWS access key used by file ingestion', creds: ['AWS_ADMIN_ACCESS_KEY_ID', 'AWS_ADMIN_SECRET_ACCESS_KEY'], k: 'ok', status: 'Succeeded', last: '2 Dec', due: 'Due 2 Mar' },
+      { id: 'openmetadata_bot_token_rotation', label: 'OpenMetadata bot token rotation', what: 'Rotates the token the ingestion bot uses in OpenMetadata', creds: ['OPENMETADATA_HOST', 'OPENMETADATA_ADMIN_TOKEN'], k: 'warn', status: 'Due now', last: '15 Sep', due: 'Was due 14 Dec' },
+      { id: 'export_dagster_run_history', label: 'Export Dagster run history', what: 'One-time export of Dagster run history for the migration', creds: ['DAGSTER_POSTGRES_URL'], k: 'idle', status: 'Never run', last: 'Never', due: 'Run once' },
+    ];
+    const j = JOBS[0];
+    const tab = this.state.tab;
+    const tabs = [['overview', 'Overview'], ['runs', 'Run history']].map(([id, label]) => ({
+      label, sel: tab === id ? 'true' : 'false', c: tab === id ? '#141938' : '#5F6485', b: tab === id ? '#E1126E' : 'transparent', pick: () => this.setState({ tab: id }) }));
+    const S = [
+      ['Make a new key pair', 'Encrypted private key, kept in memory only', 'openssl genrsa 2048 | openssl pkcs8 -topk8 -v2 aes256'],
+      ['Add it as the second key', 'The old key keeps working', "ALTER USER svc_ingest SET RSA_PUBLIC_KEY_2 = '<new public key>'"],
+      ['Test sign-in with the new key', 'Stops here if it fails, nothing else changes', 'SELECT CURRENT_USER()  -- signed in with the new key'],
+      ['Save the new key to 1Password', 'Workers read it from there', 'op item edit "Snowflake svc_ingest" private_key=<new key>'],
+      ['Remove the old key', 'Only if you ask, once workers use the new key', 'ALTER USER svc_ingest UNSET RSA_PUBLIC_KEY'],
+    ];
+    const steps = S.map(([label, desc, cmd], i) => ({ n: String(i + 1), label, desc, cmd,
+      bg: this.state.hover === i ? '#F5F6FA' : 'transparent', tipOn: this.state.hover === i,
+      enter: () => this.setState({ hover: i }), leave: () => this.setState({ hover: null }) }));
+    const R = ['account', 'username', 'private key'];
+    const R2 = [
+      ['30 Oct 2026, 15:10', 'svc_ingest', 'ok', 'Succeeded', '1m 42s', 'Old key removed on 6 Nov'],
+      ['2 Aug 2026, 11:24', 'svc_ingest', 'ok', 'Succeeded', '1m 55s', 'Old key removed on 9 Aug'],
+      ['2 Aug 2026, 11:02', 'svc_ingest', 'fail', 'Failed', '0m 38s', 'Test sign-in failed, nothing changed'],
+      ['5 May 2026, 10:41', 'svc_dbt', 'ok', 'Succeeded', '1m 37s', 'Old key removed on 12 May'],
+    ];
+    return {
+      tabs, isOverview: tab === 'overview', isRuns: tab === 'runs',
+      openRun: () => this.setState({ open: true }),
+      stats: [
+        { l: 'Key age', v: '47 days', n: 'svc_ingest, rotate every 90 days' },
+        { l: 'Next rotation due', v: '28 Jan 2027', n: 'In 43 days' },
+        { l: 'Last run', v: '30 Oct', n: 'Succeeded in 1m 42s' },
+      ],
+      steps,
+      creds: j.creds.map((env, i) => ({ env, ref: 'op://Data Platform/Snowflake admin/' + R[i] })),
+      runs: R2.map(([t, u, k, status, took, note]) => ({ t, u, ...this.st(k), status, took, note })),
+      drawer: { open: this.state.open, close: () => this.setState({ open: false }), title: 'Run ' + j.label, sub: 'On this machine, with credentials from 1Password' },
+      run: this.runVals(j),
+    };
+  }
+}
+</script>
+</body>
+</html>

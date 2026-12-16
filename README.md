@@ -21,6 +21,8 @@ Goal: keep what Dagster does well (assets, partitions, backfills, checks, lineag
 | Eager automation for dbt | `AssetReconciler` workflow: debounce, wait on running parents, deterministic IDs |
 | dbt integration | `DbtBuild` activity, `query_tag` set to the workflow ID, artifacts to S3 |
 | Lineage and catalog | OpenLineage events to OpenMetadata |
+| Jobs | Data jobs (asset selections) and operations jobs (no assets, e.g. credential rotation) as Temporal workflows |
+| (new) Internal jobs | Python files run only on your machine from the local data UI, with credentials from 1Password via `op run` |
 | UI | Temporal Web UI for runs, plus a small data UI for assets, partitions and backfills |
 
 ## Flow
@@ -40,7 +42,7 @@ flowchart LR
 ## Repository layout
 
 - `docs/migration-plan.md`: the Dagster to Temporal migration plan (first user of the framework)
-- `design/canvas/`: current UI design from Claude design (9 screens, Acquia-inspired colours, lean pages with detail on click and hover, own logo); the earlier Dagster-style design is in `design/archive/`
+- `design/canvas/`: current UI design from Claude design (12 screens, Acquia-inspired colours, lean pages with detail on click and hover, own logo); the earlier Dagster-style design is in `design/archive/`
 - `design/mockup/`: first UI sketch from Claude design (3 screens), kept for reference
 - `ui/`: first coded prototype (Tailwind + plain JavaScript). It will be rebuilt on TailAdmin's free version (MIT) to match `design/canvas/`
 

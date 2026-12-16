@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Internal jobs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F6FA}
+a{color:#B80E59}a:hover{color:#8F0B45}
+.tb{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px}
+.tb th{font-weight:500;font-size:12px;color:#5F6485;text-align:left;padding:12px 16px;border-bottom:1px solid #E3E5EE;background:#FAFBFD}
+.tb td{padding:14px 16px;border-bottom:1px solid #EEF0F5;color:#141938;vertical-align:middle}
+.tb tbody tr:last-child td{border-bottom:none}
+</style>
+</helmet>
+<div style="position: relative; display: flex; flex-wrap: wrap; min-height: 100vh; background: #F5F6FA; font-family: Inter, system-ui, sans-serif; color: #141938">
+  <div style="flex: 0 0 232px; align-self: stretch; display: flex; flex-direction: column">
+    <dc-import name="SideNav" active="internal" hint-size="232px,100%"></dc-import>
+  </div>
+  <div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="TopBar" hint-size="100%,64px"></dc-import>
+    <main style="width: 100%; max-width: 1160px; margin: 0 auto; box-sizing: border-box; padding: 28px 32px 56px; display: flex; flex-direction: column; gap: 24px">
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+        <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+          
+          <h1 style="margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.01em">Internal jobs</h1>
+          <p style="margin: 0; font-size: 14px; line-height: 20px; color: #5F6485">Jobs that run a Python file on your own machine, started from here, with credentials from 1Password. They never run on shared workers.</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px"></div>
+      </div>
+      <section aria-label="This machine" style="background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; box-shadow: 0 1px 2px rgba(20, 25, 56, 0.04); padding: 16px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px">
+        <span style="display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600"><span style="width: 36px; height: 36px; border-radius: 10px; background: #FCE8F1; color: #B80E59; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M7 9l2.5 2L7 13M12 13h4"></path><path d="M8 20h8M12 16v4"></path></svg></span>Runs on this machine only</span>
+        <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #4A4F6E">Local runner <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; border-radius: 999px; padding: 3px 10px; white-space: nowrap; color: #0B6B4B; background: #E6F5EF"><span style="width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex: none; background: #14A06F"></span>Running</span></span>
+        <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #4A4F6E">1Password <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; border-radius: 999px; padding: 3px 10px; white-space: nowrap; color: #0B6B4B; background: #E6F5EF"><span style="width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex: none; background: #14A06F"></span>Signed in</span></span>
+        <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #4A4F6E">Python files in <code style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #141938">jobs/internal/</code></span>
+      </section>
+
+      <section aria-label="Internal jobs" style="background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; box-shadow: 0 1px 2px rgba(20, 25, 56, 0.04); overflow: visible">
+        <table class="tb" style="min-width: 860px">
+          <thead><tr><th scope="col" style="width: 28%">Job</th><th scope="col" style="width: 32%">What it does</th><th scope="col" style="width: 14%">Credentials</th><th scope="col" style="width: 16%">Last run</th><th scope="col" style="width: 10%"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Actions</span></th></tr></thead>
+          <tbody>
+            <sc-for list="{{ rows }}" as="r" hint-placeholder-count="4">
+              <tr>
+                <td>
+                  <sc-if value="{{ r.hasPage }}" hint-placeholder-val="{{ false }}"><a href="InternalJobDetail.dc.html" style="font-weight: 600">{{ r.label }}</a></sc-if>
+                  <sc-if value="{{ r.noPage }}" hint-placeholder-val="{{ true }}"><span style="font-weight: 600">{{ r.label }}</span></sc-if>
+                  <span style="display: block; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #5F6485">{{ r.file }}</span>
+                </td>
+                <td style="color: #4A4F6E">{{ r.what }}</td>
+                <td>
+                  <span style="position: relative; display: inline-flex; align-items: center; gap: 6px; border-bottom: 1px dashed #B9BDD6" onMouseEnter="{{ r.enter }}" onMouseLeave="{{ r.leave }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="8" cy="15" r="4"></circle><path d="M11 12l9-9M16 7l3 3M14 9l2 2"></path></svg>{{ r.nCreds }}
+                    <sc-if value="{{ r.tipOn }}" hint-placeholder-val="{{ false }}">
+                      <span role="tooltip" style="position: absolute; z-index: 20; box-sizing: border-box; background: #141938; color: #FFFFFF; border-radius: 8px; padding: 10px 12px; font-size: 12px; line-height: 18px; box-shadow: 0 8px 24px rgba(20, 25, 56, 0.24); pointer-events: none; left: 0; top: calc(100% + 8px); width: 280px"><span style="display: block; font-weight: 600; margin-bottom: 4px">From 1Password at run time</span><sc-for list="{{ r.creds }}" as="k" hint-placeholder-count="3"><span style="display: block; color: #C9CCE0; font-family: 'JetBrains Mono', ui-monospace, monospace">{{ k.env }}</span></sc-for></span>
+                    </sc-if>
+                  </span>
+                </td>
+                <td><span style="display: flex; flex-direction: column; gap: 4px; align-items: flex-start"><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; border-radius: 999px; padding: 3px 10px; white-space: nowrap; color: {{ r.tc }}; background: {{ r.tb }}"><span style="width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex: none; background: {{ r.td }}"></span>{{ r.status }}</span><span style="font-size: 12px; color: #5F6485">{{ r.when }}</span></span></td>
+                <td style="text-align: right"><button type="button" onClick="{{ r.run }}" aria-label="{{ r.aria }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 1px solid #D5D8E5; border-radius: 8px; background: #FFFFFF; color: #141938; font: inherit; font-size: 14px; font-weight: 500; text-decoration: none; cursor: pointer; min-height: 34px; font-size: 13px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M7 5l12 7-12 7z"></path></svg>Run</button></td>
+              </tr>
+            </sc-for>
+          </tbody>
+        </table>
+      </section>
+      <p style="margin: 0; font-size: 13px; line-height: 20px; color: #5F6485">To add one, put a Python file and its <code style="font-family: 'JetBrains Mono', ui-monospace, monospace">.env</code> file of 1Password references in <code style="font-family: 'JetBrains Mono', ui-monospace, monospace">jobs/internal/</code>. The .env file holds references only, never values.</p>
+    </main>
+  </div>
+  <sc-if value="{{ drawer.open }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; z-index: 30">
+      <button type="button" aria-label="Close panel" onClick="{{ drawer.close }}" style="position: absolute; inset: 0; width: 100%; height: 100%; border: none; padding: 0; background: rgba(20, 25, 56, 0.32); cursor: pointer"></button>
+      <aside role="dialog" aria-modal="true" aria-labelledby="dr-h" style="position: absolute; top: 0; right: 0; bottom: 0; width: min(480px, 100%); box-sizing: border-box; background: #FFFFFF; box-shadow: -12px 0 32px rgba(20, 25, 56, 0.18); display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif; color: #141938">
+        <div style="display: flex; align-items: flex-start; gap: 12px; padding: 20px 24px; border-bottom: 1px solid #E3E5EE">
+          <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+            <h2 id="dr-h" style="margin: 0; font-size: 18px; font-weight: 600">{{ drawer.title }}</h2>
+            <span style="font-size: 13px; color: #5F6485">{{ drawer.sub }}</span>
+          </div>
+          <button type="button" aria-label="Close" onClick="{{ drawer.close }}" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border: none; border-radius: 8px; background: #F5F6FA; color: #141938; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+        </div>
+        <div style="flex: 1; overflow-y: auto; padding: 20px 24px; display: flex; flex-direction: column; gap: 20px">
+          <sc-if value="{{ run.hasUser }}" hint-placeholder-val="{{ true }}">
+            <fieldset style="margin: 0; padding: 0; border: none">
+              <legend style="font-size: 13px; font-weight: 600; padding: 0 0 8px">Snowflake user to rotate</legend>
+              <div role="group" style="display: inline-flex; padding: 3px; gap: 2px; background: #EEF0F5; border-radius: 10px">
+            <sc-for list="{{ run.users }}" as="o" hint-placeholder-count="2">
+              <button type="button" onClick="{{ o.pick }}" aria-pressed="{{ o.pressed }}" style="min-height: 34px; padding: 0 14px; border: none; border-radius: 8px; background: {{ o.bg }}; color: {{ o.c }}; box-shadow: {{ o.sh }}; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer">{{ o.label }}</button>
+            </sc-for>
+          </div>
+            </fieldset>
+            <button type="button" onClick="{{ run.toggleOld }}" aria-pressed="{{ run.oldPressed }}" style="display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border: 1px solid #E3E5EE; border-radius: 10px; background: #FFFFFF; font: inherit; color: #141938; text-align: left; cursor: pointer">
+              <span style="flex: none; margin-top: 2px; width: 36px; height: 20px; border-radius: 999px; background: {{ run.track }}; position: relative; display: inline-block"><span style="position: absolute; top: 2px; left: {{ run.knob }}px; width: 16px; height: 16px; border-radius: 50%; background: #FFFFFF; display: block"></span></span>
+              <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 600">Remove the old key at the end</span><span style="font-size: 13px; line-height: 19px; color: #4A4F6E">{{ run.oldNote }}</span></span>
+            </button>
+          </sc-if>
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <span style="font-size: 13px; font-weight: 600">Command it runs on this machine</span>
+            <code style="display: block; padding: 12px 14px; border-radius: 10px; background: #141938; color: #E9EBF5; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; line-height: 19px; white-space: pre-wrap; word-break: break-all">{{ run.cmd }}</code>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <span style="font-size: 13px; font-weight: 600">Credentials from 1Password</span>
+            <sc-for list="{{ run.creds }}" as="k" hint-placeholder-count="3">
+              <span style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid #EEF0F5; font-size: 13px"><span style="font-family: 'JetBrains Mono', ui-monospace, monospace">{{ k.env }}</span><span style="display: inline-flex; align-items: center; gap: 6px; color: #5F6485"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>hidden</span></span>
+            </sc-for>
+          </div>
+          <div style="padding: 12px 14px; border-radius: 10px; background: #F5F6FA; font-size: 13px; line-height: 20px; color: #4A4F6E">1Password asks you to approve access when the run starts. Values go to the Python process only, are never shown here and are never saved or sent to Temporal.</div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; padding: 16px 24px; border-top: 1px solid #E3E5EE">
+          <button type="button" onClick="{{ drawer.close }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 1px solid #D5D8E5; border-radius: 8px; background: #FFFFFF; color: #141938; font: inherit; font-size: 14px; font-weight: 500; text-decoration: none; cursor: pointer">Cancel</button><button type="button" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border: none; border-radius: 8px; background: #E1126E; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M7 5l12 7-12 7z"></path></svg>Start run</button>
+        </div>
+      </aside>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 800}}'>
+class Component extends DCLogic {
+  seg(opts, cur, key) {
+    return opts.map(([id, label]) => ({
+      label,
+      pressed: cur === id ? 'true' : 'false',
+      bg: cur === id ? '#FFFFFF' : 'transparent',
+      c: cur === id ? '#141938' : '#4A4F6E',
+      sh: cur === id ? '0 1px 2px rgba(20, 25, 56, 0.12)' : 'none',
+      pick: () => this.setState({ [key]: id }),
+    }));
+  }
+  st(k) {
+    const S = {
+      ok: { tc: '#0B6B4B', tb: '#E6F5EF', td: '#14A06F' },
+      fail: { tc: '#B42318', tb: '#FDECEA', td: '#E5483B' },
+      warn: { tc: '#8A5300', tb: '#FFF3DC', td: '#F5A524' },
+      run: { tc: '#2453D4', tb: '#E9EEFC', td: '#3B6BF0' },
+      idle: { tc: '#4A4F6E', tb: '#EEF0F5', td: '#8E93B5' },
+    };
+    return S[k];
+  }
+  runVals(j) {
+    const isSf = j.id === 'snowflake_keypair_rotation';
+    const u = this.state.user, old = this.state.removeOld;
+    const args = isSf ? ' --user ' + u + (old ? ' --remove-old-key' : '') : '';
+    return {
+      hasUser: isSf,
+      users: this.seg([['svc_ingest', 'svc_ingest'], ['svc_dbt', 'svc_dbt'], ['svc_reporting', 'svc_reporting']], u, 'user'),
+      track: old ? '#E1126E' : '#C9CCE0', knob: old ? 18 : 2, oldPressed: old ? 'true' : 'false',
+      oldNote: old ? 'On: the old key is removed after the test sign-in passes. Workers must already use the new key.' : 'Off: both keys stay valid so workers can switch over. Run again later to remove the old one.',
+      toggleOld: () => this.setState({ removeOld: !old }),
+      cmd: 'op run --env-file=jobs/internal/' + j.id + '.env -- uv run jobs/internal/' + j.id + '.py' + args,
+      creds: j.creds.map((env) => ({ env })),
+    };
+  }
+  constructor(props) {
+    super(props);
+    this.state = { hover: 0, open: null, user: 'svc_ingest', removeOld: false };
+  }
+  renderVals() {
+    const JOBS = [
+      { id: 'snowflake_keypair_rotation', label: 'Snowflake key-pair rotation', what: 'Rotates the key pair of a Snowflake service user', creds: ['SNOWFLAKE_ACCOUNT', 'SNOWFLAKE_ADMIN_USER', 'SNOWFLAKE_ADMIN_PRIVATE_KEY'], k: 'ok', status: 'Succeeded', last: '30 Oct', due: 'Due 28 Jan' },
+      { id: 's3_ingest_key_rotation', label: 'S3 ingest key rotation', what: 'Rotates the AWS access key used by file ingestion', creds: ['AWS_ADMIN_ACCESS_KEY_ID', 'AWS_ADMIN_SECRET_ACCESS_KEY'], k: 'ok', status: 'Succeeded', last: '2 Dec', due: 'Due 2 Mar' },
+      { id: 'openmetadata_bot_token_rotation', label: 'OpenMetadata bot token rotation', what: 'Rotates the token the ingestion bot uses in OpenMetadata', creds: ['OPENMETADATA_HOST', 'OPENMETADATA_ADMIN_TOKEN'], k: 'warn', status: 'Due now', last: '15 Sep', due: 'Was due 14 Dec' },
+      { id: 'export_dagster_run_history', label: 'Export Dagster run history', what: 'One-time export of Dagster run history for the migration', creds: ['DAGSTER_POSTGRES_URL'], k: 'idle', status: 'Never run', last: 'Never', due: 'Run once' },
+    ];
+    const rows = JOBS.map((j, i) => ({
+      label: j.label, file: j.id + '.py', what: j.what, hasPage: i === 0, noPage: i !== 0,
+      nCreds: j.creds.length + ' items', creds: j.creds.map((env) => ({ env })),
+      ...this.st(j.k), status: j.status, when: j.last === 'Never' ? j.due : j.last + ' · ' + j.due,
+      tipOn: this.state.hover === i, enter: () => this.setState({ hover: i }), leave: () => this.setState({ hover: null }),
+      aria: 'Run ' + j.label, run: () => this.setState({ open: i }),
+    }));
+    const j = JOBS[this.state.open ?? 0];
+    return {
+      rows,
+      drawer: { open: this.state.open !== null, close: () => this.setState({ open: null }), title: 'Run ' + j.label, sub: 'On this machine, with credentials from 1Password' },
+      run: this.runVals(j),
+    };
+  }
+}
+</script>
+</body>
+</html>

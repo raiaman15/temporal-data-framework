@@ -218,6 +218,45 @@ Keep workflows thin and deterministic, make every activity safe to run twice, an
 - **Encrypt payloads:** optional when self-hosted, since payloads stay inside Acquia; add a payload codec only if security wants Temporal's database encrypted at the field level.
 - **Metrics and traces:** turn on SDK Prometheus metrics and the OpenTelemetry interceptor from day one.
 
+## Jobs and internal jobs
+
+The framework has two kinds of job beside assets: jobs that run on Temporal workers, and internal jobs that run only on an engineer's own machine with credentials from 1Password.
+
+**Jobs (run on Temporal workers)**
+
+- A job is a named unit of work with a trigger, retries, alerts and run history, like a Dagster job.
+- **Data job:** `@job(assets=[...])` selects assets and runs their materialize workflows in graph order. Lineage, partitions and checks work as for any asset run.
+- **Operations job:** `@job` with no assets, for upkeep such as rotating source API tokens, dropping old shadow schemas, pruning the partition registry or checking worker health. It gets the same schedules, retries and run history, and sends no lineage events.
+- Each job is a Temporal workflow (`AssetJob/<name>` or `OpsJob/<name>`) on its own task queue. Operations jobs use an `ops` queue so they never compete with ingestion.
+- The data UI lists every job with its kind, what it runs, its trigger and its last run. A side panel shows the assets it builds, recent runs, task queue and owner.
+
+**Internal jobs (run only on your machine)**
+
+The data UI mostly runs locally, so it can also start local jobs that must never run on shared workers, such as credential rotation that needs admin rights.
+
+- Each internal job is a Python file `jobs/internal/<name>.py` plus `jobs/internal/<name>.env`. The .env file holds 1Password secret references (`op://<vault>/<item>/<field>`) only, never values, so it can live in the repo.
+- The UI's local runner listens on localhost only. When you press Run, it starts `op run --env-file=jobs/internal/<name>.env -- uv run jobs/internal/<name>.py [args]`.
+- 1Password asks you to approve access. The values exist only as environment variables of that one process. `op run` also masks them in the output the UI shows.
+- Internal jobs never run on Temporal workers, and no secret goes to Temporal, the partition registry or logs.
+- Run history stays on your machine (a small SQLite file next to the UI). Sending a summary without secrets (job, person, result, time) to a shared audit table is an open question.
+- Guardrails: one run per job at a time, a dry-run flag, a confirm step before the run, and destructive steps (like removing an old key) only when you turn them on.
+
+**Example: Snowflake key-pair rotation**
+
+Snowflake lets a user hold two public keys (`RSA_PUBLIC_KEY` and `RSA_PUBLIC_KEY_2`), so rotation needs no downtime.
+
+1. Make a new encrypted RSA key pair, kept in memory only.
+2. Set the new public key in the free slot, for example `ALTER USER svc_ingest SET RSA_PUBLIC_KEY_2 = '<new public key>'`. The old key keeps working.
+3. Sign in with the new key and run `SELECT CURRENT_USER()`. If this fails, the job stops and nothing else changes.
+4. Save the new private key to the service user's 1Password item.
+5. Only when you turn it on, and once workers use the new key: `ALTER USER svc_ingest UNSET RSA_PUBLIC_KEY`.
+
+Open points for this example:
+
+- Which role runs it: the role that owns the service users, or SECURITYADMIN.
+- How workers on Kubernetes get the new key from 1Password, for example 1Password Connect with External Secrets, or the platform team's current secret store.
+- How often to rotate. The design shows 90 days as a placeholder.
+
 ## Phased migration plan
 
 Migrate pipeline by pipeline, never big-bang: Dagster stays live as the fallback until each pipeline's Temporal output matches it.
