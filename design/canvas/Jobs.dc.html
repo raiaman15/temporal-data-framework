@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jobs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F6FA}
+a{color:#B80E59}a:hover{color:#8F0B45}
+.tb{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px}
+.tb th{font-weight:500;font-size:12px;color:#5F6485;text-align:left;padding:12px 16px;border-bottom:1px solid #E3E5EE;background:#FAFBFD}
+.tb td{padding:14px 16px;border-bottom:1px solid #EEF0F5;color:#141938;vertical-align:middle}
+.tb tbody tr:last-child td{border-bottom:none}
+</style>
+</helmet>
+<div style="position: relative; display: flex; flex-wrap: wrap; min-height: 100vh; background: #F5F6FA; font-family: Inter, system-ui, sans-serif; color: #141938">
+  <div style="flex: 0 0 232px; align-self: stretch; display: flex; flex-direction: column">
+    <dc-import name="SideNav" active="jobs" hint-size="232px,100%"></dc-import>
+  </div>
+  <div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="TopBar" hint-size="100%,64px"></dc-import>
+    <main style="width: 100%; max-width: 1160px; margin: 0 auto; box-sizing: border-box; padding: 28px 32px 56px; display: flex; flex-direction: column; gap: 24px">
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+        <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+          
+          <h1 style="margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.01em">Jobs</h1>
+          <p style="margin: 0; font-size: 14px; line-height: 20px; color: #5F6485">A job is a named unit of work that runs on Temporal workers. Data jobs build assets; operations jobs do upkeep and touch no assets.</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px"></div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+        <div role="group" aria-label="Filter jobs" style="display: flex; flex-wrap: wrap; gap: 8px">
+          <sc-for list="{{ chips }}" as="c" hint-placeholder-count="3">
+            <button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.pressed }}" style="min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid {{ c.bd }}; background: {{ c.bg }}; color: {{ c.fg }}; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer">{{ c.label }}</button>
+          </sc-for>
+        </div>
+        <a href="InternalJobs.dc.html" style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500">Jobs that run only on your machine are in Internal jobs<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M9 6l6 6-6 6"></path></svg></a>
+      </div>
+
+      <section aria-label="Jobs" style="background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; box-shadow: 0 1px 2px rgba(20, 25, 56, 0.04); overflow: visible">
+        <table class="tb" style="min-width: 860px">
+          <thead><tr><th scope="col" style="width: 30%">Job</th><th scope="col" style="width: 14%">Kind</th><th scope="col" style="width: 18%">Runs</th><th scope="col" style="width: 16%">Trigger</th><th scope="col" style="width: 14%">Last run</th><th scope="col" style="width: 8%"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Actions</span></th></tr></thead>
+          <tbody>
+            <sc-for list="{{ rows }}" as="r" hint-placeholder-count="12">
+              <tr>
+                <td style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; font-weight: 500">{{ r.name }}</td>
+                <td style="color: #4A4F6E">{{ r.kind }}</td>
+                <td>
+                  <span style="position: relative; display: inline-flex; color: {{ r.tc2 }}; border-bottom: 1px dashed #B9BDD6" onMouseEnter="{{ r.enter }}" onMouseLeave="{{ r.leave }}">{{ r.what }}
+                    <sc-if value="{{ r.tipOn }}" hint-placeholder-val="{{ false }}">
+                      <span role="tooltip" style="position: absolute; z-index: 20; box-sizing: border-box; background: #141938; color: #FFFFFF; border-radius: 8px; padding: 10px 12px; font-size: 12px; line-height: 18px; box-shadow: 0 8px 24px rgba(20, 25, 56, 0.24); pointer-events: none; left: 0; top: calc(100% + 8px); width: 260px"><span style="display: block; font-weight: 600; margin-bottom: 4px">{{ r.tipHead }}</span><sc-for list="{{ r.tipLines }}" as="t" hint-placeholder-count="3"><span style="display: block; color: #C9CCE0; font-family: 'JetBrains Mono', ui-monospace, monospace">{{ t.v }}</span></sc-for></span>
+                    </sc-if>
+                  </span>
+                </td>
+                <td style="color: #4A4F6E">{{ r.trigger }}</td>
+                <td><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; border-radius: 999px; padding: 3px 10px; white-space: nowrap; color: {{ r.tc }}; background: {{ r.tb }}"><span style="width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex: none; background: {{ r.td }}"></span>{{ r.status }}</span></td>
+                <td style="text-align: right"><button type="button" onClick="{{ r.open }}" aria-label="{{ r.aria }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 1px solid #D5D8E5; border-radius: 8px; background: #FFFFFF; color: #141938; font: inherit; font-size: 14px; font-weight: 500; text-decoration: none; cursor: pointer; min-height: 34px; font-size: 13px">View</button></td>
+              </tr>
+            </sc-for>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+  <sc-if value="{{ drawer.open }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; z-index: 30">
+      <button type="button" aria-label="Close panel" onClick="{{ drawer.close }}" style="position: absolute; inset: 0; width: 100%; height: 100%; border: none; padding: 0; background: rgba(20, 25, 56, 0.32); cursor: pointer"></button>
+      <aside role="dialog" aria-modal="true" aria-labelledby="dr-h" style="position: absolute; top: 0; right: 0; bottom: 0; width: min(480px, 100%); box-sizing: border-box; background: #FFFFFF; box-shadow: -12px 0 32px rgba(20, 25, 56, 0.18); display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif; color: #141938">
+        <div style="display: flex; align-items: flex-start; gap: 12px; padding: 20px 24px; border-bottom: 1px solid #E3E5EE">
+          <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+            <h2 id="dr-h" style="margin: 0; font-size: 18px; font-weight: 600">{{ drawer.title }}</h2>
+            <span style="font-size: 13px; color: #5F6485">{{ drawer.sub }}</span>
+          </div>
+          <button type="button" aria-label="Close" onClick="{{ drawer.close }}" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border: none; border-radius: 8px; background: #F5F6FA; color: #141938; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+        </div>
+        <div style="flex: 1; overflow-y: auto; padding: 20px 24px; display: flex; flex-direction: column; gap: 20px">
+          <p style="margin: 0; font-size: 14px; line-height: 22px; color: #4A4F6E">{{ drawer.desc }}</p>
+          <sc-if value="{{ drawer.hasAssets }}" hint-placeholder-val="{{ true }}">
+            <div style="display: flex; flex-direction: column; gap: 8px">
+              <span style="font-size: 13px; font-weight: 600">Assets it builds</span>
+              <span style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ drawer.assets }}" as="a" hint-placeholder-count="2"><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; padding: 4px 8px; border-radius: 6px; background: #F5F6FA; border: 1px solid #E3E5EE">{{ a.v }}</span></sc-for></span>
+            </div>
+          </sc-if>
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <span style="font-size: 13px; font-weight: 600">Recent runs</span>
+            <sc-for list="{{ drawer.runs }}" as="x" hint-placeholder-count="4">
+              <span style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid #EEF0F5; font-size: 13px"><span style="color: #4A4F6E">{{ x.t }}</span><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; border-radius: 999px; padding: 3px 10px; white-space: nowrap; color: {{ x.tc }}; background: {{ x.tb }}"><span style="width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex: none; background: {{ x.td }}"></span>{{ x.status }}</span></span>
+            </sc-for>
+          </div>
+          <dl style="margin: 0; display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 10px 12px; font-size: 13px">
+            <dt style="color: #5F6485">Trigger</dt><dd style="margin: 0">{{ drawer.trigger }}</dd>
+            <dt style="color: #5F6485">Task queue</dt><dd style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace">{{ drawer.queue }}</dd>
+            <dt style="color: #5F6485">Temporal workflow</dt><dd style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace">{{ drawer.wf }}</dd>
+            <dt style="color: #5F6485">Owner</dt><dd style="margin: 0">{{ drawer.owner }}</dd>
+          </dl>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; padding: 16px 24px; border-top: 1px solid #E3E5EE">
+          <a href="Runs.dc.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 1px solid #D5D8E5; border-radius: 8px; background: #FFFFFF; color: #141938; font: inherit; font-size: 14px; font-weight: 500; text-decoration: none; cursor: pointer">See all runs</a><button type="button" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border: none; border-radius: 8px; background: #E1126E; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M7 5l12 7-12 7z"></path></svg>Run now</button>
+        </div>
+      </aside>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1000}}'>
+class Component extends DCLogic {
+  st(k) {
+    const S = {
+      ok: { tc: '#0B6B4B', tb: '#E6F5EF', td: '#14A06F' },
+      fail: { tc: '#B42318', tb: '#FDECEA', td: '#E5483B' },
+      warn: { tc: '#8A5300', tb: '#FFF3DC', td: '#F5A524' },
+      run: { tc: '#2453D4', tb: '#E9EEFC', td: '#3B6BF0' },
+      idle: { tc: '#4A4F6E', tb: '#EEF0F5', td: '#8E93B5' },
+    };
+    return S[k];
+  }
+  constructor(props) {
+    super(props);
+    this.state = { f: 'all', hover: 6, open: null };
+  }
+  renderVals() {
+    const J = [
+      ['ingest_crm_accounts', 'data', ['src_crm_accounts', 'clean_crm_accounts'], 'Every hour', 'ok', 'Succeeded', 'ingest-api', 'Loads CRM accounts and builds their clean model.'],
+      ['ingest_billing_invoices', 'data', ['src_billing_invoices', 'clean_billing_invoices'], 'Every 2 hours', 'fail', 'Check failed', 'ingest-api', 'Loads billing invoices. The last run stopped at the amount_non_negative check.'],
+      ['ingest_support_tickets', 'data', ['src_support_tickets', 'clean_support_tickets'], 'Every hour', 'run', 'Retrying', 'ingest-api', 'Loads support tickets. The current run is retrying after a rate limit.'],
+      ['ingest_marketing_leads', 'data', ['src_marketing_leads', 'clean_marketing_leads'], 'Every 4 hours', 'ok', 'Succeeded', 'ingest-api', 'Loads marketing leads and builds their clean model.'],
+      ['ingest_web_sessions', 'data', ['src_web_sessions', 'clean_web_sessions'], 'New files in S3', 'warn', 'Late', 'ingest-files', 'Loads web session exports when new files land in S3.'],
+      ['ingest_product_events', 'data', ['src_product_events', 'clean_product_events'], 'Every hour at :15', 'ok', 'Succeeded', 'ingest-bulk', 'Loads product events and builds their clean model.'],
+      ['dbt_semantic_models', 'data', ['sem_customer_360', 'sem_revenue_daily', 'sem_pipeline_funnel'], 'Eager, on parent change', 'ok', 'Succeeded', 'dbt', 'Builds the semantic models when a clean parent changes.'],
+      ['dbt_docs_to_openmetadata', 'data', ['dbt artifacts'], 'After each dbt build', 'ok', 'Succeeded', 'dbt', 'Uploads dbt manifest, catalog and run results so OpenMetadata shows models and tests.'],
+      ['rotate_source_api_tokens', 'ops', null, 'Monthly, 1st at 03:00', 'ok', 'Succeeded', 'ops', 'Rotates API tokens for sources that support it and updates the worker secret. Touches no data.'],
+      ['cleanup_shadow_schemas', 'ops', null, 'Daily at 02:00', 'ok', 'Succeeded', 'ops', 'Drops migration shadow schemas 14 days after a pipeline switches over.'],
+      ['prune_partition_registry', 'ops', null, 'Weekly, Sunday 04:00', 'ok', 'Succeeded', 'ops', 'Archives partition registry rows older than 400 days.'],
+      ['check_worker_health', 'ops', null, 'Every 15 minutes', 'ok', 'Succeeded', 'ops', 'Checks that every task queue has live workers and alerts if one is empty.'],
+    ];
+    const opsWhat = { rotate_source_api_tokens: 'Credential rotation', cleanup_shadow_schemas: 'Schema cleanup', prune_partition_registry: 'Registry upkeep', check_worker_health: 'Health check' };
+    const f = this.state.f;
+    const C = [['all', 'All 12'], ['data', 'Data 8'], ['ops', 'Operations 4']];
+    const chips = C.map(([id, label]) => {
+      const on = f === id;
+      return { label, pressed: on ? 'true' : 'false', bd: on ? '#141938' : '#D5D8E5', bg: on ? '#141938' : '#FFFFFF', fg: on ? '#FFFFFF' : '#141938', pick: () => this.setState({ f: id }) };
+    });
+    const rows = J.map((j, i) => ({ j, i })).filter(({ j }) => f === 'all' || j[1] === f).map(({ j, i }) => {
+      const [name, kind, assets, trigger, k, status] = j;
+      const isData = kind === 'data';
+      return { name, kind: isData ? 'Data' : 'Operations', trigger, ...this.st(k), status,
+        what: isData ? (assets[0] === 'dbt artifacts' ? 'dbt artifacts' : assets.length + ' assets') : opsWhat[name],
+        tc2: isData ? '#141938' : '#4A4F6E',
+        tipHead: isData ? 'Builds' : 'No assets',
+        tipLines: (isData ? assets : [j[7].split('.')[0]]).map((v) => ({ v })),
+        tipOn: this.state.hover === i, enter: () => this.setState({ hover: i }), leave: () => this.setState({ hover: null }),
+        aria: 'View ' + name, open: () => this.setState({ open: i }) };
+    });
+    const s = J[this.state.open ?? 0];
+    const runTimes = ['Latest run', '1 run before', '2 runs before', '3 runs before'];
+    return {
+      chips, rows,
+      drawer: {
+        open: this.state.open !== null, close: () => this.setState({ open: null }),
+        title: s[0], sub: (s[1] === 'data' ? 'Data job' : 'Operations job') + ' · ' + s[3],
+        desc: s[7], hasAssets: s[1] === 'data', assets: (s[2] || []).map((v) => ({ v })),
+        runs: runTimes.map((t, n) => ({ t, ...this.st(n === 0 ? s[4] : 'ok'), status: n === 0 ? s[5] : 'Succeeded' })),
+        trigger: s[3], queue: s[6], wf: s[1] === 'data' ? 'AssetJob/' + s[0] : 'OpsJob/' + s[0],
+        owner: s[1] === 'data' ? 'Data platform team' : 'Platform operations',
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>

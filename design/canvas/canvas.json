@@ -93,29 +93,59 @@
   },
   "SideNav.dc.html": {
    "x": 0,
-   "y": 3140,
+   "y": 4260,
    "w": 232,
    "h": 900,
    "title": "Sidebar (component)"
   },
   "TopBar.dc.html": {
    "x": 312,
-   "y": 3140,
+   "y": 4260,
    "w": 1208,
    "h": 64,
    "title": "Top bar (component)"
+  },
+  "Jobs.dc.html": {
+   "x": 0,
+   "y": 3140,
+   "w": 1440,
+   "h": 1000,
+   "title": "Jobs",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "InternalJobs.dc.html": {
+   "x": 1520,
+   "y": 3140,
+   "w": 1440,
+   "h": 800,
+   "title": "Internal jobs",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "InternalJobDetail.dc.html": {
+   "x": 3040,
+   "y": 3140,
+   "w": 1440,
+   "h": 920,
+   "title": "Internal job: Snowflake key-pair rotation",
+   "expand": "fill",
+   "is_interactive": true
   }
  },
  "order": [
   "Main.dc.html",
   "Assets.dc.html",
   "AssetDetail.dc.html",
+  "Jobs.dc.html",
   "Runs.dc.html",
   "RunDetail.dc.html",
   "Backfills.dc.html",
   "Checks.dc.html",
   "Automation.dc.html",
   "Migration.dc.html",
+  "InternalJobs.dc.html",
+  "InternalJobDetail.dc.html",
   "SideNav.dc.html",
   "TopBar.dc.html"
  ],
@@ -123,7 +153,7 @@
   "intro": {
    "x": 0,
    "y": -300,
-   "text": "Data UI for Temporal, navy and magenta look: lean pages, details on click and hover (sample data)",
+   "text": "Data UI for Temporal, navy and magenta look: lean pages, details on click and hover, jobs and local internal jobs (sample data)",
    "kind": "title1",
    "maxW": 4480
   }

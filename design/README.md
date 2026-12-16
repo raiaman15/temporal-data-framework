@@ -6,18 +6,21 @@ UI designs for the framework's data UI, made in Claude design. All data is sampl
 
 A clean, professional look based on the company's public brand colours: navy sidebar, magenta for primary actions, Inter and JetBrains Mono fonts. It uses our own logo mark and name; no the company logo is used.
 
-Top-level pages stay lean. Details open on click (side panels, detail pages, tabs) or on hover (tooltips on charts, graph nodes, statuses and waves).
+Top-level pages stay lean. Credentials are always shown masked; the design holds no real secrets. Details open on click (side panels, detail pages, tabs) or on hover (tooltips on charts, graph nodes, statuses and waves).
 
 | Screen | File | Lean page shows | Click or hover shows |
 |---|---|---|---|
 | Overview | `Main.dc.html` | 4 KPI tiles, items that need attention, runs chart | Tile and bar tooltips, last 24 hours or 7 days |
 | Assets | `Assets.dc.html` | Lineage graph or list, group filter | Node tooltip; click opens asset detail |
+| Jobs | `Jobs.dc.html` | Data and operations jobs with trigger and last run | Hover shows the assets a job builds; side panel with runs, queue and owner |
 | Asset detail | `AssetDetail.dc.html` | 3 stats and a run-time chart | Tabs for partitions and checks, bar and partition hover |
 | Runs | `Runs.dc.html` | Run list with status filter | Status tooltip; click opens run detail |
 | Run detail | `RunDetail.dc.html` | Step timeline with retries | Step tooltips, errors or all events |
 | Backfills | `Backfills.dc.html` | Backfill list with progress | Side panel with partitions, or a new-backfill form |
 | Checks | `Checks.dc.html` | Check list with result filter | Result tooltip; side panel with SQL and sample rows |
 | Automation | `Automation.dc.html` | Reconciler status, schedule switches | Cron tooltip, sensors and decision log tabs |
+| Internal jobs | `InternalJobs.dc.html` | Local-only jobs, local runner and 1Password status | Hover lists the credentials; Run opens a panel with the command and masked credentials |
+| Internal job detail | `InternalJobDetail.dc.html` | Snowflake key-pair rotation: key age, next due | Steps with the command on hover, 1Password references, run history tab |
 | Migration | `Migration.dc.html` | Overall progress and 4 wave cards | Wave tooltip and filter; side panel with switch-over steps |
 | Sidebar, Top bar | `SideNav.dc.html`, `TopBar.dc.html` | Shared components | |
 
