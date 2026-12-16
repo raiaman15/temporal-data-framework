@@ -31,3 +31,5 @@ SOFTWARE.
 ```
 
 Dev-only tools (not shipped): `@tailwindcss/cli` (MIT), `jsdom` (MIT).
+
+The design files in `design/canvas/` load the Geist and Geist Mono fonts from Google Fonts (SIL Open Font License 1.1); the fonts are not stored in this repository. Colours in the design are inspired by Dagster's UI; no Dagster code, logo or name is used.

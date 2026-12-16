@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Automation</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F8F9}
+a{color:#302B8D}a:hover{color:#4F43DD}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F7F8F9; font-family: Geist, Inter, system-ui, sans-serif; color: #030615">
+  <dc-import name="TopNav" active="automation" hint-size="100%,56px"></dc-import>
+  <main style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 24px 32px 48px; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <div style="display: flex; align-items: center; gap: 10px">
+        <h1 style="margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.02em">Automation</h1>
+        <span style="font-size: 11px; font-weight: 500; color: #302B8D; background: #EDECFC; border-radius: 999px; padding: 3px 8px">Sample data</span>
+      </div>
+      <p style="margin: 0; font-size: 14px; color: #5B6679">Schedules start ingestion. The reconciler keeps dbt models eager: when a parent changes, it materializes the children.</p>
+    </div>
+
+    <section style="background: #030615; color: #FFFFFF; border-radius: 14px; padding: 22px 24px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center">
+      <div style="flex: 2 1 360px; display: flex; flex-direction: column; gap: 10px; min-width: 0">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+          <span style="font-family: 'Geist Mono', monospace; font-size: 18px; font-weight: 500">AssetReconciler</span>
+          <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: {{ rec.c }}; background: {{ rec.bg }}; border-radius: 999px; padding: 3px 9px"><span style="width: 6px; height: 6px; border-radius: 50%; background: {{ rec.dot }}; display: inline-block"></span>{{ rec.label }}</span>
+        </div>
+        <span style="font-size: 13px; line-height: 20px; color: #C2C7D0">A long-running workflow that reads the dbt graph from manifest.json, debounces parent updates for 90 seconds, waits for running parents, and starts each child with a deterministic workflow ID so nothing runs twice.</span>
+      </div>
+      <div style="flex: 3 1 480px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+        <span style="display: flex; flex-direction: column; gap: 4px; padding: 12px; border-radius: 10px; background: #0D1121; border: 1px solid #212738"><span style="font-size: 11px; color: #A4ACB9">Last tick</span><span style="font-size: 18px; font-weight: 600">11:29</span></span>
+        <span style="display: flex; flex-direction: column; gap: 4px; padding: 12px; border-radius: 10px; background: #0D1121; border: 1px solid #212738"><span style="font-size: 11px; color: #A4ACB9">Safety tick</span><span style="font-size: 18px; font-weight: 600">every 5m</span></span>
+        <span style="display: flex; flex-direction: column; gap: 4px; padding: 12px; border-radius: 10px; background: #0D1121; border: 1px solid #212738"><span style="font-size: 11px; color: #A4ACB9">Started today</span><span style="font-size: 18px; font-weight: 600">146</span></span>
+        <span style="display: flex; flex-direction: column; gap: 4px; padding: 12px; border-radius: 10px; background: #0D1121; border: 1px solid #212738"><span style="font-size: 11px; color: #A4ACB9">Held back</span><span style="font-size: 18px; font-weight: 600; color: #FEA319">2</span></span>
+      </div>
+      <button type="button" onClick="{{ toggleRec }}" aria-pressed="{{ rec.pressed }}" style="display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; border: 1px solid #2B3244; border-radius: 10px; background: #0D1121; color: #FFFFFF; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer">
+        <span style="width: 38px; height: 22px; border-radius: 999px; background: {{ rec.track }}; position: relative; display: inline-block"><span style="position: absolute; top: 3px; left: {{ rec.knob }}px; width: 16px; height: 16px; border-radius: 50%; background: #FFFFFF; display: block"></span></span>
+        {{ rec.action }}
+      </button>
+    </section>
+
+    <div role="tablist" aria-label="Automation sections" style="display: flex; gap: 4px; border-bottom: 1px solid #E1E3E8">
+      <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
+        <button type="button" role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.pick }}" style="min-height: 40px; padding: 0 14px; background: none; border: none; border-bottom: 2px solid {{ t.b }}; color: {{ t.c }}; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer">{{ t.label }}</button>
+      </sc-for>
+    </div>
+
+    <sc-if value="{{ isDecisions }}" hint-placeholder-val="{{ true }}">
+      <section style="background: #FFFFFF; border: 1px solid #E1E3E8; border-radius: 12px; overflow-x: auto">
+        <div style="display: grid; grid-template-columns: 90px 220px 150px minmax(0, 1fr); gap: 12px; min-width: 760px; padding: 10px 18px; background: #F7F8F9; border-bottom: 1px solid #E1E3E8; font-size: 12px; color: #5B6679; font-weight: 500">
+          <span>Time</span><span>Asset</span><span>Decision</span><span>Why</span>
+        </div>
+        <sc-for list="{{ decisions }}" as="d" hint-placeholder-count="8">
+          <div style="display: grid; grid-template-columns: 90px 220px 150px minmax(0, 1fr); gap: 12px; min-width: 760px; align-items: center; padding: 11px 18px; border-bottom: 1px solid #F0F1F3; font-size: 13px">
+            <span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #5B6679">{{ d.t }}</span>
+            <a href="AssetDetail.dc.html" style="font-family: 'Geist Mono', monospace; font-size: 12px; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ d.asset }}</a>
+            <span><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: {{ d.c }}; background: {{ d.bg }}; border-radius: 999px; padding: 3px 9px"><span style="width: 6px; height: 6px; border-radius: 50%; background: {{ d.dot }}; display: inline-block"></span>{{ d.decision }}</span></span>
+            <span style="color: #3F485B; line-height: 18px">{{ d.why }}</span>
+          </div>
+        </sc-for>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{ isSchedules }}" hint-placeholder-val="{{ false }}">
+      <section style="background: #FFFFFF; border: 1px solid #E1E3E8; border-radius: 12px; overflow-x: auto">
+        <div style="display: grid; grid-template-columns: minmax(0, 1.6fr) 150px 110px 150px 120px; gap: 12px; min-width: 760px; padding: 10px 18px; background: #F7F8F9; border-bottom: 1px solid #E1E3E8; font-size: 12px; color: #5B6679; font-weight: 500">
+          <span>Temporal Schedule</span><span>When</span><span>Next run</span><span>Overlap policy</span><span>State</span>
+        </div>
+        <sc-for list="{{ schedules }}" as="s" hint-placeholder-count="6">
+          <div style="display: grid; grid-template-columns: minmax(0, 1.6fr) 150px 110px 150px 120px; gap: 12px; min-width: 760px; align-items: center; padding: 10px 18px; border-bottom: 1px solid #F0F1F3; font-size: 13px">
+            <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; font-weight: 500">{{ s.name }}</span><span style="font-size: 12px; color: #5B6679">{{ s.target }}</span></span>
+            <span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #3F485B">{{ s.cron }}</span>
+            <span>{{ s.next }}</span>
+            <span style="color: #3F485B">{{ s.overlap }}</span>
+            <button type="button" onClick="{{ s.toggle }}" aria-pressed="{{ s.pressed }}" style="display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0; border: none; background: none; font: inherit; font-size: 12px; color: #3F485B; cursor: pointer">
+              <span style="width: 34px; height: 20px; border-radius: 999px; background: {{ s.track }}; position: relative; display: inline-block"><span style="position: absolute; top: 3px; left: {{ s.knob }}px; width: 14px; height: 14px; border-radius: 50%; background: #FFFFFF; display: block"></span></span>
+              {{ s.state }}
+            </button>
+          </div>
+        </sc-for>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{ isSensors }}" hint-placeholder-val="{{ false }}">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px">
+        <div style="background: #FFFFFF; border: 1px solid #E1E3E8; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+          <span style="display: flex; justify-content: space-between; align-items: center"><span style="font-family: 'Geist Mono', monospace; font-size: 13px; font-weight: 500">s3_web_sessions_arrival</span><span style="font-size: 12px; font-weight: 500; color: #1C7D56">Active</span></span>
+          <span style="font-size: 13px; line-height: 20px; color: #3F485B">An S3 event notification calls signal-with-start on ingest_web_sessions, so a file that lands early starts the run at once.</span>
+          <span style="font-size: 12px; color: #5B6679">Last signal 06:11 · 3 today</span>
+        </div>
+        <div style="background: #FFFFFF; border: 1px solid #E1E3E8; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+          <span style="display: flex; justify-content: space-between; align-items: center"><span style="font-family: 'Geist Mono', monospace; font-size: 13px; font-weight: 500">freshness_watch</span><span style="font-size: 12px; font-weight: 500; color: #7A4E0F">1 alert</span></span>
+          <span style="font-size: 13px; line-height: 20px; color: #3F485B">Checks every asset against its freshness policy every 5 minutes and alerts the owner in Slack when one is late.</span>
+          <span style="font-size: 12px; color: #5B6679">src_web_sessions is 2 hours late</span>
+        </div>
+        <div style="background: #FFFFFF; border: 1px solid #E1E3E8; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+          <span style="display: flex; justify-content: space-between; align-items: center"><span style="font-family: 'Geist Mono', monospace; font-size: 13px; font-weight: 500">manifest_watch</span><span style="font-size: 12px; font-weight: 500; color: #1C7D56">Active</span></span>
+          <span style="font-size: 13px; line-height: 20px; color: #3F485B">When a new dbt manifest.json is deployed, it signals the reconciler to reload the graph without a restart.</span>
+          <span style="font-size: 12px; color: #5B6679">Last reload Dec 14, 16:02</span>
+        </div>
+      </div>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":920}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 'decisions', recOn: true, paused: { 5: true } };
+  }
+  renderVals() {
+    const tab = this.state.tab;
+    const tabs = [['decisions', 'Reconciler decisions'], ['schedules', 'Schedules'], ['sensors', 'Sensors']].map(([id, label]) => ({
+      label,
+      sel: tab === id ? 'true' : 'false',
+      c: tab === id ? '#030615' : '#5B6679',
+      b: tab === id ? '#4F43DD' : 'transparent',
+      pick: () => this.setState({ tab: id }),
+    }));
+    const on = this.state.recOn;
+    const rec = on
+      ? { label: 'Running', c: '#2ECC81', bg: '#0F2A22', dot: '#2ECC81', track: '#4F43DD', knob: 19, action: 'Pause reconciler', pressed: 'true' }
+      : { label: 'Paused', c: '#FEA319', bg: '#2A2010', dot: '#FEA319', track: '#3F485B', knob: 3, action: 'Resume reconciler', pressed: 'false' };
+    const D = {
+      run: { c: '#1C7D56', bg: '#EAFAF2', dot: '#2ECC81' },
+      wait: { c: '#3F485B', bg: '#F0F1F3', dot: '#858FA1' },
+      held: { c: '#7A4E0F', bg: '#FFEDD1', dot: '#FEA319' },
+      skip: { c: '#302B8D', bg: '#EDECFC', dot: '#4F43DD' },
+    };
+    const dec = (t, asset, k, decision, why) => ({ t, asset, decision, why, ...D[k] });
+    const decisions = [
+      dec('11:29:10', 'clean_product_events', 'run', 'Materialize', 'src_product_events changed at 11:22. Debounce window closed.'),
+      dec('11:29:10', 'sem_pipeline_funnel', 'held', 'Held back', 'Parent clean_web_sessions is stale. Waiting for a fresh parent.'),
+      dec('11:24:02', 'clean_support_tickets', 'wait', 'Wait', 'Parent src_support_tickets has a run in progress (retry 3 of 5).'),
+      dec('11:09:40', 'sem_customer_360', 'run', 'Materialize', 'clean_crm_accounts changed. Partition 2026-12-16.'),
+      dec('11:09:40', 'sem_revenue_daily', 'held', 'Held back', 'Blocking check failed on parent clean_billing_invoices.'),
+      dec('11:06:30', 'clean_crm_accounts', 'run', 'Materialize', 'src_crm_accounts changed at 11:04.'),
+      dec('11:05:00', 'clean_marketing_leads', 'skip', 'Skip', 'Already materialized from the same parent data version.'),
+      dec('10:18:22', 'clean_billing_invoices', 'run', 'Materialize', 'src_billing_invoices changed at 10:09.'),
+    ];
+    const rows = [
+      ['ingest_crm_accounts_hourly', 'src_crm_accounts', '0 * * * *', '12:00', 'Skip if running'],
+      ['ingest_billing_invoices_2h', 'src_billing_invoices', '0 */2 * * *', '12:00', 'Skip if running'],
+      ['ingest_support_tickets_hourly', 'src_support_tickets', '0 * * * *', '12:00', 'Buffer one'],
+      ['ingest_product_events_hourly', 'src_product_events', '15 * * * *', '12:15', 'Skip if running'],
+      ['ingest_marketing_leads_4h', 'src_marketing_leads', '0 */4 * * *', '12:00', 'Skip if running'],
+      ['ingest_web_sessions_3h', 'src_web_sessions', '0 */3 * * *', 'Paused', 'Skip if running'],
+    ];
+    const schedules = rows.map(([name, target, cron, next, overlap], k) => {
+      const paused = !!this.state.paused[k];
+      return {
+        name, target, cron, overlap,
+        next: paused ? 'Paused' : next === 'Paused' ? '12:00' : next,
+        state: paused ? 'Paused' : 'Running',
+        track: paused ? '#C2C7D0' : '#4F43DD',
+        knob: paused ? 3 : 17,
+        pressed: paused ? 'false' : 'true',
+        toggle: () => this.setState({ paused: { ...this.state.paused, [k]: !paused } }),
+      };
+    });
+    return {
+      tabs,
+      rec,
+      decisions,
+      schedules,
+      isDecisions: tab === 'decisions',
+      isSchedules: tab === 'schedules',
+      isSensors: tab === 'sensors',
+      toggleRec: () => this.setState({ recOn: !on }),
+    };
+  }
+}
+</script>
+</body>
+</html>
