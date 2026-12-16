@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Checks</title>
+<title>Quality</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -41,6 +41,8 @@ a{color:#B80E59}a:hover{color:#8F0B45}
 .r-sb{min-height:36px;padding:0 14px}
 .r-pp{padding:20px 24px}
 .r-pf{padding:16px 24px}
+.r-routes{padding:0 20px 0 4px}
+.r-rt{min-height:32px;padding:0 10px}
 @media (max-width: 899px){
 .rs:not(.is-d) .r-side{display:none}
 .rs:not(.is-d) .r-top{display:none}
@@ -74,6 +76,8 @@ a{color:#B80E59}a:hover{color:#8F0B45}
 .rs:not(.is-d) .r-sb{flex:1 1 auto;min-height:40px;padding:0 10px}
 .rs:not(.is-d) .r-pp{padding:16px}
 .rs:not(.is-d) .r-pf{padding:12px 16px}
+.rs:not(.is-d) .r-routes{width:100%;box-sizing:border-box;padding:0 16px 12px}
+.rs:not(.is-d) .r-rt{min-height:40px;padding:0 12px;flex:1 1 0;justify-content:center}
 }
 @media (max-width: 360px){
 .rs:not(.is-d) .r-tile{padding:10px}
@@ -110,6 +114,8 @@ a{color:#B80E59}a:hover{color:#8F0B45}
 .rs.is-m .r-sb{flex:1 1 auto;min-height:40px;padding:0 10px}
 .rs.is-m .r-pp{padding:16px}
 .rs.is-m .r-pf{padding:12px 16px}
+.rs.is-m .r-routes{width:100%;box-sizing:border-box;padding:0 16px 12px}
+.rs.is-m .r-rt{min-height:40px;padding:0 12px;flex:1 1 0;justify-content:center}
 .rs.is-m .r-main{padding:16px 16px 40px}
 .rs button:focus-visible,.rs a:focus-visible{outline:2px solid #E1126E;outline-offset:2px}
 </style>
@@ -171,8 +177,8 @@ a{color:#B80E59}a:hover{color:#8F0B45}
         <sc-if value="{{ card.isRows }}" hint-placeholder-val="{{ true }}">
           <ul style="margin: 0; padding: 0; list-style: none">
             <sc-for list="{{ card.rows }}" as="r" hint-placeholder-count="6">
-              <li style="border-top: 1px solid {{ r.bt }}">
-                <button type="button" onClick="{{ r.open }}" onMouseEnter="{{ r.enter }}" onMouseLeave="{{ r.leave }}" class="r-rp" style="width: 100%; display: flex; align-items: center; gap: 12px; border: none; background: {{ r.bg }}; font: inherit; color: inherit; text-align: left; cursor: pointer">
+              <li style="border-top: 1px solid {{ r.bt }}; display: flex; flex-wrap: wrap; align-items: center; background: {{ r.bg }}">
+                <button type="button" onClick="{{ r.open }}" onMouseEnter="{{ r.enter }}" onMouseLeave="{{ r.leave }}" class="r-rp" style="flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 12px; border: none; background: {{ r.bg }}; font: inherit; color: inherit; text-align: left; cursor: pointer">
                   <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
                     <span class="r-rn" style="font-size: 14px; line-height: 20px; font-weight: 600">{{ r.name }}</span>
                     <span class="r-meta" style="line-height: 17px; color: #5F6485">{{ r.meta }}</span>
@@ -186,6 +192,13 @@ a{color:#B80E59}a:hover{color:#8F0B45}
                   <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; border-radius: 999px; padding: 3px 10px; white-space: nowrap; color: {{ r.tc }}; background: {{ r.tb }}"><span style="width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex: none; background: {{ r.td }}"></span>{{ r.status }}</span>
                   <span style="flex: none; color: #8E93B5; display: flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M9 6l6 6-6 6"></path></svg></span>
                 </button>
+                <sc-if value="{{ r.hasRoutes }}" hint-placeholder-val="{{ false }}">
+                  <span class="r-routes" role="group" aria-label="{{ r.routesAria }}" style="display: flex; align-items: center; gap: 6px">
+                    <sc-for list="{{ r.routes }}" as="ro" hint-placeholder-count="2">
+                      <button type="button" aria-pressed="{{ ro.pressed }}" aria-label="{{ ro.aria }}" title="{{ ro.aria }}" onClick="{{ ro.flip }}" class="r-rt" style="display: inline-flex; align-items: center; gap: 6px; border: 1px solid {{ ro.bd }}; border-radius: 999px; background: {{ ro.bg }}; color: {{ ro.c }}; font: inherit; font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer"><span style="width: 8px; height: 8px; border-radius: 50%; flex: none; background: {{ ro.dot }}"></span>{{ ro.label }}</button>
+                    </sc-for>
+                  </span>
+                </sc-if>
               </li>
             </sc-for>
           </ul>
@@ -269,17 +282,22 @@ a{color:#B80E59}a:hover{color:#8F0B45}
           <a href="{{ nl.Runs }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: #C9CCE0; background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M3 12h4l3-8 4 16 3-8h4"></path></svg><span style="flex: 1">Runs</span></a>
           <a href="{{ nl.Deadlines }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: #C9CCE0; background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 1.5M9 2h6"></path></svg><span style="flex: 1">Deadlines</span></a>
           <a href="{{ nl.Backfills }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: #C9CCE0; background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"></path><path d="M3.5 3.5v5h5"></path><path d="M12 7.5V12l3 2"></path></svg><span style="flex: 1">Backfills</span></a>
+          <a href="{{ nl.Cost }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: #C9CCE0; background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"></circle><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.6 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v12"></path></svg><span style="flex: 1">Cost</span></a>
         </div>
         <div style="display: flex; flex-direction: column; gap: 2px"><span style="padding: 0 10px 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #9AA0C3">Data</span>
           <a href="{{ nl.Assets }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: #C9CCE0; background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="6" cy="6" r="2.5"></circle><circle cx="18" cy="12" r="2.5"></circle><circle cx="6" cy="18" r="2.5"></circle><path d="M8.5 7l7 3.8M8.5 17l7-3.8"></path></svg><span style="flex: 1">Assets</span></a>
           <a href="{{ nl.Jobs }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: #C9CCE0; background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><path d="M3 13h18"></path></svg><span style="flex: 1">Jobs</span></a>
-          <a href="{{ nl.Checks }}" aria-current="page" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: #FFFFFF; background: #262C55"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg><span style="flex: 1">Checks</span><span style="width: 6px; height: 6px; border-radius: 50%; background: #E1126E"></span></a>
+          <a href="{{ nl.Checks }}" aria-current="page" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: #FFFFFF; background: #262C55"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg><span style="flex: 1">Quality</span><span style="width: 6px; height: 6px; border-radius: 50%; background: #E1126E"></span></a>
+          <a href="{{ nl.Governance }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: #C9CCE0; background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path><path d="M12 14v3"></path></svg><span style="flex: 1">Governance</span></a>
         </div>
         <div style="display: flex; flex-direction: column; gap: 2px"><span style="padding: 0 10px 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #9AA0C3">Operate</span>
           <a href="{{ nl.Schedules }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: #C9CCE0; background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M4 10h16M9 3v4M15 3v4"></path></svg><span style="flex: 1">Schedules</span></a>
           <a href="{{ nl.Automation }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: #C9CCE0; background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M13 2L4 14h7l-1 8 9-12h-7z"></path></svg><span style="flex: 1">Automation</span></a>
           <a href="{{ nl.Workers }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: #C9CCE0; background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="4" y="4" width="16" height="7" rx="2"></rect><rect x="4" y="13" width="16" height="7" rx="2"></rect><path d="M8 7.5h.01M8 16.5h.01"></path></svg><span style="flex: 1">Workers</span></a>
+          <a href="{{ nl.SmokeTests }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: #C9CCE0; background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"></path><path d="M7.5 15h9"></path></svg><span style="flex: 1">Smoke tests</span></a>
           <a href="{{ nl.InternalJobs }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: #C9CCE0; background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M7 9l2.5 2L7 13M12 13h4"></path><path d="M8 20h8M12 16v4"></path></svg><span style="flex: 1">Internal jobs</span></a>
+          <a href="{{ nl.Credentials }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: #C9CCE0; background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="8" cy="15" r="4"></circle><path d="M11 12l9-9M17 6l3 3M14.5 8.5l2 2"></path></svg><span style="flex: 1">Credentials</span></a>
+          <a href="{{ nl.Alerts }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: #C9CCE0; background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg><span style="flex: 1">Alerts</span></a>
         </div>
         <div style="display: flex; flex-direction: column; gap: 2px"><span style="padding: 0 10px 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #9AA0C3">Admin</span>
           <a href="{{ nl.Activity }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: #C9CCE0; background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"></path></svg><span style="flex: 1">Activity</span></a>
@@ -323,11 +341,16 @@ a{color:#B80E59}a:hover{color:#8F0B45}
               </fieldset>
             </sc-for>
           </sc-if>
-          <sc-if value="{{ p.hasToggle }}" hint-placeholder-val="{{ false }}">
-            <button type="button" onClick="{{ p.toggle }}" aria-pressed="{{ p.tPressed }}" style="display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border: 1px solid #E3E5EE; border-radius: 10px; background: #FFFFFF; font: inherit; color: #141938; text-align: left; cursor: pointer">
-              <span style="flex: none; margin-top: 2px; position: relative; display: block; width: 36px; height: 20px; border-radius: 999px; background: {{ p.track }}"><span style="position: absolute; top: 2px; left: {{ p.knob }}px; width: 16px; height: 16px; border-radius: 50%; background: #FFFFFF"></span></span>
-              <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 600">{{ p.tLabel }}</span><span style="font-size: 13px; line-height: 19px; color: #4A4F6E">{{ p.tNote }}</span></span>
-            </button>
+          <sc-if value="{{ p.hasToggles }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; gap: 8px">
+              <sc-if value="{{ p.hasTgTitle }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; font-weight: 600">{{ p.tgTitle }}</span></sc-if>
+              <sc-for list="{{ p.toggles }}" as="tg" hint-placeholder-count="2">
+                <button type="button" onClick="{{ tg.flip }}" aria-pressed="{{ tg.pressed }}" style="display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border: 1px solid #E3E5EE; border-radius: 10px; background: #FFFFFF; font: inherit; color: #141938; text-align: left; cursor: pointer">
+                  <span style="flex: none; margin-top: 2px; position: relative; display: block; width: 36px; height: 20px; border-radius: 999px; background: {{ tg.track }}"><span style="position: absolute; top: 2px; left: {{ tg.knob }}px; width: 16px; height: 16px; border-radius: 50%; background: #FFFFFF"></span></span>
+                  <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 600">{{ tg.label }}</span><span style="font-size: 13px; line-height: 19px; color: #4A4F6E">{{ tg.note }}</span></span>
+                </button>
+              </sc-for>
+            </div>
           </sc-if>
           <sc-if value="{{ p.hasSteps }}" hint-placeholder-val="{{ false }}">
             <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px">
@@ -379,14 +402,14 @@ class Component extends DCLogic {
     this.state = Object.assign({ pk: null, navOpen: false, hov: null, sel: null, all: false }, this.init());
   }
   init() {
-    return { f: 'all' };
+    return { f: 'chk' };
   }
   data() {
 
     const C = [
       ['amount_non_negative', 'clean_billing_invoices', 'Blocking', 'fail', 'Failed', '12 rows below zero', '10:18', 'select count(*)\nfrom clean_billing_invoices\nwhere amount < 0'],
-      ['row_count_within_5pct', 'clean_web_sessions', 'Warning', 'warn', 'Warning', 'Row count down 31% on yesterday', '06:36', 'select count(*) from clean_web_sessions\nwhere session_date = current_date - 1'],
-      ['fresher_than_3h', 'src_web_sessions', 'Warning', 'warn', 'Warning', 'Last data 06:31, past the 3-hour target', '11:25', 'select max(loaded_at)\nfrom src_web_sessions'],
+      ['row_count_within_5pct', 'clean_web_sessions', 'Warning', 'warn', 'Warning', 'Volume: row count down 31% on yesterday', '06:36', 'select count(*) from clean_web_sessions\nwhere session_date = current_date - 1'],
+      ['fresher_than_3h', 'src_web_sessions', 'Warning', 'warn', 'Warning', 'Freshness: last data 06:31, past the 3-hour target', '11:25', 'select max(loaded_at)\nfrom src_web_sessions'],
       ['not_null_ticket_id', 'clean_support_tickets', 'Blocking', 'idle', 'Not run', 'Waiting for the source run to finish', '09:07', 'select count(*)\nfrom clean_support_tickets\nwhere ticket_id is null'],
       ['unique_customer_id', 'sem_customer_360', 'Blocking', 'ok', 'Passed', '0 duplicates in 1.84M rows', '11:09', 'select customer_id, count(*)\nfrom sem_customer_360\ngroup by 1 having count(*) > 1'],
       ['revenue_matches_billing', 'sem_revenue_daily', 'Blocking', 'ok', 'Passed', 'Difference 0.00% on 15 Dec', '06:12', 'select abs(r.total - b.total) / b.total\nfrom sem_revenue_daily r\njoin billing_totals b using (day)'],
@@ -395,19 +418,52 @@ class Component extends DCLogic {
       ['currency_in_allowed_list', 'clean_billing_invoices', 'Warning', 'ok', 'Passed', 'All 14 currencies allowed', '10:18', "select distinct currency\nfrom clean_billing_invoices\nwhere currency not in (select code from currencies)"],
       ['accepted_event_types', 'clean_product_events', 'Blocking', 'ok', 'Passed', 'All values accepted', '11:26', 'select distinct event_type\nfrom clean_product_events'],
       ['unique_lead_id', 'clean_marketing_leads', 'Blocking', 'ok', 'Passed', '0 duplicates', '08:20', 'select lead_id, count(*)\nfrom clean_marketing_leads\ngroup by 1 having count(*) > 1'],
-      ['schema_unchanged', 'src_crm_accounts', 'Warning', 'ok', 'Passed', 'No new or dropped columns', '11:04', 'compare columns with the last run'],
+      ['row_count_anomaly', 'src_product_events', 'Warning', 'ok', 'Passed', 'Volume: 2.1M rows, inside the 14-day band', '11:26', 'compare today\'s row count with a 14-day band'],
+    ];
+    const K = [
+      ['web_sessions v1', 'clean_web_sessions', 'warn', 'At risk', 'Column referrer was dropped upstream; the contract needs it', 3, 'Not enforced until the change is decided'],
+      ['billing_invoices v3', 'clean_billing_invoices', 'ok', 'Kept', '14 columns: names, types, not-null and unique keys', 4, 'Enforced on every build'],
+      ['support_tickets v2', 'clean_support_tickets', 'ok', 'Kept', '11 columns, ticket_id unique', 2, 'Enforced on every build'],
+      ['crm_accounts v4', 'clean_crm_accounts', 'ok', 'Kept', '18 columns, email marked personal', 5, 'Enforced on every build'],
+      ['product_events v2', 'clean_product_events', 'ok', 'Kept', '9 columns, event_type from an allowed list', 2, 'Enforced on every build'],
+    ];
+    const S = [
+      ['src_web_sessions: referrer dropped', 'Breaking. Breaks contract web_sessions v1 · seen 06:31', 'fail', 'Held', 'columns:\n- referrer  varchar   removed\nused by: clean_web_sessions.referrer_domain'],
+      ['src_crm_accounts: segment added', 'Additive, safe · loaded as a new column · 11:04', 'ok', 'Accepted', 'columns:\n+ segment  varchar   added'],
+      ['src_billing_invoices: amount widened', 'number(12,2) to number(18,4) · safe · 15 Dec', 'ok', 'Accepted', 'columns:\n~ amount  number(12,2) -> number(18,4)'],
     ];
     const f = this.state.f;
-    const rows = C.filter((c) => f === 'all' || c[3] !== 'ok').map(([name, asset, sev, k, status, result, at, sql]) => ({
-      name, meta: asset + ' · ' + sev + ' · ' + at, k, status,
-      p: { title: name, sub: sev + ' check on ' + asset, k, status, tone: k === 'fail' ? 'fail' : k === 'warn' ? 'warn' : 'info', note: result,
-        facts: [['Asset', asset], ['Type', sev === 'Blocking' ? 'Blocks children if it fails' : 'Warns only'], ['Last run', at], ['Runs', 'After each build']],
-        codeLabel: 'SQL it runs', code: sql, primary: 'Run check' } }));
+    let rows, card;
+    if (f === 'chk') {
+      rows = C.map(([name, asset, sev, k, status, result, at, sql]) => ({
+        name, meta: asset + ' · ' + sev + ' · ' + at, k, status,
+        p: { title: name, sub: sev + ' check on ' + asset, k, status, tone: k === 'fail' ? 'fail' : k === 'warn' ? 'warn' : 'info', note: result,
+          facts: [['Asset', asset], ['Type', sev === 'Blocking' ? 'Blocks children if it fails' : 'Warns only'], ['Last run', at], ['Runs', 'After each build']],
+          codeLabel: 'SQL it runs', code: sql, primary: 'Run check', link: ['Alerts', 'Who is told'] } }));
+      card = { title: 'Checks', note: 'Failing first · tests, freshness and volume' };
+    } else if (f === 'con') {
+      rows = K.map(([name, asset, k, status, what, cons, enf]) => ({
+        name, meta: asset + ' · ' + what, k, status,
+        p: { title: 'Contract ' + name, sub: 'On ' + asset, k, status, tone: k === 'warn' ? 'warn' : 'info',
+          note: k === 'warn' ? 'A source change would break this contract. Decide the change on Schema changes, or publish v2 of the contract.' : 'Builds fail before writing if the output does not match the contract.',
+          facts: [['Owner', 'data-platform'], ['Consumers', cons + ' models and dashboards'], ['Enforced', enf], ['Catalog', 'Published to OpenMetadata']],
+          codeLabel: 'Contract (YAML in the job repo)', code: 'contract: ' + name.replace(' ', '\nversion: ') + '\ncolumns:\n  - name: id\n    type: varchar\n    tests: [not_null, unique]\n  - name: loaded_at\n    type: timestamp_ntz',
+          primary: 'Edit contract' } }));
+      card = { title: 'Data contracts', note: 'At risk first' };
+    } else {
+      rows = S.map(([name, meta, k, status, diff]) => ({
+        name, meta, k, status,
+        p: { title: name, sub: 'Detected by comparing columns with the last run', k, status, tone: k === 'fail' ? 'fail' : 'info',
+          note: k === 'fail' ? 'Loading continues into RAW, but clean_web_sessions is held back until someone accepts or rejects the change.' : 'Safe changes are accepted on their own and logged.',
+          codeLabel: 'What changed', code: diff, reason: k === 'fail' ? 'Why accept this change?' : '', danger: false,
+          primary: k === 'fail' ? 'Accept and update contract' : '', link: ['Assets', 'See downstream assets'] } }));
+      card = { title: 'Schema changes', note: 'Last 30 days' };
+    }
     return {
-      title: 'Checks', sub: 'dbt tests and custom checks that run after each build. A failing blocking check holds back the assets below it.',
-      tiles: [['Passing', '8', 'of 12 checks', 'ok'], ['Failing', '1', 'holds back sem_revenue_daily', 'fail'], ['Warnings', '2', '1 check not run yet', 'warn']],
-      seg: { key: 'f', opts: [['all', 'All 12'], ['att', 'Needs attention 4']] },
-      card: { kind: 'rows', title: f === 'all' ? 'All checks' : 'Needs attention', note: 'Failing first', rows },
+      title: 'Quality', sub: 'Checks, data contracts and schema changes. A failing blocking check or a breaking change holds back the assets below it.',
+      tiles: [['Checks passing', '9 of 12', '1 not run yet', 'ok'], ['Contracts at risk', '1', 'web_sessions v1', 'warn'], ['Held schema changes', '1', 'src_web_sessions', 'fail']],
+      seg: { key: 'f', opts: [['chk', 'Checks 12'], ['con', 'Contracts 5'], ['sch', 'Schema changes 3']] },
+      card: { kind: 'rows', ...card, rows },
     };
   }
   st(k) {
@@ -442,7 +498,15 @@ class Component extends DCLogic {
       bg: this.state.hov === i ? '#F7F8FB' : '#FFFFFF',
       enter: () => this.setState({ hov: i }), leave: () => this.setState({ hov: null }),
       open: () => this.setState({ pk: 'r' + i }),
+      hasRoutes: !!r.routes, routesAria: 'Alerts for ' + r.name,
+      routes: (r.routes || []).map(([label, key, def]) => { const on = this.isOn(key, def); return { label, pressed: on ? 'true' : 'false',
+        aria: label + ' alert on failure for ' + r.name + (on ? ', on' : ', off'),
+        bd: on ? '#E1126E' : '#D5D8E5', bg: on ? '#FCE8F1' : '#FFFFFF', c: on ? '#8F0B45' : '#5F6485', dot: on ? '#E1126E' : '#B9BDD6',
+        flip: () => this.setState({ [key]: !on }) }; }),
     };
+  }
+  isOn(key, def) {
+    return this.state[key] === undefined ? !!def : !!this.state[key];
   }
   chart(C) {
     const max = Math.max(...C.vals);
@@ -494,8 +558,7 @@ class Component extends DCLogic {
     const tones = { info: ['#F5F6FA', '#4A4F6E'], warn: ['#FFF3DC', '#8A5300'], fail: ['#FDECEA', '#B42318'], ok: ['#E6F5EF', '#0B6B4B'] };
     const [nb, nc] = tones[P.tone || 'info'];
     const segs = (P.segs || []).map((g) => ({ legend: g.legend, opts: this.seg(g.opts, this.state[g.key], g.key).map((o, n) => ({ ...o, pick: () => this.setState({ [g.key]: g.opts[n][0] }) })) }));
-    const tg = P.toggle || {};
-    const tOn = !!this.state[tg.key];
+    const tgl = P.toggles || (P.toggle ? [P.toggle] : []);
     return {
       open: on, close: () => this.setState({ pk: null }),
       title: P.title || '', sub: P.sub || '',
@@ -503,8 +566,9 @@ class Component extends DCLogic {
       hasNote: !!P.note, note: P.note || '', nb, nc,
       hasFacts: !!P.facts, facts: (P.facts || []).map(([k, v]) => ({ k, v })),
       hasSegs: segs.length > 0, segs,
-      hasToggle: !!P.toggle, tLabel: tg.label || '', tNote: tOn ? tg.on || '' : tg.off || '', tPressed: tOn ? 'true' : 'false',
-      track: tOn ? '#E1126E' : '#B9BDD6', knob: tOn ? 18 : 2, toggle: () => this.setState({ [tg.key]: !tOn }),
+      hasToggles: tgl.length > 0, hasTgTitle: !!P.tgTitle, tgTitle: P.tgTitle || '',
+      toggles: tgl.map((tg) => { const on = this.isOn(tg.key, tg.def); return { label: tg.label, note: on ? tg.on || '' : tg.off || '', pressed: on ? 'true' : 'false',
+        track: on ? '#E1126E' : '#B9BDD6', knob: on ? 18 : 2, flip: () => this.setState({ [tg.key]: !on }) }; }),
       hasSteps: !!P.steps, steps: (P.steps || []).map(([t, sub, k], n) => { const c = this.st(k); return { n: n + 1, t, sub, cb: c.tb, cc: c.tc }; }),
       hasItems: !!P.items, itemsTitle: P.itemsTitle || '',
       items: (P.items || []).map(([t, status, k, mono]) => ({ t, ...this.st(k), status, ff: mono ? 'JetBrains Mono, ui-monospace, monospace' : 'inherit' })),
@@ -522,7 +586,7 @@ class Component extends DCLogic {
     const D = this.data();
     const L = { mode: m ? 'is-m' : this.props.layout === 'desktop' ? 'is-d' : '' };
     const nl = {};
-    for (const f of ["Main", "Assets", "AssetDetail", "Jobs", "Runs", "RunDetail", "Backfills", "Checks", "Automation", "Migration", "InternalJobs", "InternalJobDetail", "Deadlines", "Schedules", "Workers", "Activity", "Settings"]) nl[f] = this.href(f);
+    for (const f of ["Main", "Assets", "AssetDetail", "Jobs", "Runs", "RunDetail", "Backfills", "Checks", "Automation", "Migration", "InternalJobs", "InternalJobDetail", "Deadlines", "Schedules", "Workers", "Activity", "Settings", "Alerts", "Credentials", "Governance", "Cost", "SmokeTests"]) nl[f] = this.href(f);
     const no = this.state.navOpen;
     const nav = { open: no, exp: no ? 'true' : 'false', show: () => this.setState({ navOpen: true }), hide: () => this.setState({ navOpen: false }) };
     const h = { title: D.title, sub: D.sub, hasCrumb: !!D.crumb, crumb: D.crumb ? D.crumb[1] : '', crumbHref: D.crumb ? this.href(D.crumb[0]) : '#',

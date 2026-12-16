@@ -29,7 +29,7 @@ The screens are responsive by CSS, so the `auto` layout already adapts to the wi
 - **640px and below (phones):** one column, 16px page padding, tiles in a row of three with smaller numbers, switches stretch to full width and wrap instead of scrolling, row names and details wrap instead of being cut off, side panels take the full screen, charts and the partition grid get Previous and Next buttons (40px) to step through bars.
 - **360px and below:** tighter padding for small phones.
 
-Tested on Dec 16 in Chrome at 375, 390, 1440 and 1512 wide: no sideways scroll and nothing past the right edge on any of the first 12 screens. The 5 screens added later (Deadlines, Schedules, Workers, Activity, Settings) use the same layout and were checked by rendering, not yet in Chrome. Before and after pictures are in `screenshots/`.
+Tested on Dec 16 in Chrome at 375, 390, 1440 and 1512 wide: no sideways scroll and nothing past the right edge on any of the first 12 screens. The 5 screens added next (Deadlines, Schedules, Workers, Activity, Settings) use the same layout and were checked by rendering, not yet in Chrome. Before and after pictures are in `screenshots/`. The 5 screens added on Dec 16 evening (Cost, Governance, Smoke tests, Credentials, Alerts), the Jobs alert toggles and the Quality screen were checked by rendering only.
 
 | Group | Screen | File | Card shows | Switch |
 |---|---|---|---|---|
@@ -38,15 +38,20 @@ Tested on Dec 16 in Chrome at 375, 390, 1440 and 1512 wide: no sideways scroll a
 | Monitor | Run detail | `RunDetail.dc.html` | Steps with a time bar, events, or "Talk to run" (signals, queries, updates); Actions: re-run from failed step, pause, cancel, stop | Steps / Events / Talk to run |
 | Monitor | Deadlines | `Deadlines.dc.html` | Finish-by, start-by, max run time and freshness deadlines, with predicted finish | Needs attention / All |
 | Monitor | Backfills | `Backfills.dc.html` | Backfills with progress; new backfill with priority | All / Running / Ended |
+| Monitor | Cost | `Cost.dc.html` | Snowflake credits per day, per job (from query tags), and monthly budgets that alert or pause schedules | By day / By job / Budgets |
 | Data | Assets | `Assets.dc.html` | Assets that need a look, or lineage of all 15 | Needs a look / Lineage |
 | Data | Asset detail | `AssetDetail.dc.html` | Build time chart, partition grid or checks | Build time / Partitions / Checks |
-| Data | Jobs | `Jobs.dc.html` | Data and operations jobs, with Snowflake cost | All / Data / Operations |
-| Data | Checks | `Checks.dc.html` | Checks; panel shows the SQL | All / Needs attention |
+| Data | Jobs | `Jobs.dc.html` | Data and operations jobs. Each row has Slack and PagerDuty on-failure toggles; the panel adds Jira, retries, time limit, concurrency pool, tier and cost | All / Data / Operations |
+| Data | Quality | `Checks.dc.html` | Checks (tests, freshness, volume; panel shows the SQL), data contracts, and schema changes held for a decision | Checks / Contracts / Schema changes |
+| Data | Governance | `Governance.dc.html` | Retention policies with dry run and approval over 1M rows, personal data (PII) classes and masking, column lineage, tags and OpenMetadata sync | Retention / PII / Lineage / Tags |
 | Operate | Schedules | `Schedules.dc.html` | Schedules (hold, skip next run, overlap policy), next 30 days, business calendars | Schedules / Next 30 days / Calendars |
 | Operate | Automation | `Automation.dc.html` | Sensors (with must-arrive-by), reconciler decisions | Sensors / Decisions |
 | Operate | Workers | `Workers.dc.html` | Task queue backlog, worker versions (ramp, roll back), shared limits | Task queues / Versions / Limits |
+| Operate | Smoke tests | `SmokeTests.dc.html` | Post-deploy smoke test: every active job runs once in dev with a deadline; the new worker version ramps only when they pass | Latest run / Failed / Deploys |
 | Operate | Internal jobs | `InternalJobs.dc.html` | Local-only jobs; panel shows the command and masked 1Password credentials | All / Due now |
 | Operate | Internal job detail | `InternalJobDetail.dc.html` | Snowflake key-pair rotation steps, credentials, history | Steps / Credentials / History |
+| Operate | Credentials | `Credentials.dc.html` | Every Snowflake key pair with age against the 90-day policy; Rotate runs the 5-step rotation on this machine, old-key removal off by default | All / Due soon / History |
+| Operate | Alerts | `Alerts.dc.html` | Alert routes (event, jobs, destination, grouping, quiet hours), alerts sent, channels (Slack, PagerDuty, Jira) | Routes / Sent / Channels |
 | Admin | Activity | `Activity.dc.html` | Every action with who, why and the Temporal filter used | All / Bulk actions |
 | Admin | Settings | `Settings.dc.html` | Connections (Temporal, Temporal UI, state database, Snowflake, 1Password) and which Temporal features the server supports | Connections / Temporal features |
 | Admin | Migration | `Migration.dc.html` | 4 waves, or the pipelines in one wave with switch-over steps | All / Wave 1 to 4 |

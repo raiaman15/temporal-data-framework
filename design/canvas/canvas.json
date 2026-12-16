@@ -27,6 +27,11 @@
   "Activity.dc.html",
   "Settings.dc.html",
   "Migration.dc.html",
+  "Alerts.dc.html",
+  "Credentials.dc.html",
+  "Governance.dc.html",
+  "Cost.dc.html",
+  "SmokeTests.dc.html",
   "MobileMain.dc.html",
   "MobileRuns.dc.html",
   "MobileRunDetail.dc.html",
@@ -44,6 +49,11 @@
   "MobileActivity.dc.html",
   "MobileSettings.dc.html",
   "MobileMigration.dc.html",
+  "MobileAlerts.dc.html",
+  "MobileCredentials.dc.html",
+  "MobileGovernance.dc.html",
+  "MobileCost.dc.html",
+  "MobileSmokeTests.dc.html",
   "SideNav.dc.html",
   "TopBar.dc.html"
  ],
@@ -51,16 +61,16 @@
   "intro": {
    "x": 0,
    "y": -300,
-   "text": "Data UI for Temporal: 17 screens with one simple layout, desktop and mobile, navy and magenta look (sample data)",
+   "text": "Data UI for Temporal: 22 screens with one simple layout, desktop and mobile, navy and magenta look (sample data)",
    "kind": "title1",
    "maxW": 8000
   },
   "mobile": {
    "x": 0,
-   "y": 6360,
+   "y": 8480,
    "text": "Mobile, 390 wide: same screens, menu button opens the navigation",
    "kind": "title1",
-   "maxW": 8000
+   "maxW": 12000
   }
  },
  "boards": {
@@ -141,7 +151,7 @@
    "y": 2120,
    "w": 1440,
    "h": 940,
-   "title": "Checks",
+   "title": "Quality (checks, contracts, schema changes)",
    "expand": "fill",
    "is_interactive": true
   },
@@ -219,7 +229,7 @@
   },
   "MobileMain.dc.html": {
    "x": 0,
-   "y": 6620,
+   "y": 8740,
    "w": 390,
    "h": 900,
    "title": "Overview (mobile)",
@@ -228,7 +238,7 @@
   },
   "MobileRuns.dc.html": {
    "x": 470,
-   "y": 6620,
+   "y": 8740,
    "w": 390,
    "h": 900,
    "title": "Runs (mobile)",
@@ -237,7 +247,7 @@
   },
   "MobileRunDetail.dc.html": {
    "x": 940,
-   "y": 6620,
+   "y": 8740,
    "w": 390,
    "h": 900,
    "title": "Run detail (mobile)",
@@ -246,7 +256,7 @@
   },
   "MobileDeadlines.dc.html": {
    "x": 1410,
-   "y": 6620,
+   "y": 8740,
    "w": 390,
    "h": 900,
    "title": "Deadlines (mobile)",
@@ -255,7 +265,7 @@
   },
   "MobileBackfills.dc.html": {
    "x": 1880,
-   "y": 6620,
+   "y": 8740,
    "w": 390,
    "h": 900,
    "title": "Backfills (mobile)",
@@ -264,7 +274,7 @@
   },
   "MobileAssets.dc.html": {
    "x": 2350,
-   "y": 6620,
+   "y": 8740,
    "w": 390,
    "h": 900,
    "title": "Assets (mobile)",
@@ -273,7 +283,7 @@
   },
   "MobileAssetDetail.dc.html": {
    "x": 2820,
-   "y": 6620,
+   "y": 8740,
    "w": 390,
    "h": 900,
    "title": "Asset detail (mobile)",
@@ -282,7 +292,7 @@
   },
   "MobileJobs.dc.html": {
    "x": 3290,
-   "y": 6620,
+   "y": 8740,
    "w": 390,
    "h": 900,
    "title": "Jobs (mobile)",
@@ -291,16 +301,16 @@
   },
   "MobileChecks.dc.html": {
    "x": 3760,
-   "y": 6620,
+   "y": 8740,
    "w": 390,
    "h": 900,
-   "title": "Checks (mobile)",
+   "title": "Quality (mobile)",
    "expand": "fill",
    "is_interactive": true
   },
   "MobileSchedules.dc.html": {
    "x": 4230,
-   "y": 6620,
+   "y": 8740,
    "w": 390,
    "h": 900,
    "title": "Schedules (mobile)",
@@ -309,7 +319,7 @@
   },
   "MobileAutomation.dc.html": {
    "x": 4700,
-   "y": 6620,
+   "y": 8740,
    "w": 390,
    "h": 900,
    "title": "Automation (mobile)",
@@ -318,7 +328,7 @@
   },
   "MobileWorkers.dc.html": {
    "x": 5170,
-   "y": 6620,
+   "y": 8740,
    "w": 390,
    "h": 900,
    "title": "Workers (mobile)",
@@ -327,7 +337,7 @@
   },
   "MobileInternalJobs.dc.html": {
    "x": 5640,
-   "y": 6620,
+   "y": 8740,
    "w": 390,
    "h": 900,
    "title": "Internal jobs (mobile)",
@@ -336,7 +346,7 @@
   },
   "MobileInternalJobDetail.dc.html": {
    "x": 6110,
-   "y": 6620,
+   "y": 8740,
    "w": 390,
    "h": 900,
    "title": "Internal job: Snowflake key-pair rotation (mobile)",
@@ -345,7 +355,7 @@
   },
   "MobileActivity.dc.html": {
    "x": 6580,
-   "y": 6620,
+   "y": 8740,
    "w": 390,
    "h": 900,
    "title": "Activity (mobile)",
@@ -354,7 +364,7 @@
   },
   "MobileSettings.dc.html": {
    "x": 7050,
-   "y": 6620,
+   "y": 8740,
    "w": 390,
    "h": 900,
    "title": "Settings (mobile)",
@@ -363,7 +373,7 @@
   },
   "MobileMigration.dc.html": {
    "x": 7520,
-   "y": 6620,
+   "y": 8740,
    "w": 390,
    "h": 900,
    "title": "Migration from Dagster (mobile)",
@@ -372,19 +382,109 @@
   },
   "SideNav.dc.html": {
    "x": 0,
-   "y": 7640,
+   "y": 9760,
    "w": 232,
-   "h": 940,
+   "h": 980,
    "title": "Sidebar (component)",
    "expand": "fill",
    "is_interactive": true
   },
   "TopBar.dc.html": {
    "x": 312,
-   "y": 7640,
+   "y": 9760,
    "w": 1208,
    "h": 64,
    "title": "Top bar (component)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Alerts.dc.html": {
+   "x": 3040,
+   "y": 5300,
+   "w": 1440,
+   "h": 940,
+   "title": "Alerts",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Credentials.dc.html": {
+   "x": 0,
+   "y": 6360,
+   "w": 1440,
+   "h": 940,
+   "title": "Credentials",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Governance.dc.html": {
+   "x": 1520,
+   "y": 6360,
+   "w": 1440,
+   "h": 940,
+   "title": "Governance",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Cost.dc.html": {
+   "x": 3040,
+   "y": 6360,
+   "w": 1440,
+   "h": 940,
+   "title": "Cost",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SmokeTests.dc.html": {
+   "x": 0,
+   "y": 7420,
+   "w": 1440,
+   "h": 940,
+   "title": "Smoke tests",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MobileAlerts.dc.html": {
+   "x": 7990,
+   "y": 8740,
+   "w": 390,
+   "h": 900,
+   "title": "Alerts (mobile)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MobileCredentials.dc.html": {
+   "x": 8460,
+   "y": 8740,
+   "w": 390,
+   "h": 900,
+   "title": "Credentials (mobile)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MobileGovernance.dc.html": {
+   "x": 8930,
+   "y": 8740,
+   "w": 390,
+   "h": 900,
+   "title": "Governance (mobile)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MobileCost.dc.html": {
+   "x": 9400,
+   "y": 8740,
+   "w": 390,
+   "h": 900,
+   "title": "Cost (mobile)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MobileSmokeTests.dc.html": {
+   "x": 9870,
+   "y": 8740,
+   "w": 390,
+   "h": 900,
+   "title": "Smoke tests (mobile)",
    "expand": "fill",
    "is_interactive": true
   }

@@ -41,6 +41,8 @@ a{color:#B80E59}a:hover{color:#8F0B45}
 .r-sb{min-height:36px;padding:0 14px}
 .r-pp{padding:20px 24px}
 .r-pf{padding:16px 24px}
+.r-routes{padding:0 20px 0 4px}
+.r-rt{min-height:32px;padding:0 10px}
 @media (max-width: 899px){
 .rs:not(.is-d) .r-side{display:none}
 .rs:not(.is-d) .r-top{display:none}
@@ -74,6 +76,8 @@ a{color:#B80E59}a:hover{color:#8F0B45}
 .rs:not(.is-d) .r-sb{flex:1 1 auto;min-height:40px;padding:0 10px}
 .rs:not(.is-d) .r-pp{padding:16px}
 .rs:not(.is-d) .r-pf{padding:12px 16px}
+.rs:not(.is-d) .r-routes{width:100%;box-sizing:border-box;padding:0 16px 12px}
+.rs:not(.is-d) .r-rt{min-height:40px;padding:0 12px;flex:1 1 0;justify-content:center}
 }
 @media (max-width: 360px){
 .rs:not(.is-d) .r-tile{padding:10px}
@@ -110,6 +114,8 @@ a{color:#B80E59}a:hover{color:#8F0B45}
 .rs.is-m .r-sb{flex:1 1 auto;min-height:40px;padding:0 10px}
 .rs.is-m .r-pp{padding:16px}
 .rs.is-m .r-pf{padding:12px 16px}
+.rs.is-m .r-routes{width:100%;box-sizing:border-box;padding:0 16px 12px}
+.rs.is-m .r-rt{min-height:40px;padding:0 12px;flex:1 1 0;justify-content:center}
 .rs.is-m .r-main{padding:16px 16px 40px}
 .rs button:focus-visible,.rs a:focus-visible{outline:2px solid #E1126E;outline-offset:2px}
 </style>
@@ -171,8 +177,8 @@ a{color:#B80E59}a:hover{color:#8F0B45}
         <sc-if value="{{ card.isRows }}" hint-placeholder-val="{{ true }}">
           <ul style="margin: 0; padding: 0; list-style: none">
             <sc-for list="{{ card.rows }}" as="r" hint-placeholder-count="6">
-              <li style="border-top: 1px solid {{ r.bt }}">
-                <button type="button" onClick="{{ r.open }}" onMouseEnter="{{ r.enter }}" onMouseLeave="{{ r.leave }}" class="r-rp" style="width: 100%; display: flex; align-items: center; gap: 12px; border: none; background: {{ r.bg }}; font: inherit; color: inherit; text-align: left; cursor: pointer">
+              <li style="border-top: 1px solid {{ r.bt }}; display: flex; flex-wrap: wrap; align-items: center; background: {{ r.bg }}">
+                <button type="button" onClick="{{ r.open }}" onMouseEnter="{{ r.enter }}" onMouseLeave="{{ r.leave }}" class="r-rp" style="flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 12px; border: none; background: {{ r.bg }}; font: inherit; color: inherit; text-align: left; cursor: pointer">
                   <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
                     <span class="r-rn" style="font-size: 14px; line-height: 20px; font-weight: 600">{{ r.name }}</span>
                     <span class="r-meta" style="line-height: 17px; color: #5F6485">{{ r.meta }}</span>
@@ -186,6 +192,13 @@ a{color:#B80E59}a:hover{color:#8F0B45}
                   <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; border-radius: 999px; padding: 3px 10px; white-space: nowrap; color: {{ r.tc }}; background: {{ r.tb }}"><span style="width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex: none; background: {{ r.td }}"></span>{{ r.status }}</span>
                   <span style="flex: none; color: #8E93B5; display: flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M9 6l6 6-6 6"></path></svg></span>
                 </button>
+                <sc-if value="{{ r.hasRoutes }}" hint-placeholder-val="{{ false }}">
+                  <span class="r-routes" role="group" aria-label="{{ r.routesAria }}" style="display: flex; align-items: center; gap: 6px">
+                    <sc-for list="{{ r.routes }}" as="ro" hint-placeholder-count="2">
+                      <button type="button" aria-pressed="{{ ro.pressed }}" aria-label="{{ ro.aria }}" title="{{ ro.aria }}" onClick="{{ ro.flip }}" class="r-rt" style="display: inline-flex; align-items: center; gap: 6px; border: 1px solid {{ ro.bd }}; border-radius: 999px; background: {{ ro.bg }}; color: {{ ro.c }}; font: inherit; font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer"><span style="width: 8px; height: 8px; border-radius: 50%; flex: none; background: {{ ro.dot }}"></span>{{ ro.label }}</button>
+                    </sc-for>
+                  </span>
+                </sc-if>
               </li>
             </sc-for>
           </ul>
@@ -269,17 +282,22 @@ a{color:#B80E59}a:hover{color:#8F0B45}
           <a href="{{ nl.Runs }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: #C9CCE0; background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M3 12h4l3-8 4 16 3-8h4"></path></svg><span style="flex: 1">Runs</span></a>
           <a href="{{ nl.Deadlines }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: #C9CCE0; background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 1.5M9 2h6"></path></svg><span style="flex: 1">Deadlines</span></a>
           <a href="{{ nl.Backfills }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: #C9CCE0; background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"></path><path d="M3.5 3.5v5h5"></path><path d="M12 7.5V12l3 2"></path></svg><span style="flex: 1">Backfills</span></a>
+          <a href="{{ nl.Cost }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: #C9CCE0; background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"></circle><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.6 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v12"></path></svg><span style="flex: 1">Cost</span></a>
         </div>
         <div style="display: flex; flex-direction: column; gap: 2px"><span style="padding: 0 10px 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #9AA0C3">Data</span>
           <a href="{{ nl.Assets }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: #C9CCE0; background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="6" cy="6" r="2.5"></circle><circle cx="18" cy="12" r="2.5"></circle><circle cx="6" cy="18" r="2.5"></circle><path d="M8.5 7l7 3.8M8.5 17l7-3.8"></path></svg><span style="flex: 1">Assets</span></a>
           <a href="{{ nl.Jobs }}" aria-current="page" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: #FFFFFF; background: #262C55"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><path d="M3 13h18"></path></svg><span style="flex: 1">Jobs</span><span style="width: 6px; height: 6px; border-radius: 50%; background: #E1126E"></span></a>
-          <a href="{{ nl.Checks }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: #C9CCE0; background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg><span style="flex: 1">Checks</span></a>
+          <a href="{{ nl.Checks }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: #C9CCE0; background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg><span style="flex: 1">Quality</span></a>
+          <a href="{{ nl.Governance }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: #C9CCE0; background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path><path d="M12 14v3"></path></svg><span style="flex: 1">Governance</span></a>
         </div>
         <div style="display: flex; flex-direction: column; gap: 2px"><span style="padding: 0 10px 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #9AA0C3">Operate</span>
           <a href="{{ nl.Schedules }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: #C9CCE0; background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M4 10h16M9 3v4M15 3v4"></path></svg><span style="flex: 1">Schedules</span></a>
           <a href="{{ nl.Automation }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: #C9CCE0; background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M13 2L4 14h7l-1 8 9-12h-7z"></path></svg><span style="flex: 1">Automation</span></a>
           <a href="{{ nl.Workers }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: #C9CCE0; background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="4" y="4" width="16" height="7" rx="2"></rect><rect x="4" y="13" width="16" height="7" rx="2"></rect><path d="M8 7.5h.01M8 16.5h.01"></path></svg><span style="flex: 1">Workers</span></a>
+          <a href="{{ nl.SmokeTests }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: #C9CCE0; background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"></path><path d="M7.5 15h9"></path></svg><span style="flex: 1">Smoke tests</span></a>
           <a href="{{ nl.InternalJobs }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: #C9CCE0; background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M7 9l2.5 2L7 13M12 13h4"></path><path d="M8 20h8M12 16v4"></path></svg><span style="flex: 1">Internal jobs</span></a>
+          <a href="{{ nl.Credentials }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: #C9CCE0; background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="8" cy="15" r="4"></circle><path d="M11 12l9-9M17 6l3 3M14.5 8.5l2 2"></path></svg><span style="flex: 1">Credentials</span></a>
+          <a href="{{ nl.Alerts }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: #C9CCE0; background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg><span style="flex: 1">Alerts</span></a>
         </div>
         <div style="display: flex; flex-direction: column; gap: 2px"><span style="padding: 0 10px 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #9AA0C3">Admin</span>
           <a href="{{ nl.Activity }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; text-decoration: none; font-size: 15px; font-weight: 500; color: #C9CCE0; background: transparent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"></path></svg><span style="flex: 1">Activity</span></a>
@@ -323,11 +341,16 @@ a{color:#B80E59}a:hover{color:#8F0B45}
               </fieldset>
             </sc-for>
           </sc-if>
-          <sc-if value="{{ p.hasToggle }}" hint-placeholder-val="{{ false }}">
-            <button type="button" onClick="{{ p.toggle }}" aria-pressed="{{ p.tPressed }}" style="display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border: 1px solid #E3E5EE; border-radius: 10px; background: #FFFFFF; font: inherit; color: #141938; text-align: left; cursor: pointer">
-              <span style="flex: none; margin-top: 2px; position: relative; display: block; width: 36px; height: 20px; border-radius: 999px; background: {{ p.track }}"><span style="position: absolute; top: 2px; left: {{ p.knob }}px; width: 16px; height: 16px; border-radius: 50%; background: #FFFFFF"></span></span>
-              <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 600">{{ p.tLabel }}</span><span style="font-size: 13px; line-height: 19px; color: #4A4F6E">{{ p.tNote }}</span></span>
-            </button>
+          <sc-if value="{{ p.hasToggles }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; gap: 8px">
+              <sc-if value="{{ p.hasTgTitle }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; font-weight: 600">{{ p.tgTitle }}</span></sc-if>
+              <sc-for list="{{ p.toggles }}" as="tg" hint-placeholder-count="2">
+                <button type="button" onClick="{{ tg.flip }}" aria-pressed="{{ tg.pressed }}" style="display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border: 1px solid #E3E5EE; border-radius: 10px; background: #FFFFFF; font: inherit; color: #141938; text-align: left; cursor: pointer">
+                  <span style="flex: none; margin-top: 2px; position: relative; display: block; width: 36px; height: 20px; border-radius: 999px; background: {{ tg.track }}"><span style="position: absolute; top: 2px; left: {{ tg.knob }}px; width: 16px; height: 16px; border-radius: 50%; background: #FFFFFF"></span></span>
+                  <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 600">{{ tg.label }}</span><span style="font-size: 13px; line-height: 19px; color: #4A4F6E">{{ tg.note }}</span></span>
+                </button>
+              </sc-for>
+            </div>
           </sc-if>
           <sc-if value="{{ p.hasSteps }}" hint-placeholder-val="{{ false }}">
             <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px">
@@ -384,36 +407,49 @@ class Component extends DCLogic {
   data() {
 
     const J = [
-      ['ingest_billing_invoices', 'data', ['src_billing_invoices', 'clean_billing_invoices'], 'Every 2 hours, business days', 'fail', 'Check failed', 'ingest-api', 'The last run stopped at the amount_non_negative check.'],
-      ['ingest_support_tickets', 'data', ['src_support_tickets', 'clean_support_tickets'], 'Every hour', 'run', 'Retrying', 'ingest-api', 'The current run is retrying after two Snowflake timeouts.'],
-      ['ingest_web_sessions', 'data', ['src_web_sessions', 'clean_web_sessions'], 'New files in S3', 'warn', 'Late', 'ingest-files', 'No new files have landed since 06:31.'],
-      ['ingest_crm_accounts', 'data', ['src_crm_accounts', 'clean_crm_accounts'], 'Every hour', 'ok', 'Succeeded', 'ingest-api', 'Loads CRM accounts and builds their clean model.'],
-      ['dbt_semantic_models', 'data', ['sem_customer_360', 'sem_revenue_daily', 'sem_pipeline_funnel'], 'Eager, on parent change', 'ok', 'Succeeded', 'dbt', 'Builds the semantic models when a clean parent changes.'],
-      ['rotate_source_api_tokens', 'ops', null, 'Monthly, 1st at 03:00', 'ok', 'Succeeded', 'ops', 'Rotates API tokens for sources that support it. Touches no data.'],
-      ['ingest_marketing_leads', 'data', ['src_marketing_leads', 'clean_marketing_leads'], 'Every 4 hours', 'ok', 'Succeeded', 'ingest-api', 'Loads marketing leads and builds their clean model.'],
-      ['ingest_product_events', 'data', ['src_product_events', 'clean_product_events'], 'Every hour at :15', 'ok', 'Succeeded', 'ingest-bulk', 'Loads product events and builds their clean model.'],
-      ['dbt_docs_to_openmetadata', 'data', ['dbt artifacts'], 'After each dbt build', 'ok', 'Succeeded', 'dbt', 'Sends dbt manifest and test results to OpenMetadata.'],
-      ['cleanup_shadow_schemas', 'ops', null, 'Daily at 02:00', 'ok', 'Succeeded', 'ops', 'Drops migration shadow schemas 14 days after a switch-over.'],
-      ['prune_partition_registry', 'ops', null, 'Weekly, Sunday 04:00', 'ok', 'Succeeded', 'ops', 'Archives partition records older than 400 days.'],
-      ['check_worker_health', 'ops', null, 'Every 15 minutes', 'ok', 'Succeeded', 'ops', 'Alerts if a task queue has no live workers.'],
+      ['ingest_billing_invoices', 'data', ['src_billing_invoices', 'clean_billing_invoices'], 'Every 2 hours, business days', 'fail', 'Check failed', 'ingest-api', 'The last run stopped at the amount_non_negative check.', 1, true, true],
+      ['ingest_support_tickets', 'data', ['src_support_tickets', 'clean_support_tickets'], 'Every hour', 'run', 'Retrying', 'ingest-api', 'The current run is retrying after two Snowflake timeouts.', 2, true, false],
+      ['ingest_web_sessions', 'data', ['src_web_sessions', 'clean_web_sessions'], 'New files in S3', 'warn', 'Late', 'ingest-files', 'No new files have landed since 06:31.', 1, true, true],
+      ['ingest_crm_accounts', 'data', ['src_crm_accounts', 'clean_crm_accounts'], 'Every hour', 'ok', 'Succeeded', 'ingest-api', 'Loads CRM accounts and builds their clean model.', 2, true, false],
+      ['dbt_semantic_models', 'data', ['sem_customer_360', 'sem_revenue_daily', 'sem_pipeline_funnel'], 'Eager, on parent change', 'ok', 'Succeeded', 'dbt', 'Builds the semantic models when a clean parent changes.', 1, true, true],
+      ['rotate_snowflake_keys', 'ops', null, 'Manual, reminder monthly', 'ok', 'Succeeded', 'local', 'Rotates Snowflake RSA key pairs and stores the new key in 1Password. Runs on your machine.', 2, true, false],
+      ['ingest_marketing_leads', 'data', ['src_marketing_leads', 'clean_marketing_leads'], 'Every 4 hours', 'ok', 'Succeeded', 'ingest-api', 'Loads marketing leads and builds their clean model.', 3, true, false],
+      ['ingest_product_events', 'data', ['src_product_events', 'clean_product_events'], 'Every hour at :15', 'ok', 'Succeeded', 'ingest-bulk', 'Loads product events and builds their clean model.', 2, true, false],
+      ['apply_retention', 'ops', null, 'Monthly, 1st at 03:00', 'ok', 'Succeeded', 'ops', 'Deletes rows past each retention policy. Dry run first; deletes over 1M rows need approval.', 2, true, false],
+      ['dbt_docs_to_openmetadata', 'data', ['dbt artifacts'], 'After each dbt build', 'ok', 'Succeeded', 'dbt', 'Sends dbt manifest, tags and test results to OpenMetadata.', 3, false, false],
+      ['tag_raw_tables', 'ops', null, 'Daily at 02:00', 'ok', 'Succeeded', 'ops', 'Applies governance tags from the dbt manifest to RAW tables.', 3, false, false],
+      ['check_worker_health', 'ops', null, 'Every 15 minutes', 'ok', 'Succeeded', 'ops', 'Alerts if a task queue has no live workers.', 1, true, true],
     ];
     const AS = { src_billing_invoices: ['Up to date', 'ok'], clean_billing_invoices: ['Check failed', 'fail'], src_support_tickets: ['Retrying', 'run'], clean_support_tickets: ['Waiting', 'idle'],
       src_web_sessions: ['Late', 'warn'], clean_web_sessions: ['Late', 'warn'], sem_revenue_daily: ['Held back', 'warn'], sem_pipeline_funnel: ['Late', 'warn'], sem_customer_360: ['Building', 'run'] };
     const ast = (a) => AS[a] || ['Up to date', 'ok'];
     const f = this.state.f;
-    const rows = J.filter((j) => f === 'all' || j[1] === f).map(([name, kind, assets, trigger, k, status, queue, desc]) => {
+    const on = (k, d) => this.isOn(k, d);
+    const nSlack = J.filter((j) => on('sl_' + j[0], j[9])).length;
+    const nPd = J.filter((j) => on('pd_' + j[0], j[10])).length;
+    const rows = J.filter((j) => f === 'all' || j[1] === f).map(([name, kind, assets, trigger, k, status, queue, desc, tier, sl, pd]) => {
       const data = kind === 'data';
-      return { name, k, status, meta: (data ? 'Data job' : 'Operations job') + ' · ' + trigger,
+      return { name, k, status, meta: (data ? 'Data job' : 'Operations job') + ' · tier ' + tier + ' · ' + trigger,
+        routes: [['Slack', 'sl_' + name, sl], ['PagerDuty', 'pd_' + name, pd]],
         p: { title: name, sub: (data ? 'AssetJob/' : 'OpsJob/') + name, k, status, tone: k === 'fail' ? 'fail' : k === 'warn' ? 'warn' : 'info', note: desc,
-          facts: [['Trigger', trigger], ['Task queue', queue], ['Kind', data ? 'Data job' : 'Operations job'], ['Builds', data ? assets.length + ' assets' : 'No assets'], ['Usual run time', name === 'ingest_product_events' ? '6 minutes' : '2 to 4 minutes'], ['Snowflake cost, December', name === 'ingest_product_events' ? '96 credits' : data ? '18 credits' : 'None']],
+          facts: [['Trigger', trigger], ['Task queue', queue], ['Tier and owner', 'Tier ' + tier + ' · data-platform'], ['Builds', data ? assets.length + ' assets' : 'No assets'],
+            ['Retries', '3 tries, 30 s to 5 min backoff'], ['Time limit', name === 'ingest_product_events' ? '20 minutes' : '10 minutes'],
+            ['Concurrency pool', queue === 'ingest-api' ? 'source-apis, 4 at a time' : queue === 'dbt' ? 'dbt, 1 at a time' : 'none'], ['Snowflake cost, December', name === 'ingest_product_events' ? '96 credits' : data ? '18 credits' : 'Under 1 credit']],
+          tgTitle: 'Alerts for this job',
+          toggles: [
+            { key: 'sl_' + name, def: sl, label: 'Slack on failure', on: 'Posts to #data-alerts when a run fails, and again when it recovers.', off: 'No Slack message when this job fails.' },
+            { key: 'pd_' + name, def: pd, label: 'PagerDuty on failure', on: 'Pages data-oncall. The incident resolves itself when the next run succeeds.', off: 'Does not page anyone. Turn on for jobs that must not wait until morning.' },
+            { key: 'jr_' + name, def: data, label: 'Jira ticket when a blocking check fails', on: 'Opens one ticket per check in project DATA and closes it when the check passes.', off: 'No Jira ticket.' },
+          ],
           itemsTitle: data ? 'Assets it builds' : '', items: data ? assets.map((a) => [a, ast(a)[0], ast(a)[1], true]) : null, primary: 'Run now',
+          link: ['Alerts', 'All alert routes'],
           ext: ['Runs in Temporal UI', '/workflows?query=' + encodeURIComponent('WorkflowType="' + (data ? 'AssetJob' : 'OpsJob') + '" AND JobName="' + name + '"')] } };
     });
     return {
-      title: 'Jobs', sub: 'Named sets of work you can schedule and run. Data jobs build assets. Operations jobs do upkeep and touch no data.',
-      tiles: [['Snowflake cost, December', '318 credits', 'most: ingest_product_events', 'idle'], ['Running now', '1', 'ingest_support_tickets', 'run'], ['Last run failed', '1', 'ingest_billing_invoices', 'fail']],
-      seg: { key: 'f', opts: [['all', 'All 12'], ['data', 'Data 8'], ['ops', 'Operations 4']] },
-      card: { kind: 'rows', title: f === 'ops' ? 'Operations jobs' : f === 'data' ? 'Data jobs' : 'All jobs', note: 'Needs attention first', rows },
+      title: 'Jobs', sub: 'Named sets of work you can schedule and run. Data jobs build assets; operations jobs do upkeep. Switch Slack and PagerDuty alerts per job on the right.',
+      tiles: [['Last run failed', '1', 'ingest_billing_invoices', 'fail'], ['Slack alerts on', nSlack + ' of 12', 'channel #data-alerts', 'idle'], ['Pages on-call', nPd + ' jobs', 'PagerDuty data-oncall', 'warn']],
+      seg: { key: 'f', opts: [['all', 'All 12'], ['data', 'Data 7'], ['ops', 'Operations 5']] },
+      card: { kind: 'rows', title: f === 'ops' ? 'Operations jobs' : f === 'data' ? 'Data jobs' : 'All jobs', note: 'Needs attention first · alert on failure', rows },
     };
   }
   st(k) {
@@ -448,7 +484,15 @@ class Component extends DCLogic {
       bg: this.state.hov === i ? '#F7F8FB' : '#FFFFFF',
       enter: () => this.setState({ hov: i }), leave: () => this.setState({ hov: null }),
       open: () => this.setState({ pk: 'r' + i }),
+      hasRoutes: !!r.routes, routesAria: 'Alerts for ' + r.name,
+      routes: (r.routes || []).map(([label, key, def]) => { const on = this.isOn(key, def); return { label, pressed: on ? 'true' : 'false',
+        aria: label + ' alert on failure for ' + r.name + (on ? ', on' : ', off'),
+        bd: on ? '#E1126E' : '#D5D8E5', bg: on ? '#FCE8F1' : '#FFFFFF', c: on ? '#8F0B45' : '#5F6485', dot: on ? '#E1126E' : '#B9BDD6',
+        flip: () => this.setState({ [key]: !on }) }; }),
     };
+  }
+  isOn(key, def) {
+    return this.state[key] === undefined ? !!def : !!this.state[key];
   }
   chart(C) {
     const max = Math.max(...C.vals);
@@ -500,8 +544,7 @@ class Component extends DCLogic {
     const tones = { info: ['#F5F6FA', '#4A4F6E'], warn: ['#FFF3DC', '#8A5300'], fail: ['#FDECEA', '#B42318'], ok: ['#E6F5EF', '#0B6B4B'] };
     const [nb, nc] = tones[P.tone || 'info'];
     const segs = (P.segs || []).map((g) => ({ legend: g.legend, opts: this.seg(g.opts, this.state[g.key], g.key).map((o, n) => ({ ...o, pick: () => this.setState({ [g.key]: g.opts[n][0] }) })) }));
-    const tg = P.toggle || {};
-    const tOn = !!this.state[tg.key];
+    const tgl = P.toggles || (P.toggle ? [P.toggle] : []);
     return {
       open: on, close: () => this.setState({ pk: null }),
       title: P.title || '', sub: P.sub || '',
@@ -509,8 +552,9 @@ class Component extends DCLogic {
       hasNote: !!P.note, note: P.note || '', nb, nc,
       hasFacts: !!P.facts, facts: (P.facts || []).map(([k, v]) => ({ k, v })),
       hasSegs: segs.length > 0, segs,
-      hasToggle: !!P.toggle, tLabel: tg.label || '', tNote: tOn ? tg.on || '' : tg.off || '', tPressed: tOn ? 'true' : 'false',
-      track: tOn ? '#E1126E' : '#B9BDD6', knob: tOn ? 18 : 2, toggle: () => this.setState({ [tg.key]: !tOn }),
+      hasToggles: tgl.length > 0, hasTgTitle: !!P.tgTitle, tgTitle: P.tgTitle || '',
+      toggles: tgl.map((tg) => { const on = this.isOn(tg.key, tg.def); return { label: tg.label, note: on ? tg.on || '' : tg.off || '', pressed: on ? 'true' : 'false',
+        track: on ? '#E1126E' : '#B9BDD6', knob: on ? 18 : 2, flip: () => this.setState({ [tg.key]: !on }) }; }),
       hasSteps: !!P.steps, steps: (P.steps || []).map(([t, sub, k], n) => { const c = this.st(k); return { n: n + 1, t, sub, cb: c.tb, cc: c.tc }; }),
       hasItems: !!P.items, itemsTitle: P.itemsTitle || '',
       items: (P.items || []).map(([t, status, k, mono]) => ({ t, ...this.st(k), status, ff: mono ? 'JetBrains Mono, ui-monospace, monospace' : 'inherit' })),
@@ -528,7 +572,7 @@ class Component extends DCLogic {
     const D = this.data();
     const L = { mode: m ? 'is-m' : this.props.layout === 'desktop' ? 'is-d' : '' };
     const nl = {};
-    for (const f of ["Main", "Assets", "AssetDetail", "Jobs", "Runs", "RunDetail", "Backfills", "Checks", "Automation", "Migration", "InternalJobs", "InternalJobDetail", "Deadlines", "Schedules", "Workers", "Activity", "Settings"]) nl[f] = this.href(f);
+    for (const f of ["Main", "Assets", "AssetDetail", "Jobs", "Runs", "RunDetail", "Backfills", "Checks", "Automation", "Migration", "InternalJobs", "InternalJobDetail", "Deadlines", "Schedules", "Workers", "Activity", "Settings", "Alerts", "Credentials", "Governance", "Cost", "SmokeTests"]) nl[f] = this.href(f);
     const no = this.state.navOpen;
     const nav = { open: no, exp: no ? 'true' : 'false', show: () => this.setState({ navOpen: true }), hide: () => this.setState({ navOpen: false }) };
     const h = { title: D.title, sub: D.sub, hasCrumb: !!D.crumb, crumb: D.crumb ? D.crumb[1] : '', crumbHref: D.crumb ? this.href(D.crumb[0]) : '#',
