@@ -257,6 +257,78 @@ Open points for this example:
 - How workers on Kubernetes get the new key from 1Password, for example 1Password Connect with External Secrets, or the platform team's current secret store.
 - How often to rotate. The design shows 90 days as a placeholder.
 
+## The local control app
+
+The data UI is a separate FastAPI app that runs on each engineer's machine, talks to Temporal only through its API, and adds the controls Temporal's own UI lacks for data pipelines. A "Temporal UI" link in the top bar opens the standard Temporal UI, and most screens deep-link to the same run, schedule or task queue there.
+
+**How it is built**
+
+- **Temporal client:** the Temporal Python SDK over gRPC. Reset, batch actions, activity pause and reset, task queue stats, worker list and deployments need the raw `workflow_service` and `operator_service` calls, because the SDK's workflow handle covers only describe, history, query, signal, update, cancel and terminate.
+- **Auth and config:** mTLS or JWT to the self-hosted cluster (API keys are a Temporal Cloud feature), with connection profiles in `temporal.toml`. Secrets come from 1Password and are never shown in the UI.
+- **Feature check at start-up:** the app reads the server version and tries each newer feature once. Actions the server does not support are greyed out with the server setting they need, instead of failing when clicked.
+- **State database:** read-only access to a job's state store (for example Postgres) for watermarks and run details. The app writes only its own tables: holds, deadlines, calendars, approvals and the activity log.
+- **Every action carries who and why:** the user's name goes in the Temporal `identity` field and their reason in the activity log, because Temporal does not record operator actions such as activity pause in history.
+- **Bulk actions are queued:** Temporal runs one batch operation per namespace at a time by default, so the app queues the next one and shows progress.
+
+**Temporal features the UI exposes**
+
+| Temporal feature | Where it shows in the UI | Server support (v1.32) |
+| --- | --- | --- |
+| Run search with filters and counts by status | Overview tiles, Runs, Jobs | GA |
+| Reset to a point in history | Run: Re-run from failed step; Runs: bulk re-run | GA |
+| Cancel, terminate | Run: Actions; Runs: bulk | GA |
+| Signals, queries, updates | Run: Talk to run (forms built from the run's own handler list) | GA |
+| Schedules: calendars, overlap policy, catch-up, pause with note, trigger now, backfill | Schedules, Backfills | GA |
+| Batch operations by filter | Runs: Bulk action, with the filter and count shown first | GA, one at a time per namespace |
+| Priority 1 to 5 | Backfills run at low priority; bump a run | GA |
+| Task queue backlog and rate limits | Workers: Task queues, Limits | GA (rate limits need server 1.29 or later) |
+| Worker versioning: ramp, make current, roll back | Workers: Versions | GA |
+| Search attributes, memo, run summaries | Readable run names and filters by asset, partition, owner | GA |
+| Activity pause, reset, change timeout | Run: step panel | Public preview (server 1.28 or later) |
+| Worker list and health | Workers | Public preview |
+| Fair sharing between teams | Settings, off until the server flag is set | GA, needs `matching.enableFairness` |
+| Pause a whole run | Settings, off until the server flag is set; the UI pauses the step instead | Pre-release, needs `frontend.WorkflowPauseEnabled` |
+| Archive of old runs | Settings, not set up | Experimental |
+
+The app does not rebuild Temporal's event history viewer, namespace admin or Nexus setup; it links to the Temporal UI for those.
+
+**Ideas taken from other schedulers**
+
+Compared with Airflow, AutoSys, Control-M, Prefect, Dagster and Argo Workflows, these add the most value on top of Temporal, best first:
+
+| Feature | Seen in | Where it shows |
+| --- | --- | --- |
+| Deadlines: finish by, start by, max run time, fresh within | Control-M, AutoSys, Airflow | Deadlines, with a predicted finish |
+| Asset freshness and health | Dagster | Assets, Deadlines |
+| Business and holiday calendars, next 30 days view | Control-M, AutoSys | Schedules |
+| Hold, skip next run, resume, with a reason | AutoSys, Control-M | Schedules |
+| Re-run from the failed step, step-level retry | Airflow, Control-M | Run detail |
+| Bulk actions by filter, with the count shown first | Airflow, Prefect | Runs |
+| Shared limits such as Snowflake load slots and API rate limits | Airflow pools, Prefect | Workers: Limits |
+| Priority, with backfills behind scheduled loads | Control-M, Airflow | Backfills, Workers |
+| Approval gates and a needs-your-answer list | Prefect, Argo | Overview |
+| Readable run summaries | Prefect, Dagster | Runs |
+| Predicted finish and the steps that set it | Control-M | Deadlines |
+| Activity log of every action, with who and why | Control-M, AutoSys | Activity |
+| Snowflake cost per pipeline and per run | Dagster+ | Jobs, Run detail |
+| Deploy awareness: which version each run uses | Prefect, Dagster | Workers: Versions |
+| File and table arrival triggers with a must-arrive-by alarm | AutoSys, Control-M | Automation, Deadlines |
+
+Left out to keep the app simple: what-if forecasting, a job language or drag-and-drop editor, box jobs, a site standards engine, log archiving, branch deployments, column lineage (OpenMetadata covers it), compound trigger builders, step caching, a pod per step, AI anomaly detection and themes.
+
+**Screens**
+
+The design has 17 screens in four groups. Monitor: Overview, Runs, Run detail, Deadlines, Backfills. Data: Assets, Asset detail, Jobs, Checks. Operate: Schedules, Automation, Workers, Internal jobs, Internal job detail. Admin: Activity, Settings, Migration. See `design/README.md`.
+
+**Build order**
+
+1. Quick wins on GA features: hold and skip, bulk actions, re-run from the failed step, priority, run summaries, the activity log and calendars.
+2. Data controls: deadlines and freshness, shared limits, approval gates and arrival triggers.
+3. Insight: Snowflake cost, worker version rollout and predicted finish.
+4. Preview features (activity pause, worker list) behind the start-up feature check, and whole-run pause only once Temporal marks it ready.
+
+Research notes with sources: [Temporal capabilities](research/temporal-capabilities.md) and [orchestrator comparison](research/orchestrator-comparison.md).
+
 ## Phased migration plan
 
 Migrate pipeline by pipeline, never big-bang: Dagster stays live as the fallback until each pipeline's Temporal output matches it.

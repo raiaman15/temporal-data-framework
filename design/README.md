@@ -29,25 +29,32 @@ The screens are responsive by CSS, so the `auto` layout already adapts to the wi
 - **640px and below (phones):** one column, 16px page padding, tiles in a row of three with smaller numbers, switches stretch to full width and wrap instead of scrolling, row names and details wrap instead of being cut off, side panels take the full screen, charts and the partition grid get Previous and Next buttons (40px) to step through bars.
 - **360px and below:** tighter padding for small phones.
 
-Tested on Dec 16 in Chrome at 375, 390, 1440 and 1512 wide: no sideways scroll and nothing past the right edge on any of the 12 screens. Before and after pictures are in `screenshots/`.
+Tested on Dec 16 in Chrome at 375, 390, 1440 and 1512 wide: no sideways scroll and nothing past the right edge on any of the first 12 screens. The 5 screens added later (Deadlines, Schedules, Workers, Activity, Settings) use the same layout and were checked by rendering, not yet in Chrome. Before and after pictures are in `screenshots/`.
 
-| Screen | File | Card shows | Switch |
-|---|---|---|---|
-| Overview | `Main.dc.html` | Items that need attention, or runs per hour | Needs attention / Runs today |
-| Assets | `Assets.dc.html` | Assets that need a look, or lineage of all 15 | Needs a look / Lineage |
-| Asset detail | `AssetDetail.dc.html` | Build time chart, partition grid or checks | Build time / Partitions / Checks |
-| Jobs | `Jobs.dc.html` | Data and operations jobs | All / Data / Operations |
-| Runs | `Runs.dc.html` | Latest, failed or running runs | Latest / Failed / Running |
-| Run detail | `RunDetail.dc.html` | Steps with a time bar, or events | Steps / Events |
-| Backfills | `Backfills.dc.html` | Backfills with progress; button opens a new-backfill form | All / Running / Ended |
-| Checks | `Checks.dc.html` | Checks; panel shows the SQL | All / Needs attention |
-| Automation | `Automation.dc.html` | Schedules (on/off in the panel), sensors, reconciler decisions | Schedules / Sensors / Decisions |
-| Migration | `Migration.dc.html` | 4 waves, or the pipelines in one wave with switch-over steps | All waves / Wave 1 to 4 |
-| Internal jobs | `InternalJobs.dc.html` | Local-only jobs; panel shows the command and masked 1Password credentials | All / Due now |
-| Internal job detail | `InternalJobDetail.dc.html` | Snowflake key-pair rotation steps, credentials, history | Steps / Credentials / History |
-| Sidebar, Top bar | `SideNav.dc.html`, `TopBar.dc.html` | Shared desktop components | |
+| Group | Screen | File | Card shows | Switch |
+|---|---|---|---|---|
+| Monitor | Overview | `Main.dc.html` | Items that need attention (incl. an approval to answer and a deadline at risk), or runs per hour | Needs attention / Runs today |
+| Monitor | Runs | `Runs.dc.html` | Latest, failed or running runs; "Bulk action" re-runs, cancels, stops or lowers priority by filter | Latest / Failed / Running |
+| Monitor | Run detail | `RunDetail.dc.html` | Steps with a time bar, events, or "Talk to run" (signals, queries, updates); Actions: re-run from failed step, pause, cancel, stop | Steps / Events / Talk to run |
+| Monitor | Deadlines | `Deadlines.dc.html` | Finish-by, start-by, max run time and freshness deadlines, with predicted finish | Needs attention / All |
+| Monitor | Backfills | `Backfills.dc.html` | Backfills with progress; new backfill with priority | All / Running / Ended |
+| Data | Assets | `Assets.dc.html` | Assets that need a look, or lineage of all 15 | Needs a look / Lineage |
+| Data | Asset detail | `AssetDetail.dc.html` | Build time chart, partition grid or checks | Build time / Partitions / Checks |
+| Data | Jobs | `Jobs.dc.html` | Data and operations jobs, with Snowflake cost | All / Data / Operations |
+| Data | Checks | `Checks.dc.html` | Checks; panel shows the SQL | All / Needs attention |
+| Operate | Schedules | `Schedules.dc.html` | Schedules (hold, skip next run, overlap policy), next 30 days, business calendars | Schedules / Next 30 days / Calendars |
+| Operate | Automation | `Automation.dc.html` | Sensors (with must-arrive-by), reconciler decisions | Sensors / Decisions |
+| Operate | Workers | `Workers.dc.html` | Task queue backlog, worker versions (ramp, roll back), shared limits | Task queues / Versions / Limits |
+| Operate | Internal jobs | `InternalJobs.dc.html` | Local-only jobs; panel shows the command and masked 1Password credentials | All / Due now |
+| Operate | Internal job detail | `InternalJobDetail.dc.html` | Snowflake key-pair rotation steps, credentials, history | Steps / Credentials / History |
+| Admin | Activity | `Activity.dc.html` | Every action with who, why and the Temporal filter used | All / Bulk actions |
+| Admin | Settings | `Settings.dc.html` | Connections (Temporal, Temporal UI, state database, Snowflake, 1Password) and which Temporal features the server supports | Connections / Temporal features |
+| Admin | Migration | `Migration.dc.html` | 4 waves, or the pipelines in one wave with switch-over steps | All / Wave 1 to 4 |
+| | Sidebar, Top bar | `SideNav.dc.html`, `TopBar.dc.html` | Shared desktop components; the top bar has a "Temporal UI" link | |
 
-Detail screens (asset, run, internal job) show one sample each. `canvas.json` holds the board layout: desktop screens in four rows, mobile screens in one row below. These are Claude design canvas files and need the Claude design runtime to render. The earlier, denser version of this design is in the git history (commit `5eb5708`).
+The top bar (and the mobile header) links to the standard Temporal UI, and side panels deep-link to the same run, schedule, task queue or worker deployment there. Actions that change something ask for a reason, which goes to the activity log. Features the Temporal server does not support yet are shown as off in Settings with the server setting they need. See "The local control app" in `docs/migration-plan.md` for the architecture and the research behind each screen.
+
+Detail screens (asset, run, internal job) show one sample each. `canvas.json` holds the board layout: desktop screens three to a row, mobile screens in one row below. These are Claude design canvas files and need the Claude design runtime to render. The earlier, denser version of this design is in the git history (commit `5eb5708`).
 View the live canvas here: [Temporal data framework UI mockup](https://claude.ai/artifact/HvMo74QQk8GpukmP74mYK3).
 
 ## Colours
