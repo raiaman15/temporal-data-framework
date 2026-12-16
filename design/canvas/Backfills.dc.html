@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Backfills</title>
 <script src="./support.js"></script>
 </head>
@@ -12,63 +13,157 @@
 <style>
 body{margin:0;background:#F5F6FA}
 a{color:#B80E59}a:hover{color:#8F0B45}
-
+.rs{min-height:100vh;min-height:100dvh}
+.r-side{display:flex}
+.r-mbar{display:none}
+.r-main{padding:28px 32px 56px;gap:24px}
+.r-h1{font-size:24px;line-height:32px}
+.r-act{width:auto}
+.r-tiles{gap:16px}
+.r-tile{padding:16px 18px}
+.r-tl{min-height:16px}
+.r-tlt{white-space:nowrap}
+.r-tv{font-size:24px}
+.r-tn{display:block}
+.r-ch{padding:16px 20px}
+.r-rp{padding:14px 20px}
+.r-rn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.r-meta{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.r-pseg{display:flex;overflow-x:auto}
+.r-lead{display:block}
+.r-cp{padding:20px}
+.r-bars{gap:4px}
+.r-cell{width:30px;height:30px}
+.r-lanes{grid-template-columns:repeat(3,minmax(0,1fr))}
+.r-ldir{flex-direction:column}
+.r-pw{width:min(460px,100%)}
+.r-seg{display:inline-flex;flex:none}
+.r-sb{min-height:36px;padding:0 14px}
+.r-pp{padding:20px 24px}
+.r-pf{padding:16px 24px}
+@media (max-width: 899px){
+.rs:not(.is-d) .r-side{display:none}
+.rs:not(.is-d) .r-top{display:none}
+.rs:not(.is-d) .r-mbar{display:flex}
+.rs:not(.is-d) .r-main{padding:24px 24px 48px}
+}
+@media (max-width: 640px){
+.rs:not(.is-d) .r-main{padding:16px 16px 40px;gap:16px}
+.rs:not(.is-d) .r-h1{font-size:20px;line-height:28px}
+.rs:not(.is-d) .r-act{width:100%}
+.rs:not(.is-d) .r-tiles{gap:8px}
+.rs:not(.is-d) .r-tile{padding:12px}
+.rs:not(.is-d) .r-tl{min-height:32px}
+.rs:not(.is-d) .r-tlt{white-space:normal}
+.rs:not(.is-d) .r-tv{font-size:18px}
+.rs:not(.is-d) .r-tn{display:none}
+.rs:not(.is-d) .r-ch{padding:14px 16px}
+.rs:not(.is-d) .r-rp{padding:12px 16px}
+.rs:not(.is-d) .r-rn{white-space:normal;overflow-wrap:anywhere}
+.rs:not(.is-d) .r-meta{font-size:13px;white-space:normal;overflow-wrap:anywhere}
+.rs:not(.is-d) .r-lead{display:none}
+.rs:not(.is-d) .r-pseg{overflow-x:visible}
+.rs:not(.is-d) .r-pseg .r-seg{flex-wrap:wrap}
+.rs:not(.is-d) .r-cp{padding:16px}
+.rs:not(.is-d) .r-bars{gap:2px}
+.rs:not(.is-d) .r-cell{width:24px;height:24px}
+.rs:not(.is-d) .r-lanes{grid-template-columns:minmax(0,1fr)}
+.rs:not(.is-d) .r-ldir{flex-direction:row}
+.rs:not(.is-d) .r-pw{width:100%}
+.rs:not(.is-d) .r-seg{display:flex;flex:1 1 auto;min-width:0}
+.rs:not(.is-d) .r-sb{flex:1 1 auto;min-height:40px;padding:0 10px}
+.rs:not(.is-d) .r-pp{padding:16px}
+.rs:not(.is-d) .r-pf{padding:12px 16px}
+}
+@media (max-width: 360px){
+.rs:not(.is-d) .r-tile{padding:10px}
+.rs:not(.is-d) .r-tv{font-size:16px}
+.rs:not(.is-d) .r-main{padding:12px 12px 32px}
+}
+.rs.is-m .r-side{display:none}
+.rs.is-m .r-top{display:none}
+.rs.is-m .r-mbar{display:flex}
+.rs.is-m .r-main{padding:24px 24px 48px}
+.rs.is-m .r-main{padding:16px 16px 40px;gap:16px}
+.rs.is-m .r-h1{font-size:20px;line-height:28px}
+.rs.is-m .r-act{width:100%}
+.rs.is-m .r-tiles{gap:8px}
+.rs.is-m .r-tile{padding:12px}
+.rs.is-m .r-tl{min-height:32px}
+.rs.is-m .r-tlt{white-space:normal}
+.rs.is-m .r-tv{font-size:18px}
+.rs.is-m .r-tn{display:none}
+.rs.is-m .r-ch{padding:14px 16px}
+.rs.is-m .r-rp{padding:12px 16px}
+.rs.is-m .r-rn{white-space:normal;overflow-wrap:anywhere}
+.rs.is-m .r-meta{font-size:13px;white-space:normal;overflow-wrap:anywhere}
+.rs.is-m .r-lead{display:none}
+.rs.is-m .r-pseg{overflow-x:visible}
+.rs.is-m .r-pseg .r-seg{flex-wrap:wrap}
+.rs.is-m .r-cp{padding:16px}
+.rs.is-m .r-bars{gap:2px}
+.rs.is-m .r-cell{width:24px;height:24px}
+.rs.is-m .r-lanes{grid-template-columns:minmax(0,1fr)}
+.rs.is-m .r-ldir{flex-direction:row}
+.rs.is-m .r-pw{width:100%}
+.rs.is-m .r-seg{display:flex;flex:1 1 auto;min-width:0}
+.rs.is-m .r-sb{flex:1 1 auto;min-height:40px;padding:0 10px}
+.rs.is-m .r-pp{padding:16px}
+.rs.is-m .r-pf{padding:12px 16px}
+.rs.is-m .r-main{padding:16px 16px 40px}
+.rs button:focus-visible,.rs a:focus-visible{outline:2px solid #E1126E;outline-offset:2px}
 </style>
 </helmet>
-<div style="position: relative; display: flex; min-height: 100vh; background: #F5F6FA; font-family: Inter, system-ui, sans-serif; color: #141938">
-  <sc-if value="{{ L.desk }}" hint-placeholder-val="{{ true }}">
-    <div style="flex: 0 0 232px; align-self: stretch; display: flex; flex-direction: column">
-      <dc-import name="SideNav" active="backfills" hint-size="232px,100%"></dc-import>
-    </div>
-  </sc-if>
+<div class="rs {{ L.mode }}" style="position: relative; display: flex; background: #F5F6FA; font-family: Inter, system-ui, sans-serif; color: #141938">
+  <div class="r-side" style="flex: 0 0 232px; align-self: stretch; flex-direction: column">
+    <dc-import name="SideNav" active="backfills" hint-size="232px,100%"></dc-import>
+  </div>
   <div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column">
-    <sc-if value="{{ L.desk }}" hint-placeholder-val="{{ true }}">
+    <div class="r-top">
       <dc-import name="TopBar" hint-size="100%,64px"></dc-import>
-    </sc-if>
-    <sc-if value="{{ L.mob }}" hint-placeholder-val="{{ false }}">
-      <header style="position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 6px; height: 56px; padding: 0 6px; background: #141938; color: #FFFFFF">
+    </div>
+    <header class="r-mbar" style="position: sticky; top: 0; z-index: 10; align-items: center; gap: 6px; height: 56px; padding: 0 6px; background: #141938; color: #FFFFFF">
         <button type="button" aria-label="Open menu" aria-expanded="{{ nav.exp }}" onClick="{{ nav.show }}" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: none; border-radius: 8px; background: transparent; color: #FFFFFF; cursor: pointer; flex: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
         <a href="{{ nl.Main }}" style="display: flex; align-items: center; gap: 10px; min-width: 0; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 600"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" style="flex: none"><rect width="32" height="32" rx="9" fill="#E1126E"></rect><path d="M10 11h6.5a3 3 0 0 1 0 6h-1a3 3 0 0 0 0 6H22" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"></path><circle cx="10" cy="11" r="2.4" fill="#FFFFFF"></circle><circle cx="22" cy="23" r="2.4" fill="#FFFFFF"></circle></svg><span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">[Framework name]</span></a>
         <button type="button" aria-label="Search" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: none; border-radius: 8px; background: transparent; color: #FFFFFF; cursor: pointer; flex: none; margin-left: auto"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></button>
         <button type="button" aria-label="Notifications, 3 new" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: none; border-radius: 8px; background: transparent; color: #FFFFFF; cursor: pointer; flex: none; position: relative"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg><span style="position: absolute; top: 11px; right: 12px; width: 8px; height: 8px; border-radius: 50%; background: #E1126E; border: 2px solid #141938"></span></button>
-      </header>
-    </sc-if>
-    <main style="width: 100%; max-width: 1160px; margin: 0 auto; box-sizing: border-box; padding: {{ L.pad }}; display: flex; flex-direction: column; gap: {{ L.gap }}">
+    </header>
+    <main style="width: 100%; max-width: 1160px; margin: 0 auto; box-sizing: border-box; display: flex; flex-direction: column" class="r-main">
       <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 16px">
         <div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
           <sc-if value="{{ h.hasCrumb }}" hint-placeholder-val="{{ false }}">
             <a href="{{ h.crumbHref }}" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; min-height: 28px; font-size: 13px; font-weight: 500; text-decoration: none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M15 6l-6 6 6 6"></path></svg>{{ h.crumb }}</a>
           </sc-if>
-          <h1 style="margin: 0; font-size: {{ L.h1 }}; line-height: {{ L.h1lh }}; font-weight: 600; letter-spacing: -0.01em; overflow-wrap: anywhere">{{ h.title }}</h1>
+          <h1 class="r-h1" style="margin: 0; font-weight: 600; letter-spacing: -0.01em; overflow-wrap: anywhere">{{ h.title }}</h1>
           <p style="margin: 0; font-size: 14px; line-height: 20px; color: #5F6485">{{ h.sub }}</p>
         </div>
         <sc-if value="{{ h.hasAction }}" hint-placeholder-val="{{ false }}">
-          <button type="button" onClick="{{ h.act }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border: none; border-radius: 8px; background: #E1126E; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; justify-content: center; width: {{ L.actW }}">{{ h.action }}</button>
+          <button type="button" class="r-act" onClick="{{ h.act }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border: none; border-radius: 8px; background: #E1126E; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; justify-content: center">{{ h.action }}</button>
         </sc-if>
       </div>
 
-      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: {{ L.tg }}">
+      <div class="r-tiles" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr))">
         <sc-for list="{{ tiles }}" as="t" hint-placeholder-count="3">
-          <div style="background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; box-shadow: 0 1px 2px rgba(20, 25, 56, 0.04); min-width: 0; padding: {{ L.tp }}; display: flex; flex-direction: column; gap: 4px">
-            <span style="display: flex; align-items: center; gap: 6px; min-width: 0; min-height: {{ L.lh }}; font-size: 12px; line-height: 16px; font-weight: 500; color: #5F6485"><span style="width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex: none; background: {{ t.td }}"></span><span style="overflow: hidden; text-overflow: ellipsis; white-space: {{ L.lw }}">{{ t.label }}</span></span>
-            <span style="font-size: {{ L.tv }}; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap">{{ t.value }}</span>
-            <span style="display: {{ L.noteDisp }}; font-size: 12px; color: #5F6485; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ t.note }}</span>
+          <div class="r-tile" style="background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; box-shadow: 0 1px 2px rgba(20, 25, 56, 0.04); min-width: 0; display: flex; flex-direction: column; gap: 4px">
+            <span class="r-tl" style="display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 12px; line-height: 16px; font-weight: 500; color: #5F6485"><span style="width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex: none; background: {{ t.td }}"></span><span class="r-tlt" style="overflow: hidden; text-overflow: ellipsis">{{ t.label }}</span></span>
+            <span class="r-tv" style="line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; overflow-wrap: anywhere">{{ t.value }}</span>
+            <span class="r-tn" style="font-size: 12px; color: #5F6485; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ t.note }}</span>
           </div>
         </sc-for>
       </div>
 
       <sc-if value="{{ hasSeg }}" hint-placeholder-val="{{ true }}">
         <div style="display: flex; max-width: 100%; overflow-x: auto">
-          <div role="group" style="display: inline-flex; flex: none; padding: 3px; gap: 2px; background: #E9EBF2; border-radius: 10px">
+          <div role="group" class="r-seg" style="padding: 3px; gap: 2px; background: #E9EBF2; border-radius: 10px">
             <sc-for list="{{ segs }}" as="o" hint-placeholder-count="3">
-              <button type="button" onClick="{{ o.pick }}" aria-pressed="{{ o.pressed }}" style="min-height: 36px; padding: 0 14px; border: none; border-radius: 8px; background: {{ o.bg }}; color: {{ o.c }}; box-shadow: {{ o.sh }}; font: inherit; font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer">{{ o.label }}</button>
+              <button type="button" onClick="{{ o.pick }}" aria-pressed="{{ o.pressed }}" class="r-sb" style="border: none; border-radius: 8px; background: {{ o.bg }}; color: {{ o.c }}; box-shadow: {{ o.sh }}; font: inherit; font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer">{{ o.label }}</button>
             </sc-for>
           </div>
         </div>
       </sc-if>
 
       <section aria-labelledby="card-h" style="background: #FFFFFF; border: 1px solid #E3E5EE; border-radius: 12px; box-shadow: 0 1px 2px rgba(20, 25, 56, 0.04); overflow: hidden; display: flex; flex-direction: column; min-width: 0">
-        <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; padding: {{ L.ch }}; border-bottom: 1px solid #E3E5EE">
+        <div class="r-ch" style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; border-bottom: 1px solid #E3E5EE">
           <h2 id="card-h" style="margin: 0; font-size: 15px; line-height: 22px; font-weight: 600">{{ card.title }}</h2>
           <span style="font-size: 13px; color: #5F6485">{{ card.note }}</span>
         </div>
@@ -76,16 +171,16 @@ a{color:#B80E59}a:hover{color:#8F0B45}
           <ul style="margin: 0; padding: 0; list-style: none">
             <sc-for list="{{ card.rows }}" as="r" hint-placeholder-count="6">
               <li style="border-top: 1px solid {{ r.bt }}">
-                <button type="button" onClick="{{ r.open }}" onMouseEnter="{{ r.enter }}" onMouseLeave="{{ r.leave }}" style="width: 100%; display: flex; align-items: center; gap: 12px; padding: {{ L.rp }}; border: none; background: {{ r.bg }}; font: inherit; color: inherit; text-align: left; cursor: pointer">
+                <button type="button" onClick="{{ r.open }}" onMouseEnter="{{ r.enter }}" onMouseLeave="{{ r.leave }}" class="r-rp" style="width: 100%; display: flex; align-items: center; gap: 12px; border: none; background: {{ r.bg }}; font: inherit; color: inherit; text-align: left; cursor: pointer">
                   <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
-                    <span style="font-size: 14px; line-height: 20px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ r.name }}</span>
-                    <span style="font-size: 12px; line-height: 17px; color: #5F6485; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ r.meta }}</span>
+                    <span class="r-rn" style="font-size: 14px; line-height: 20px; font-weight: 600">{{ r.name }}</span>
+                    <span class="r-meta" style="line-height: 17px; color: #5F6485">{{ r.meta }}</span>
                     <sc-if value="{{ r.hasBar }}" hint-placeholder-val="{{ false }}">
                       <span style="position: relative; display: block; height: 6px; margin-top: 4px; border-radius: 999px; background: #EEF0F5; overflow: hidden"><span style="position: absolute; top: 0; bottom: 0; left: {{ r.bo }}%; width: {{ r.bw }}%; border-radius: 999px; background: {{ r.bc }}"></span></span>
                     </sc-if>
                   </span>
                   <sc-if value="{{ r.showLead }}" hint-placeholder-val="{{ false }}">
-                    <span style="flex: none; width: 88px; text-align: right; font-size: 13px; color: #4A4F6E; font-variant-numeric: tabular-nums">{{ r.lead }}</span>
+                    <span class="r-lead" style="flex: none; width: 88px; text-align: right; font-size: 13px; color: #4A4F6E; font-variant-numeric: tabular-nums">{{ r.lead }}</span>
                   </sc-if>
                   <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; border-radius: 999px; padding: 3px 10px; white-space: nowrap; color: {{ r.tc }}; background: {{ r.tb }}"><span style="width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex: none; background: {{ r.td }}"></span>{{ r.status }}</span>
                   <span style="flex: none; color: #8E93B5; display: flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M9 6l6 6-6 6"></path></svg></span>
@@ -98,8 +193,8 @@ a{color:#B80E59}a:hover{color:#8F0B45}
           </sc-if>
         </sc-if>
         <sc-if value="{{ card.isChart }}" hint-placeholder-val="{{ false }}">
-          <div style="padding: {{ L.cp }}; display: flex; flex-direction: column; gap: 10px">
-            <div style="display: flex; align-items: flex-end; gap: {{ L.bg }}; height: 200px; border-bottom: 1px solid #D5D8E5">
+          <div class="r-cp" style="display: flex; flex-direction: column; gap: 10px">
+            <div class="r-bars" style="display: flex; align-items: flex-end; height: 200px; border-bottom: 1px solid #D5D8E5">
               <sc-for list="{{ chart.bars }}" as="b" hint-placeholder-count="24">
                 <button type="button" aria-label="{{ b.aria }}" aria-pressed="{{ b.on }}" onClick="{{ b.pick }}" onMouseEnter="{{ b.pick }}" onFocus="{{ b.pick }}" style="flex: 1 1 0; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding: 0; border: none; background: transparent; cursor: pointer">
                   <span style="display: flex; flex-direction: column; width: 100%; height: {{ b.h }}%; border-radius: 3px 3px 0 0; overflow: hidden; background: {{ b.fill }}"><span style="display: block; height: {{ b.fh }}%; background: #E5483B"></span></span>
@@ -107,16 +202,20 @@ a{color:#B80E59}a:hover{color:#8F0B45}
               </sc-for>
             </div>
             <div style="display: flex; justify-content: space-between; font-size: 12px; color: #5F6485"><span>{{ chart.a0 }}</span><span>{{ chart.a1 }}</span><span>{{ chart.a2 }}</span></div>
-            <p aria-live="polite" style="margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 10px 12px; border-radius: 10px; background: #F5F6FA; font-size: 13px; line-height: 19px">
+            <div style="display: flex; align-items: center; gap: 8px">
+            <p aria-live="polite" style="margin: 0; flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 10px 12px; border-radius: 10px; background: #F5F6FA; font-size: 13px; line-height: 19px">
             <span style="width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex: none; width: 8px; height: 8px; background: {{ chart.rdot }}"></span><span style="font-weight: 600">{{ chart.rt }}</span><span style="color: #4A4F6E">{{ chart.rv }}</span>
           </p>
+            <button type="button" aria-label="Previous" onClick="{{ chart.prev }}" style="width: 40px; height: 40px; flex: none; display: flex; align-items: center; justify-content: center; border: 1px solid #E3E5EE; border-radius: 8px; background: #FFFFFF; color: #141938; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M15 6l-6 6 6 6"></path></svg></button>
+            <button type="button" aria-label="Next" onClick="{{ chart.next }}" style="width: 40px; height: 40px; flex: none; display: flex; align-items: center; justify-content: center; border: 1px solid #E3E5EE; border-radius: 8px; background: #FFFFFF; color: #141938; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M9 6l6 6-6 6"></path></svg></button>
+          </div>
           </div>
         </sc-if>
         <sc-if value="{{ card.isGrid }}" hint-placeholder-val="{{ false }}">
-          <div style="padding: {{ L.cp }}; display: flex; flex-direction: column; gap: 14px">
+          <div class="r-cp" style="display: flex; flex-direction: column; gap: 14px">
             <div style="display: flex; flex-wrap: wrap; gap: 4px">
               <sc-for list="{{ grid.cells }}" as="g" hint-placeholder-count="90">
-                <button type="button" aria-label="{{ g.aria }}" aria-pressed="{{ g.on }}" onClick="{{ g.pick }}" onMouseEnter="{{ g.pick }}" onFocus="{{ g.pick }}" style="width: {{ L.cell }}; height: {{ L.cell }}; padding: 0; border: none; border-radius: 4px; background: {{ g.fill }}; box-shadow: {{ g.ring }}; cursor: pointer"></button>
+                <button type="button" aria-label="{{ g.aria }}" aria-pressed="{{ g.on }}" onClick="{{ g.pick }}" onMouseEnter="{{ g.pick }}" onFocus="{{ g.pick }}" class="r-cell" style="padding: 0; border: none; border-radius: 4px; background: {{ g.fill }}; box-shadow: {{ g.ring }}; cursor: pointer"></button>
               </sc-for>
             </div>
             <div style="display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: #4A4F6E">
@@ -124,18 +223,22 @@ a{color:#B80E59}a:hover{color:#8F0B45}
                 <span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: {{ lg.c }}"></span>{{ lg.label }}</span>
               </sc-for>
             </div>
-            <p aria-live="polite" style="margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 10px 12px; border-radius: 10px; background: #F5F6FA; font-size: 13px; line-height: 19px">
+            <div style="display: flex; align-items: center; gap: 8px">
+            <p aria-live="polite" style="margin: 0; flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 10px 12px; border-radius: 10px; background: #F5F6FA; font-size: 13px; line-height: 19px">
             <span style="width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex: none; width: 8px; height: 8px; background: {{ grid.rdot }}"></span><span style="font-weight: 600">{{ grid.rt }}</span><span style="color: #4A4F6E">{{ grid.rv }}</span>
           </p>
+            <button type="button" aria-label="Previous" onClick="{{ grid.prev }}" style="width: 40px; height: 40px; flex: none; display: flex; align-items: center; justify-content: center; border: 1px solid #E3E5EE; border-radius: 8px; background: #FFFFFF; color: #141938; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M15 6l-6 6 6 6"></path></svg></button>
+            <button type="button" aria-label="Next" onClick="{{ grid.next }}" style="width: 40px; height: 40px; flex: none; display: flex; align-items: center; justify-content: center; border: 1px solid #E3E5EE; border-radius: 8px; background: #FFFFFF; color: #141938; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M9 6l6 6-6 6"></path></svg></button>
+          </div>
           </div>
         </sc-if>
         <sc-if value="{{ card.isLanes }}" hint-placeholder-val="{{ false }}">
-          <div style="padding: {{ L.cp }}; display: flex; flex-direction: column; gap: 16px">
-            <div style="display: grid; grid-template-columns: {{ L.lanes }}; gap: 16px 24px">
+          <div class="r-cp" style="display: flex; flex-direction: column; gap: 16px">
+            <div class="r-lanes" style="display: grid; gap: 16px 24px">
               <sc-for list="{{ lanes.cols }}" as="col" hint-placeholder-count="3">
                 <div style="min-width: 0; display: flex; flex-direction: column; gap: 8px">
                   <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5F6485">{{ col.label }}</span>
-                  <div style="display: flex; flex-direction: {{ L.laneDir }}; flex-wrap: wrap; gap: 6px">
+                  <div class="r-ldir" style="display: flex; flex-wrap: wrap; gap: 6px">
                     <sc-for list="{{ col.nodes }}" as="nd" hint-placeholder-count="6">
                       <button type="button" aria-pressed="{{ nd.on }}" onClick="{{ nd.pick }}" onMouseEnter="{{ nd.pick }}" onFocus="{{ nd.pick }}" style="max-width: 100%; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; box-sizing: border-box; padding: 0 12px; border: 1px solid {{ nd.bd }}; border-radius: 8px; background: {{ nd.bg }}; font: inherit; font-size: 13px; font-weight: 500; color: #141938; text-align: left; cursor: pointer"><span style="width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex: none; background: {{ nd.td }}"></span><span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ nd.name }}</span></button>
                     </sc-for>
@@ -143,7 +246,7 @@ a{color:#B80E59}a:hover{color:#8F0B45}
                 </div>
               </sc-for>
             </div>
-            <p aria-live="polite" style="margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 10px 12px; border-radius: 10px; background: #F5F6FA; font-size: 13px; line-height: 19px">
+            <p aria-live="polite" style="margin: 0; flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 10px 12px; border-radius: 10px; background: #F5F6FA; font-size: 13px; line-height: 19px">
             <span style="width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex: none; width: 8px; height: 8px; background: {{ lanes.rdot }}"></span><span style="font-weight: 600">{{ lanes.rt }}</span><span style="color: #4A4F6E">{{ lanes.rv }}</span>
           </p>
             <sc-if value="{{ lanes.hasLink }}" hint-placeholder-val="{{ false }}">
@@ -156,7 +259,7 @@ a{color:#B80E59}a:hover{color:#8F0B45}
   </div>
 
   <sc-if value="{{ nav.open }}" hint-placeholder-val="{{ false }}">
-    <div style="position: absolute; inset: 0; z-index: 40">
+    <div style="position: fixed; inset: 0; z-index: 40">
       <button type="button" aria-label="Close menu" onClick="{{ nav.hide }}" style="position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: none; background: rgba(20, 25, 56, 0.4); cursor: pointer"></button>
       <nav aria-label="Main" style="position: absolute; top: 0; left: 0; bottom: 0; width: min(300px, 85%); box-sizing: border-box; overflow-y: auto; padding: 6px 12px 20px; background: #141938; color: #C9CCE0; display: flex; flex-direction: column; gap: 18px">
         <div style="display: flex; align-items: center; gap: 10px; min-height: 52px; padding-left: 6px; color: #FFFFFF; font-size: 15px; font-weight: 600"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" style="flex: none"><rect width="32" height="32" rx="9" fill="#E1126E"></rect><path d="M10 11h6.5a3 3 0 0 1 0 6h-1a3 3 0 0 0 0 6H22" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"></path><circle cx="10" cy="11" r="2.4" fill="#FFFFFF"></circle><circle cx="22" cy="23" r="2.4" fill="#FFFFFF"></circle></svg><span style="flex: 1">[Framework name]</span><button type="button" aria-label="Close menu" onClick="{{ nav.hide }}" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: none; border-radius: 8px; background: transparent; color: #FFFFFF; cursor: pointer; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
@@ -180,17 +283,17 @@ a{color:#B80E59}a:hover{color:#8F0B45}
   </sc-if>
 
   <sc-if value="{{ p.open }}" hint-placeholder-val="{{ false }}">
-    <div style="position: absolute; inset: 0; z-index: 30">
+    <div style="position: fixed; inset: 0; z-index: 30">
       <button type="button" aria-label="Close panel" onClick="{{ p.close }}" style="position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: none; background: rgba(20, 25, 56, 0.32); cursor: pointer"></button>
-      <aside role="dialog" aria-modal="true" aria-labelledby="pn-h" style="position: absolute; top: 0; right: 0; bottom: 0; width: {{ L.pw }}; box-sizing: border-box; background: #FFFFFF; box-shadow: -12px 0 32px rgba(20, 25, 56, 0.18); display: flex; flex-direction: column">
-        <div style="display: flex; align-items: flex-start; gap: 12px; padding: {{ L.pp }}; border-bottom: 1px solid #E3E5EE">
+      <aside role="dialog" aria-modal="true" aria-labelledby="pn-h" class="r-pw" style="position: absolute; top: 0; right: 0; bottom: 0; box-sizing: border-box; background: #FFFFFF; box-shadow: -12px 0 32px rgba(20, 25, 56, 0.18); display: flex; flex-direction: column">
+        <div class="r-pp" style="display: flex; align-items: flex-start; gap: 12px; border-bottom: 1px solid #E3E5EE">
           <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
             <h2 id="pn-h" style="margin: 0; font-size: 18px; line-height: 26px; font-weight: 600; overflow-wrap: anywhere">{{ p.title }}</h2>
             <span style="font-size: 13px; line-height: 19px; color: #5F6485">{{ p.sub }}</span>
           </div>
           <button type="button" aria-label="Close" onClick="{{ p.close }}" style="width: 44px; height: 44px; flex: none; display: flex; align-items: center; justify-content: center; border: none; border-radius: 8px; background: #F5F6FA; color: #141938; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
         </div>
-        <div style="flex: 1; overflow-y: auto; padding: {{ L.pp }}; display: flex; flex-direction: column; gap: 20px">
+        <div class="r-pp" style="flex: 1; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 20px">
           <sc-if value="{{ p.hasStatus }}" hint-placeholder-val="{{ true }}"><span style="align-self: flex-start"><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; border-radius: 999px; padding: 3px 10px; white-space: nowrap; color: {{ p.tc }}; background: {{ p.tb }}"><span style="width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex: none; background: {{ p.td }}"></span>{{ p.status }}</span></span></sc-if>
           <sc-if value="{{ p.hasNote }}" hint-placeholder-val="{{ true }}"><p style="margin: 0; padding: 12px 14px; border-radius: 10px; background: {{ p.nb }}; color: {{ p.nc }}; font-size: 13px; line-height: 20px">{{ p.note }}</p></sc-if>
           <sc-if value="{{ p.hasFacts }}" hint-placeholder-val="{{ true }}">
@@ -204,9 +307,9 @@ a{color:#B80E59}a:hover{color:#8F0B45}
             <sc-for list="{{ p.segs }}" as="sg" hint-placeholder-count="2">
               <fieldset style="margin: 0; padding: 0; border: none; min-width: 0">
                 <legend style="padding: 0 0 8px; font-size: 13px; font-weight: 600">{{ sg.legend }}</legend>
-                <div style="display: flex; overflow-x: auto"><div role="group" style="display: inline-flex; flex: none; padding: 3px; gap: 2px; background: #E9EBF2; border-radius: 10px">
+                <div class="r-pseg"><div role="group" class="r-seg" style="padding: 3px; gap: 2px; background: #E9EBF2; border-radius: 10px">
             <sc-for list="{{ sg.opts }}" as="po" hint-placeholder-count="3">
-              <button type="button" onClick="{{ po.pick }}" aria-pressed="{{ po.pressed }}" style="min-height: 36px; padding: 0 14px; border: none; border-radius: 8px; background: {{ po.bg }}; color: {{ po.c }}; box-shadow: {{ po.sh }}; font: inherit; font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer">{{ po.label }}</button>
+              <button type="button" onClick="{{ po.pick }}" aria-pressed="{{ po.pressed }}" class="r-sb" style="border: none; border-radius: 8px; background: {{ po.bg }}; color: {{ po.c }}; box-shadow: {{ po.sh }}; font: inherit; font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer">{{ po.label }}</button>
             </sc-for>
           </div></div>
               </fieldset>
@@ -240,7 +343,7 @@ a{color:#B80E59}a:hover{color:#8F0B45}
             </div>
           </sc-if>
         </div>
-        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: {{ L.pf }}; border-top: 1px solid #E3E5EE">
+        <div class="r-pf" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; border-top: 1px solid #E3E5EE">
           <sc-if value="{{ p.hasLink }}" hint-placeholder-val="{{ true }}"><a href="{{ p.href }}" style="margin-right: auto; display: inline-flex; align-items: center; min-height: 40px; font-size: 14px; font-weight: 600">{{ p.linkLabel }}</a></sc-if>
           <span style="margin-left: auto; display: flex; flex-wrap: wrap; gap: 10px">
             <button type="button" onClick="{{ p.close }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 1px solid #D5D8E5; border-radius: 8px; background: #FFFFFF; color: #141938; font: inherit; font-size: 14px; font-weight: 500; text-decoration: none; cursor: pointer">{{ p.closeLabel }}</button>
@@ -252,7 +355,7 @@ a{color:#B80E59}a:hover{color:#8F0B45}
   </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"layout": {"editor": "enum", "options": ["desktop", "mobile"], "default": "desktop"}, "$preview": {"width": 1440, "height": 900}}'>
+<script type="text/x-dc" data-dc-script data-props='{"layout": {"editor": "enum", "options": ["auto", "desktop", "mobile"], "default": "auto"}, "$preview": {"width": 1440, "height": 900}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -316,7 +419,7 @@ class Component extends DCLogic {
   row(r, i) {
     return {
       name: r.name, meta: r.meta, ...this.st(r.k), status: r.status,
-      showLead: !!r.lead && !this.m, lead: r.lead || '',
+      showLead: !!r.lead, lead: r.lead || '',
       hasBar: r.bw != null, bo: r.bo || 0, bw: r.bw || 0, bc: r.bc || '#3D4785',
       bt: i === 0 ? 'transparent' : '#EEF0F5',
       bg: this.state.hov === i ? '#F7F8FB' : '#FFFFFF',
@@ -334,7 +437,9 @@ class Component extends DCLogic {
         pick: () => this.setState({ sel: i }) };
     });
     const [rt, rv, k] = C.read(sel);
-    return { bars, a0: C.axis[0], a1: C.axis[1], a2: C.axis[2], rt, rv, rdot: this.st(k).td };
+    const n = C.vals.length;
+    return { bars, a0: C.axis[0], a1: C.axis[1], a2: C.axis[2], rt, rv, rdot: this.st(k).td,
+      prev: () => this.setState({ sel: Math.max(0, sel - 1) }), next: () => this.setState({ sel: Math.min(n - 1, sel + 1) }) };
   }
   grid(G) {
     const F = { ok: '#14A06F', run: '#3B6BF0', fail: '#E5483B', idle: '#D5D8E5' };
@@ -346,7 +451,8 @@ class Component extends DCLogic {
         ring: sel === i ? '0 0 0 2px #FFFFFF, 0 0 0 4px #141938' : 'none', pick: () => this.setState({ sel: i }) });
     }
     const [rt, rv, k] = G.read(sel);
-    return { cells, legend: G.legend.map(([label, kk]) => ({ label, c: F[kk] })), rt, rv, rdot: this.st(k).td };
+    return { cells, legend: G.legend.map(([label, kk]) => ({ label, c: F[kk] })), rt, rv, rdot: this.st(k).td,
+      prev: () => this.setState({ sel: Math.max(0, sel - 1) }), next: () => this.setState({ sel: Math.min(G.n - 1, sel + 1) }) };
   }
   lanes(N) {
     const sel = this.state.sel ?? N.def;
@@ -395,12 +501,7 @@ class Component extends DCLogic {
     this.m = this.props.layout === 'mobile';
     const m = this.m;
     const D = this.data();
-    const L = { desk: !m, mob: m, pad: m ? '16px 16px 40px' : '28px 32px 56px', gap: m ? '16px' : '24px',
-      h1: m ? '20px' : '24px', h1lh: m ? '28px' : '32px', actW: m ? '100%' : 'auto',
-      tg: m ? '8px' : '16px', tp: m ? '12px' : '16px 18px', tv: m ? '18px' : '24px', lw: m ? 'normal' : 'nowrap', lh: m ? '32px' : '16px', noteDisp: m ? 'none' : 'block',
-      ch: m ? '14px 16px' : '16px 20px', rp: m ? '12px 16px' : '14px 20px', cp: m ? '16px' : '20px', bg: m ? '2px' : '4px',
-      cell: m ? '24px' : '30px', lanes: m ? 'minmax(0, 1fr)' : 'repeat(3, minmax(0, 1fr))', laneDir: m ? 'row' : 'column',
-      pw: m ? '100%' : 'min(460px, 100%)', pp: m ? '16px' : '20px 24px', pf: m ? '12px 16px' : '16px 24px' };
+    const L = { mode: m ? 'is-m' : this.props.layout === 'desktop' ? 'is-d' : '' };
     const nl = {};
     for (const f of ["Main", "Assets", "AssetDetail", "Jobs", "Runs", "RunDetail", "Backfills", "Checks", "Automation", "Migration", "InternalJobs", "InternalJobDetail"]) nl[f] = this.href(f);
     const no = this.state.navOpen;
@@ -417,8 +518,9 @@ class Component extends DCLogic {
     const shown = cut ? all.slice(0, lim) : all;
     const card = { title: c.title, note: c.note, isRows: c.kind === 'rows', isChart: c.kind === 'chart', isGrid: c.kind === 'grid', isLanes: c.kind === 'lanes',
       rows: shown.map((r, i) => this.row(r, i)), hasMore: cut, moreLabel: 'Show all ' + all.length, more: () => this.setState({ all: true }) };
-    const chart = c.kind === 'chart' ? this.chart(c.chart) : { bars: [], a0: '', a1: '', a2: '', rt: '', rv: '', rdot: '' };
-    const grid = c.kind === 'grid' ? this.grid(c.grid) : { cells: [], legend: [], rt: '', rv: '', rdot: '' };
+    const nop = () => {};
+    const chart = c.kind === 'chart' ? this.chart(c.chart) : { bars: [], a0: '', a1: '', a2: '', rt: '', rv: '', rdot: '', prev: nop, next: nop };
+    const grid = c.kind === 'grid' ? this.grid(c.grid) : { cells: [], legend: [], rt: '', rv: '', rdot: '', prev: nop, next: nop };
     const lanes = c.kind === 'lanes' ? this.lanes(c.lanes) : { cols: [], rt: '', rv: '', rdot: '', hasLink: false, href: '#', linkLabel: '' };
     const pk = this.state.pk;
     let P = null;
