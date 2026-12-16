@@ -4,27 +4,41 @@ UI designs for the framework's data UI, made in Claude design. All data is sampl
 
 ## Current design: `canvas/`
 
-A clean, professional look based on the company's public brand colours: navy sidebar, magenta for primary actions, Inter and JetBrains Mono fonts. It uses our own logo mark and name; no the company logo is used.
+A clean, professional look based on the company's public brand colours: navy sidebar, magenta for primary actions, Inter and JetBrains Mono fonts. It uses our own logo mark and name; no the company logo is used. Credentials are always shown masked; the design holds no real secrets.
 
-Top-level pages stay lean. Credentials are always shown masked; the design holds no real secrets. Details open on click (side panels, detail pages, tabs) or on hover (tooltips on charts, graph nodes, statuses and waves).
+### One layout on every screen ("less is more")
 
-| Screen | File | Lean page shows | Click or hover shows |
+Every screen uses the same five parts, so all screens have about the same amount on them:
+
+1. Header: optional back link, title, one line of context, at most one main button.
+2. Three stat tiles.
+3. One switch (filter or view), when the screen needs one.
+4. One card holding one thing: a list of up to 6 rows ("Show all" for the rest), a chart, a partition grid or a lineage view.
+5. A side panel that opens from any row or from the main button, with the details and actions.
+
+Tables are replaced by list rows, and floating tooltips by a fixed line under the chart, grid or lineage that updates on hover, focus or tap. So everything works with touch.
+
+### Mobile
+
+Every screen has a mobile version (`Mobile<Screen>.dc.html`, 390 wide). It is the same screen with the `layout` prop set to `mobile`: a navy top bar with a menu button that opens the navigation, tighter spacing, the lineage view stacked, and side panels taking the full screen. In the coded UI this becomes one responsive page using CSS breakpoints, not separate pages.
+
+| Screen | File | Card shows | Switch |
 |---|---|---|---|
-| Overview | `Main.dc.html` | 4 KPI tiles, items that need attention, runs chart | Tile and bar tooltips, last 24 hours or 7 days |
-| Assets | `Assets.dc.html` | Lineage graph or list, group filter | Node tooltip; click opens asset detail |
-| Jobs | `Jobs.dc.html` | Data and operations jobs with trigger and last run | Hover shows the assets a job builds; side panel with runs, queue and owner |
-| Asset detail | `AssetDetail.dc.html` | 3 stats and a run-time chart | Tabs for partitions and checks, bar and partition hover |
-| Runs | `Runs.dc.html` | Run list with status filter | Status tooltip; click opens run detail |
-| Run detail | `RunDetail.dc.html` | Step timeline with retries | Step tooltips, errors or all events |
-| Backfills | `Backfills.dc.html` | Backfill list with progress | Side panel with partitions, or a new-backfill form |
-| Checks | `Checks.dc.html` | Check list with result filter | Result tooltip; side panel with SQL and sample rows |
-| Automation | `Automation.dc.html` | Reconciler status, schedule switches | Cron tooltip, sensors and decision log tabs |
-| Internal jobs | `InternalJobs.dc.html` | Local-only jobs, local runner and 1Password status | Hover lists the credentials; Run opens a panel with the command and masked credentials |
-| Internal job detail | `InternalJobDetail.dc.html` | Snowflake key-pair rotation: key age, next due | Steps with the command on hover, 1Password references, run history tab |
-| Migration | `Migration.dc.html` | Overall progress and 4 wave cards | Wave tooltip and filter; side panel with switch-over steps |
-| Sidebar, Top bar | `SideNav.dc.html`, `TopBar.dc.html` | Shared components | |
+| Overview | `Main.dc.html` | Items that need attention, or runs per hour | Needs attention / Runs today |
+| Assets | `Assets.dc.html` | Assets that need a look, or lineage of all 15 | Needs a look / Lineage |
+| Asset detail | `AssetDetail.dc.html` | Build time chart, partition grid or checks | Build time / Partitions / Checks |
+| Jobs | `Jobs.dc.html` | Data and operations jobs | All / Data / Operations |
+| Runs | `Runs.dc.html` | Latest, failed or running runs | Latest / Failed / Running |
+| Run detail | `RunDetail.dc.html` | Steps with a time bar, or events | Steps / Events |
+| Backfills | `Backfills.dc.html` | Backfills with progress; button opens a new-backfill form | All / Running / Ended |
+| Checks | `Checks.dc.html` | Checks; panel shows the SQL | All / Needs attention |
+| Automation | `Automation.dc.html` | Schedules (on/off in the panel), sensors, reconciler decisions | Schedules / Sensors / Decisions |
+| Migration | `Migration.dc.html` | 4 waves, or the pipelines in one wave with switch-over steps | All waves / Wave 1 to 4 |
+| Internal jobs | `InternalJobs.dc.html` | Local-only jobs; panel shows the command and masked 1Password credentials | All / Due now |
+| Internal job detail | `InternalJobDetail.dc.html` | Snowflake key-pair rotation steps, credentials, history | Steps / Credentials / History |
+| Sidebar, Top bar | `SideNav.dc.html`, `TopBar.dc.html` | Shared desktop components | |
 
-`canvas.json` holds the board layout. These are Claude design canvas files and need the Claude design runtime to render.
+Detail screens (asset, run, internal job) show one sample each. `canvas.json` holds the board layout: desktop screens in four rows, mobile screens in one row below. These are Claude design canvas files and need the Claude design runtime to render. The earlier, denser version of this design is in the git history (commit `5eb5708`).
 View the live canvas here: [Temporal data framework UI mockup](https://claude.ai/artifact/HvMo74QQk8GpukmP74mYK3).
 
 ## Colours
