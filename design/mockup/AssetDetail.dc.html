@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Asset detail</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F7F9}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+.nav a{color:#374151;text-decoration:none}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;font-size:13px}
+.t th,.t td{text-align:left;padding:10px 12px;border-bottom:1px solid #E5E7EB;vertical-align:top}
+.t thead th{font-size:12px;font-weight:600;color:#4B5563;background:#F9FAFB}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:none}
+</style>
+</helmet>
+<div style="min-height: 1080px; font-family: Inter, system-ui, sans-serif; color: #111827; background: #F6F7F9">
+  <header style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; padding: 12px 24px; background: #FFFFFF; border-bottom: 1px solid #E5E7EB">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2" aria-hidden="true"><circle cx="6" cy="6" r="3"></circle><circle cx="18" cy="12" r="3"></circle><circle cx="6" cy="18" r="3"></circle><path d="M9 6c4 0 5 6 6 6M9 18c4 0 5-6 6-6"></path></svg>
+      <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 17px">[Framework name]</span>
+      <span style="font-size: 12px; color: #4B5563; border: 1px solid #D1D5DB; border-radius: 999px; padding: 2px 8px">on Temporal</span>
+    </div>
+    <nav class="nav" aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 4px; font-size: 14px; font-weight: 500">
+      <a href="Main.dc.html" style="padding: 8px 12px; border-radius: 6px; background: #EFF6FF; color: #1D4ED8">Assets</a>
+      <a href="AssetDetail.dc.html" style="padding: 8px 12px; border-radius: 6px">Runs</a>
+      <a href="Backfill.dc.html" style="padding: 8px 12px; border-radius: 6px">Backfills</a>
+      <a href="Main.dc.html" style="padding: 8px 12px; border-radius: 6px">Automation</a>
+      <a href="Main.dc.html" style="padding: 8px 12px; border-radius: 6px">Checks</a>
+    </nav>
+    <div style="flex: 1 1 auto"></div>
+    <span style="font-size: 12px; color: #92400E; background: #FEF3C7; border-radius: 4px; padding: 3px 8px">Sample data</span>
+  </header>
+
+  <main style="max-width: 1320px; margin: 0 auto; padding: 20px 24px; display: flex; flex-direction: column; gap: 16px">
+    <div style="font-size: 13px; color: #4B5563"><a href="Main.dc.html">Assets</a> / dbt · clean / clean_support_tickets</div>
+
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px">
+      <div style="flex: 1 1 420px; min-width: 0">
+        <h1 style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 24px; font-weight: 500">clean_support_tickets</h1>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; font-size: 12px">
+          <span style="padding: 3px 8px; border-radius: 4px; background: #F3F4F6">dbt clean model</span>
+          <span style="padding: 3px 8px; border-radius: 4px; background: #F3F4F6">Daily partitions</span>
+          <span style="padding: 3px 8px; border-radius: 4px; background: #F3F4F6">Snowflake · CLEAN.SUPPORT_TICKETS</span>
+          <span style="padding: 3px 8px; border-radius: 4px; background: #F3F4F6">Owner: [team]</span>
+          <span style="padding: 3px 8px; border-radius: 4px; background: #FEF2F2; color: #B91C1C; font-weight: 600">Blocking check failed</span>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <a href="AssetDetail.dc.html" style="display: inline-flex; align-items: center; height: 40px; padding: 0 14px; border: 1px solid #D1D5DB; border-radius: 6px; background: #FFFFFF; color: #111827; font-size: 14px; text-decoration: none">Open in Temporal</a>
+        <a href="AssetDetail.dc.html" style="display: inline-flex; align-items: center; height: 40px; padding: 0 14px; border: 1px solid #D1D5DB; border-radius: 6px; background: #FFFFFF; color: #111827; font-size: 14px; text-decoration: none">Open in OpenMetadata</a>
+        <a href="Backfill.dc.html" style="display: inline-flex; align-items: center; height: 40px; padding: 0 14px; border: 1px solid #D1D5DB; border-radius: 6px; background: #FFFFFF; color: #111827; font-size: 14px; text-decoration: none">Backfill</a>
+        <a href="AssetDetail.dc.html" style="display: inline-flex; align-items: center; height: 40px; padding: 0 14px; border-radius: 6px; background: #1D4ED8; color: #FFFFFF; font-size: 14px; font-weight: 500; text-decoration: none">Re-run Dec 16</a>
+      </div>
+    </div>
+
+    <nav aria-label="Asset sections" style="display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid #E5E7EB; font-size: 14px">
+      <a href="AssetDetail.dc.html" style="padding: 10px 12px; color: #1D4ED8; border-bottom: 2px solid #1D4ED8; text-decoration: none; font-weight: 600">Overview</a>
+      <a href="AssetDetail.dc.html" style="padding: 10px 12px; color: #374151; text-decoration: none">Partitions</a>
+      <a href="AssetDetail.dc.html" style="padding: 10px 12px; color: #374151; text-decoration: none">Checks</a>
+      <a href="AssetDetail.dc.html" style="padding: 10px 12px; color: #374151; text-decoration: none">Runs</a>
+      <a href="AssetDetail.dc.html" style="padding: 10px 12px; color: #374151; text-decoration: none">Lineage</a>
+      <a href="AssetDetail.dc.html" style="padding: 10px 12px; color: #374151; text-decoration: none">Definition</a>
+    </nav>
+
+    <section aria-label="Partitions" style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; padding: 16px">
+      <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; margin-bottom: 12px">
+        <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 600">Partitions, last 30 days</h2>
+        <span style="font-size: 13px; color: #4B5563">27 materialized · 1 failed · 1 missing · 1 running</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(30, minmax(0, 1fr)); gap: 4px">
+        <sc-for list="{{parts}}" as="p" hint-placeholder-count="30">
+          <div title="{{p.label}}" style="height: 36px; border-radius: 4px; background: {{p.bg}}; border: 1px solid {{p.line}}"></div>
+        </sc-for>
+      </div>
+      <div style="display: flex; justify-content: space-between; margin-top: 6px; font-size: 12px; color: #4B5563"><span>Nov 17</span><span>Dec 16</span></div>
+      <div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 10px; font-size: 12px; color: #374151">
+        <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #0F766E"></span>Materialized</span>
+        <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #B91C1C"></span>Failed</span>
+        <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #FFFFFF; border: 1px dashed #6B7280"></span>Missing</span>
+        <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #93C5FD"></span>Running</span>
+      </div>
+    </section>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+      <section aria-label="Checks" style="flex: 3 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; overflow-x: auto">
+        <h2 style="margin: 0; padding: 14px 16px; font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 600">Checks on Dec 16</h2>
+        <table class="t">
+          <thead><tr><th scope="col" style="width: 34%">Check</th><th scope="col" style="width: 16%">Blocking</th><th scope="col" style="width: 20%">Result</th><th scope="col" style="width: 30%">Detail</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" style="font-family: 'JetBrains Mono', monospace; font-weight: 500">not_null_ticket_id</th><td>Yes</td><td style="color: #B91C1C; font-weight: 600">Failed</td><td>12 rows with no ticket_id</td></tr>
+            <tr><th scope="row" style="font-family: 'JetBrains Mono', monospace; font-weight: 500">unique_ticket_id</th><td>Yes</td><td style="color: #0F766E; font-weight: 600">Passed</td><td><br></td></tr>
+            <tr><th scope="row" style="font-family: 'JetBrains Mono', monospace; font-weight: 500">row_count_vs_source</th><td>No</td><td style="color: #0F766E; font-weight: 600">Passed</td><td>Within 1% of src_support_tickets</td></tr>
+            <tr><th scope="row" style="font-family: 'JetBrains Mono', monospace; font-weight: 500">freshness_24h</th><td>No</td><td style="color: #0F766E; font-weight: 600">Passed</td><td>Loaded 08:12</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section aria-label="Neighbours" style="flex: 1 1 280px; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; font-size: 13px">
+        <h2 style="margin: 0 0 4px; font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 600">Upstream and downstream</h2>
+        <div style="color: #4B5563">Upstream</div>
+        <a href="Main.dc.html" style="font-family: 'JetBrains Mono', monospace">src_support_tickets</a>
+        <div style="color: #4B5563; margin-top: 6px">Downstream (held by this failure)</div>
+        <a href="Main.dc.html" style="font-family: 'JetBrains Mono', monospace">sem_customer_360</a>
+      </section>
+    </div>
+
+    <section aria-label="Recent runs" style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; overflow-x: auto">
+      <h2 style="margin: 0; padding: 14px 16px; font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 600">Recent runs</h2>
+      <table class="t" style="min-width: 900px">
+        <thead><tr><th scope="col" style="width: 30%">Temporal workflow ID</th><th scope="col" style="width: 11%">Partition</th><th scope="col" style="width: 11%">Status</th><th scope="col" style="width: 10%">Started</th><th scope="col" style="width: 10%">Duration</th><th scope="col" style="width: 10%">Rows</th><th scope="col" style="width: 18%">Snowflake query tag</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" style="font-family: 'JetBrains Mono', monospace; font-weight: 400"><a href="AssetDetail.dc.html">asset/clean_support_tickets/2026-12-16</a></th><td>Dec 16</td><td style="color: #B91C1C; font-weight: 600">Failed</td><td>08:14</td><td>3m 10s</td><td>48,210</td><td style="font-family: 'JetBrains Mono', monospace">wf:clean_support…</td></tr>
+          <tr><th scope="row" style="font-family: 'JetBrains Mono', monospace; font-weight: 400"><a href="AssetDetail.dc.html">asset/clean_support_tickets/2026-12-15</a></th><td>Dec 15</td><td style="color: #0F766E; font-weight: 600">Success</td><td>08:11</td><td>2m 54s</td><td>47,905</td><td style="font-family: 'JetBrains Mono', monospace">wf:clean_support…</td></tr>
+          <tr><th scope="row" style="font-family: 'JetBrains Mono', monospace; font-weight: 400"><a href="AssetDetail.dc.html">backfill/bf-0412/2026-12-10</a></th><td>Dec 10</td><td style="color: #1D4ED8; font-weight: 600">Running</td><td>09:02</td><td>1m 20s</td><td><br></td><td style="font-family: 'JetBrains Mono', monospace">wf:backfill…</td></tr>
+          <tr><th scope="row" style="font-family: 'JetBrains Mono', monospace; font-weight: 400"><a href="AssetDetail.dc.html">asset/clean_support_tickets/2026-12-14</a></th><td>Dec 14</td><td style="color: #0F766E; font-weight: 600">Success</td><td>08:09</td><td>2m 47s</td><td>46,880</td><td style="font-family: 'JetBrains Mono', monospace">wf:clean_support…</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+renderVals() {
+const start = new Date(Date.UTC(2026, 10, 17));
+const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const parts = [];
+for (let i = 0; i < 30; i++) {
+const d = new Date(start.getTime() + i * 86400000);
+const day = d.getUTCDate();
+const label = months[d.getUTCMonth()] + ' ' + day;
+let state = 'Materialized', bg = '#0F766E', line = '#0F766E';
+if (i === 29) { state = 'Failed'; bg = '#B91C1C'; line = '#B91C1C'; }
+else if (i === 23) { state = 'Running'; bg = '#93C5FD'; line = '#1D4ED8'; }
+else if (i === 9) { state = 'Missing'; bg = '#FFFFFF'; line = '#6B7280'; }
+parts.push({ label: label + ': ' + state, bg: bg, line: line });
+}
+return { parts: parts };
+}
+}
+</script>
+</body>
+</html>

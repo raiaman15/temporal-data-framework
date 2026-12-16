@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Asset graph</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F7F9}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+.nav a{color:#374151;text-decoration:none}
+.nav a:hover{color:#111827}
+</style>
+</helmet>
+<div style="min-height: 980px; font-family: Inter, system-ui, sans-serif; color: #111827; background: #F6F7F9">
+  <header style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; padding: 12px 24px; background: #FFFFFF; border-bottom: 1px solid #E5E7EB">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2" aria-hidden="true"><circle cx="6" cy="6" r="3"></circle><circle cx="18" cy="12" r="3"></circle><circle cx="6" cy="18" r="3"></circle><path d="M9 6c4 0 5 6 6 6M9 18c4 0 5-6 6-6"></path></svg>
+      <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 17px">[Framework name]</span>
+      <span style="font-size: 12px; color: #4B5563; border: 1px solid #D1D5DB; border-radius: 999px; padding: 2px 8px">on Temporal</span>
+    </div>
+    <nav class="nav" aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 4px; font-size: 14px; font-weight: 500">
+      <a href="Main.dc.html" style="padding: 8px 12px; border-radius: 6px; background: #EFF6FF; color: #1D4ED8">Assets</a>
+      <a href="AssetDetail.dc.html" style="padding: 8px 12px; border-radius: 6px">Runs</a>
+      <a href="Backfill.dc.html" style="padding: 8px 12px; border-radius: 6px">Backfills</a>
+      <a href="Main.dc.html" style="padding: 8px 12px; border-radius: 6px">Automation</a>
+      <a href="Main.dc.html" style="padding: 8px 12px; border-radius: 6px">Checks</a>
+    </nav>
+    <div style="flex: 1 1 auto"></div>
+    <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #4B5563">
+      <span>Search assets</span>
+      <input type="search" placeholder="Asset key or tag" style="width: 220px; height: 36px; padding: 0 12px; border: 1px solid #D1D5DB; border-radius: 6px; font: inherit">
+    </label>
+    <span style="font-size: 12px; color: #92400E; background: #FEF3C7; border-radius: 4px; padding: 3px 8px">Sample data</span>
+  </header>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 0">
+    <aside style="flex: 1 1 220px; max-width: 260px; padding: 20px 16px; background: #FFFFFF; border-right: 1px solid #E5E7EB; box-sizing: border-box">
+      <div style="font-size: 12px; font-weight: 600; color: #4B5563; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px">Asset groups</div>
+      <div style="display: flex; flex-direction: column; gap: 2px; font-size: 14px">
+        <a href="Main.dc.html" style="display: flex; justify-content: space-between; padding: 8px 10px; border-radius: 6px; background: #F3F4F6; color: #111827; text-decoration: none"><span>All assets</span><span style="color: #4B5563">13</span></a>
+        <a href="Main.dc.html" style="display: flex; justify-content: space-between; padding: 8px 10px; border-radius: 6px; color: #111827; text-decoration: none"><span>Sources · ingest-api</span><span style="color: #4B5563">2</span></a>
+        <a href="Main.dc.html" style="display: flex; justify-content: space-between; padding: 8px 10px; border-radius: 6px; color: #111827; text-decoration: none"><span>Sources · ingest-db</span><span style="color: #4B5563">2</span></a>
+        <a href="Main.dc.html" style="display: flex; justify-content: space-between; padding: 8px 10px; border-radius: 6px; color: #111827; text-decoration: none"><span>Sources · ingest-files</span><span style="color: #4B5563">1</span></a>
+        <a href="Main.dc.html" style="display: flex; justify-content: space-between; padding: 8px 10px; border-radius: 6px; color: #111827; text-decoration: none"><span>dbt · clean</span><span style="color: #4B5563">5</span></a>
+        <a href="Main.dc.html" style="display: flex; justify-content: space-between; padding: 8px 10px; border-radius: 6px; color: #111827; text-decoration: none"><span>dbt · semantic</span><span style="color: #4B5563">3</span></a>
+      </div>
+      <div style="font-size: 12px; font-weight: 600; color: #4B5563; text-transform: uppercase; letter-spacing: 0.04em; margin: 24px 0 8px">Health</div>
+      <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px">
+        <div style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #0F766E"></span>Fresh<span style="margin-left: auto; color: #4B5563">10</span></div>
+        <div style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #1D4ED8"></span>Running<span style="margin-left: auto; color: #4B5563">1</span></div>
+        <div style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #C2410C"></span>Waiting on parent<span style="margin-left: auto; color: #4B5563">1</span></div>
+        <div style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #B91C1C"></span>Check failed<span style="margin-left: auto; color: #4B5563">1</span></div>
+      </div>
+    </aside>
+
+    <main style="flex: 999 1 560px; min-width: 0; padding: 20px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px">
+        <div>
+          <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 600">Asset graph</h1>
+          <p style="margin: 4px 0 0; font-size: 14px; color: #4B5563">Sources load Snowflake, clean models follow each load, semantic models run eagerly when a parent updates.</p>
+        </div>
+        <div style="flex: 1 1 auto"></div>
+        <a href="Backfill.dc.html" style="display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border: 1px solid #D1D5DB; border-radius: 6px; background: #FFFFFF; color: #111827; font-size: 14px; font-weight: 500; text-decoration: none">Backfill selected</a>
+        <a href="AssetDetail.dc.html" style="display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 6px; background: #1D4ED8; color: #FFFFFF; font-size: 14px; font-weight: 500; text-decoration: none">Materialize selected</a>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+        <section aria-label="Lineage" style="flex: 999 1 640px; min-width: 0; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; overflow-x: auto">
+          <div style="display: flex; gap: 0; padding: 12px 24px 0; font-size: 12px; font-weight: 600; color: #4B5563; text-transform: uppercase; letter-spacing: 0.04em; width: 980px; box-sizing: border-box">
+            <span style="width: 336px">Sources</span><span style="width: 336px">dbt clean</span><span>dbt semantic</span>
+          </div>
+          <div style="position: relative; width: 980px; height: 560px">
+            <svg width="980" height="560" viewBox="0 0 980 560" fill="none" stroke="#9CA3AF" stroke-width="1.5" aria-hidden="true" style="position: absolute; inset: 0">
+              <path d="M284 64H360M284 168H360M284 272H360M284 376H360M284 480H360"></path>
+              <path d="M620 64C658 64 658 116 696 116M620 64C658 64 658 272 696 272M620 64C658 64 658 428 696 428"></path>
+              <path d="M620 168C658 168 658 116 696 116M620 168C658 168 658 272 696 272"></path>
+              <path d="M620 272H696M620 272C658 272 658 428 696 428"></path>
+              <path d="M620 376C658 376 658 116 696 116" stroke="#B91C1C" stroke-dasharray="4 4"></path>
+              <path d="M620 480C658 480 658 428 696 428"></path>
+            </svg>
+
+            <a href="AssetDetail.dc.html" style="position: absolute; left: 24px; top: 24px; width: 260px; height: 80px; box-sizing: border-box; padding: 10px 12px; background: #FFFFFF; border: 1px solid #D1D5DB; border-left-width: 1px; border-radius: 8px; color: #111827; text-decoration: none; display: flex; flex-direction: column; gap: 6px">
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500">src_crm_accounts</span>
+              <span style="display: flex; gap: 8px; font-size: 12px; color: #4B5563"><span style="color: #0F766E; font-weight: 600">● Fresh</span>ingest-api · 08:05</span>
+            </a>
+            <a href="AssetDetail.dc.html" style="position: absolute; left: 24px; top: 128px; width: 260px; height: 80px; box-sizing: border-box; padding: 10px 12px; background: #FFFFFF; border: 1px solid #D1D5DB; border-radius: 8px; color: #111827; text-decoration: none; display: flex; flex-direction: column; gap: 6px">
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500">src_billing_invoices</span>
+              <span style="display: flex; gap: 8px; font-size: 12px; color: #4B5563"><span style="color: #0F766E; font-weight: 600">● Fresh</span>ingest-db · 07:40</span>
+            </a>
+            <a href="AssetDetail.dc.html" style="position: absolute; left: 24px; top: 232px; width: 260px; height: 80px; box-sizing: border-box; padding: 10px 12px; background: #EFF6FF; border: 1px solid #1D4ED8; border-radius: 8px; color: #111827; text-decoration: none; display: flex; flex-direction: column; gap: 6px">
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500">src_product_events</span>
+              <span style="display: flex; gap: 8px; font-size: 12px; color: #4B5563"><span style="color: #1D4ED8; font-weight: 600">● Running</span>ingest-files · 62%</span>
+            </a>
+            <a href="AssetDetail.dc.html" style="position: absolute; left: 24px; top: 336px; width: 260px; height: 80px; box-sizing: border-box; padding: 10px 12px; background: #FFFFFF; border: 1px solid #D1D5DB; border-radius: 8px; color: #111827; text-decoration: none; display: flex; flex-direction: column; gap: 6px">
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500">src_support_tickets</span>
+              <span style="display: flex; gap: 8px; font-size: 12px; color: #4B5563"><span style="color: #0F766E; font-weight: 600">● Fresh</span>ingest-api · 08:12</span>
+            </a>
+            <a href="AssetDetail.dc.html" style="position: absolute; left: 24px; top: 440px; width: 260px; height: 80px; box-sizing: border-box; padding: 10px 12px; background: #FFFFFF; border: 1px solid #D1D5DB; border-radius: 8px; color: #111827; text-decoration: none; display: flex; flex-direction: column; gap: 6px">
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500">src_marketing_leads</span>
+              <span style="display: flex; gap: 8px; font-size: 12px; color: #4B5563"><span style="color: #0F766E; font-weight: 600">● Fresh</span>ingest-db · 06:30</span>
+            </a>
+
+            <a href="AssetDetail.dc.html" style="position: absolute; left: 360px; top: 24px; width: 260px; height: 80px; box-sizing: border-box; padding: 10px 12px; background: #FFFFFF; border: 1px solid #D1D5DB; border-radius: 8px; color: #111827; text-decoration: none; display: flex; flex-direction: column; gap: 6px">
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500">clean_crm_accounts</span>
+              <span style="display: flex; gap: 8px; font-size: 12px; color: #4B5563"><span style="color: #0F766E; font-weight: 600">● Fresh</span>4/4 checks</span>
+            </a>
+            <a href="AssetDetail.dc.html" style="position: absolute; left: 360px; top: 128px; width: 260px; height: 80px; box-sizing: border-box; padding: 10px 12px; background: #FFFFFF; border: 1px solid #D1D5DB; border-radius: 8px; color: #111827; text-decoration: none; display: flex; flex-direction: column; gap: 6px">
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500">clean_billing_invoices</span>
+              <span style="display: flex; gap: 8px; font-size: 12px; color: #4B5563"><span style="color: #0F766E; font-weight: 600">● Fresh</span>6/6 checks</span>
+            </a>
+            <a href="AssetDetail.dc.html" style="position: absolute; left: 360px; top: 232px; width: 260px; height: 80px; box-sizing: border-box; padding: 10px 12px; background: #FFFFFF; border: 1px solid #D1D5DB; border-radius: 8px; color: #111827; text-decoration: none; display: flex; flex-direction: column; gap: 6px">
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500">clean_product_events</span>
+              <span style="display: flex; gap: 8px; font-size: 12px; color: #4B5563"><span style="color: #0F766E; font-weight: 600">● Fresh</span>3/3 checks · yesterday</span>
+            </a>
+            <a href="AssetDetail.dc.html" style="position: absolute; left: 360px; top: 336px; width: 260px; height: 80px; box-sizing: border-box; padding: 10px 12px; background: #FEF2F2; border: 1px solid #B91C1C; border-radius: 8px; color: #111827; text-decoration: none; display: flex; flex-direction: column; gap: 6px">
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500">clean_support_tickets</span>
+              <span style="display: flex; gap: 8px; font-size: 12px; color: #4B5563"><span style="color: #B91C1C; font-weight: 600">● Check failed</span>not_null ticket_id</span>
+            </a>
+            <a href="AssetDetail.dc.html" style="position: absolute; left: 360px; top: 440px; width: 260px; height: 80px; box-sizing: border-box; padding: 10px 12px; background: #FFFFFF; border: 1px solid #D1D5DB; border-radius: 8px; color: #111827; text-decoration: none; display: flex; flex-direction: column; gap: 6px">
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500">clean_marketing_leads</span>
+              <span style="display: flex; gap: 8px; font-size: 12px; color: #4B5563"><span style="color: #0F766E; font-weight: 600">● Fresh</span>2/2 checks</span>
+            </a>
+
+            <a href="AssetDetail.dc.html" style="position: absolute; left: 696px; top: 76px; width: 260px; height: 80px; box-sizing: border-box; padding: 10px 12px; background: #FFF7ED; border: 1px solid #C2410C; border-radius: 8px; color: #111827; text-decoration: none; display: flex; flex-direction: column; gap: 6px">
+              <span style="display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500">sem_customer_360<span style="font-family: Inter, sans-serif; font-size: 11px; color: #4B5563; border: 1px solid #D1D5DB; border-radius: 4px; padding: 0 5px">eager</span></span>
+              <span style="display: flex; gap: 8px; font-size: 12px; color: #4B5563"><span style="color: #C2410C; font-weight: 600">● Waiting</span>parent check failed</span>
+            </a>
+            <a href="AssetDetail.dc.html" style="position: absolute; left: 696px; top: 232px; width: 260px; height: 80px; box-sizing: border-box; padding: 10px 12px; background: #FFFFFF; border: 1px solid #D1D5DB; border-radius: 8px; color: #111827; text-decoration: none; display: flex; flex-direction: column; gap: 6px">
+              <span style="display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500">sem_revenue_daily<span style="font-family: Inter, sans-serif; font-size: 11px; color: #4B5563; border: 1px solid #D1D5DB; border-radius: 4px; padding: 0 5px">eager</span></span>
+              <span style="display: flex; gap: 8px; font-size: 12px; color: #4B5563"><span style="color: #0F766E; font-weight: 600">● Fresh</span>queued after events load</span>
+            </a>
+            <a href="AssetDetail.dc.html" style="position: absolute; left: 696px; top: 388px; width: 260px; height: 80px; box-sizing: border-box; padding: 10px 12px; background: #FFFFFF; border: 1px solid #D1D5DB; border-radius: 8px; color: #111827; text-decoration: none; display: flex; flex-direction: column; gap: 6px">
+              <span style="display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500">sem_pipeline_funnel<span style="font-family: Inter, sans-serif; font-size: 11px; color: #4B5563; border: 1px solid #D1D5DB; border-radius: 4px; padding: 0 5px">eager</span></span>
+              <span style="display: flex; gap: 8px; font-size: 12px; color: #4B5563"><span style="color: #0F766E; font-weight: 600">● Fresh</span>queued after events load</span>
+            </a>
+          </div>
+        </section>
+
+        <aside aria-label="Automation" style="flex: 1 1 300px; max-width: 380px; display: flex; flex-direction: column; gap: 16px">
+          <div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; padding: 16px">
+            <h2 style="margin: 0 0 4px; font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 600">Eager automation</h2>
+            <p style="margin: 0 0 12px; font-size: 13px; color: #4B5563">A model runs when any parent updates, no parent is missing and none is running.</p>
+            <div style="display: flex; flex-direction: column; gap: 10px; font-size: 13px">
+              <div style="padding: 10px; border: 1px solid #E5E7EB; border-radius: 8px">
+                <div style="font-family: 'JetBrains Mono', monospace; font-weight: 500">sem_revenue_daily</div>
+                <div style="color: #4B5563; margin-top: 2px">Waits for src_product_events to finish, then runs once with clean_billing_invoices.</div>
+              </div>
+              <div style="padding: 10px; border: 1px solid #FECACA; border-radius: 8px; background: #FEF2F2">
+                <div style="font-family: 'JetBrains Mono', monospace; font-weight: 500">sem_customer_360</div>
+                <div style="color: #4B5563; margin-top: 2px">Held: clean_support_tickets failed a blocking check.</div>
+              </div>
+            </div>
+            <p style="margin: 12px 0 0; font-size: 12px; color: #4B5563">Batching window 2 min · Reconciler workflow healthy</p>
+          </div>
+          <div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px; font-size: 13px">
+            <h2 style="margin: 0 0 4px; font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 600">Elsewhere</h2>
+            <a href="AssetDetail.dc.html">Workflow history in Temporal UI</a>
+            <a href="AssetDetail.dc.html">Lineage and owners in OpenMetadata</a>
+            <a href="AssetDetail.dc.html">Queue and SLA dashboards in Grafana</a>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":980}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
