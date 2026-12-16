@@ -22,6 +22,15 @@ Tables are replaced by list rows, and floating tooltips by a fixed line under th
 
 Every screen has a mobile version (`Mobile<Screen>.dc.html`, 390 wide). It is the same screen with the `layout` prop set to `mobile`: a navy top bar with a menu button that opens the navigation, tighter spacing, the lineage view stacked, and side panels taking the full screen. In the coded UI this becomes one responsive page using CSS breakpoints, not separate pages.
 
+The screens are responsive by CSS, so the `auto` layout already adapts to the window width:
+
+- **900px and up (laptop, primary):** sidebar navigation, full layout. Tuned for MacBook Air and Pro widths (1440 and 1512).
+- **Below 900px:** the sidebar becomes a navy top bar with a menu button and a navigation sheet.
+- **640px and below (phones):** one column, 16px page padding, tiles in a row of three with smaller numbers, switches stretch to full width and wrap instead of scrolling, row names and details wrap instead of being cut off, side panels take the full screen, charts and the partition grid get Previous and Next buttons (40px) to step through bars.
+- **360px and below:** tighter padding for small phones.
+
+Tested on Dec 16 in Chrome at 375, 390, 1440 and 1512 wide: no sideways scroll and nothing past the right edge on any of the 12 screens. Before and after pictures are in `screenshots/`.
+
 | Screen | File | Card shows | Switch |
 |---|---|---|---|
 | Overview | `Main.dc.html` | Items that need attention, or runs per hour | Needs attention / Runs today |
