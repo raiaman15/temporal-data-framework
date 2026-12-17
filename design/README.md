@@ -8,7 +8,7 @@ Follows the Framework Design System from Claude design (tokens copied into the c
 
 ### Round 4: built for 100+ jobs
 
-13 screens (down from 22), with search, filters, paging and bulk changes on every list, and only Temporal-native controls. See `ui-cleanup-plan.md` for what was merged or removed and why.
+14 screens (down from 22), with search, filters, paging and bulk changes on every list, and only Temporal-native controls. See `ui-cleanup-plan.md` for what was merged or removed and why.
 
 ### One layout on every screen ("less is more")
 
@@ -54,8 +54,8 @@ Tested on Dec 16 in Chrome at 375, 390, 1440 and 1512 wide: no sideways scroll a
 | Operate | Automation | `Automation.dc.html` | Sensors (with must-arrive-by), reconciler decisions | Sensors / Decisions |
 | Operate | Workers | `Workers.dc.html` | Task queue backlog, worker versions (ramp, roll back), shared limits | Task queues / Versions / Limits |
 | Operate | Smoke tests | `SmokeTests.dc.html` | Post-deploy smoke test: every active job runs once in dev with a deadline; the new worker version ramps only when they pass | Latest run / Failed / Deploys |
-| Operate | Internal jobs | `InternalJobs.dc.html` | Local-only jobs; panel shows the command and masked 1Password credentials | All / Due now |
-| Operate | Internal job detail | `InternalJobDetail.dc.html` | Snowflake key-pair rotation steps, credentials, history | Steps / Credentials / History |
+| Operate | Utilities | `Utilities.dc.html` | Local-only tools, each with its own screen; list of all credentials | Utilities / Credentials |
+| Operate | Credential rotation | `CredentialRotation.dc.html` | Generic rotation into 1Password and AWS Secrets Manager DEV/PROD; 16 value types (see credential-rotation.md) | Rotate / History |
 | Operate | Credentials | `Credentials.dc.html` | Every Snowflake key pair with age against the 90-day policy; Rotate runs the 5-step rotation on this machine, old-key removal off by default | All / Due soon / History |
 | Operate | Alerts | `Alerts.dc.html` | Alert routes (event, jobs, destination, grouping, quiet hours), alerts sent, channels (Slack, PagerDuty, Jira) | Routes / Sent / Channels |
 | Admin | Activity | `Activity.dc.html` | Every action with who, why and the Temporal filter used | All / Bulk actions |

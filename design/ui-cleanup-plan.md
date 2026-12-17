@@ -24,7 +24,7 @@ Round 4 of the design. The goal is a standard UI with fewer screens and tabs, wh
 | Data | Quality | Need a look, All checks, Schema changes | Tests, freshness, volume and contracts in one list |
 | Data | Governance | Retention, Personal data | Retention rules with dry run; personal data review |
 | Operate | Workers | Task queues, Deployments, Limits | Deployments include smoke test results and the version ramp |
-| Operate | Internal jobs | Jobs, Snowflake keys | Local jobs, including Snowflake key rotation |
+| Operate | Utilities (renamed 17 Dec) | Utilities, Credentials | Local tools with their own screens; Credential rotation is the first |
 | Admin | Activity | none | Audit log with search and filters |
 | Admin | Settings | Connections, Data layers, Alert channels | Temporal, Snowflake, OpenMetadata, 1Password; RAW, CLEAN, SEMANTIC naming; Slack, PagerDuty, Jira |
 

@@ -20,7 +20,8 @@
   "Checks.dc.html",
   "Governance.dc.html",
   "Workers.dc.html",
-  "InternalJobs.dc.html",
+  "Utilities.dc.html",
+  "CredentialRotation.dc.html",
   "Activity.dc.html",
   "Settings.dc.html",
   "MobileMain.dc.html",
@@ -31,13 +32,13 @@
   "intro": {
    "x": 0,
    "y": -300,
-   "text": "Data UI for Temporal: 13 compact desktop screens for 100+ jobs. Lists have search, filters, paging and bulk changes; only Temporal-native controls. Framework Design System, sample pipelines Salesforce, Clari, CXSMAPI and more flowing RAW \u2192 CLEAN \u2192 SEMANTIC",
+   "text": "Data UI for Temporal: 14 compact desktop screens for 100+ jobs. Lists have search, filters, paging and bulk changes; only Temporal-native controls. Framework Design System, sample pipelines Salesforce, Clari, CXSMAPI and more flowing RAW \u2192 CLEAN \u2192 SEMANTIC",
    "kind": "title1",
    "maxW": 8000
   },
   "mobile": {
    "x": 0,
-   "y": 6480,
+   "y": 7080,
    "text": "Phones: every page shows \"Open on a laptop\" below 900 pixels wide",
    "kind": "title1",
    "maxW": 12000
@@ -134,12 +135,21 @@
    "expand": "fill",
    "is_interactive": true
   },
-  "InternalJobs.dc.html": {
+  "Utilities.dc.html": {
    "x": 1520,
    "y": 3840,
    "w": 1440,
    "h": 940,
-   "title": "Internal jobs",
+   "title": "Utilities",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "CredentialRotation.dc.html": {
+   "x": 1520,
+   "y": 5120,
+   "w": 1440,
+   "h": 1700,
+   "title": "Credential rotation",
    "expand": "fill",
    "is_interactive": true
   },
@@ -163,7 +173,7 @@
   },
   "MobileMain.dc.html": {
    "x": 0,
-   "y": 6600,
+   "y": 7200,
    "w": 390,
    "h": 844,
    "title": "Phone, any page",
@@ -172,7 +182,7 @@
   },
   "SideNav.dc.html": {
    "x": 600,
-   "y": 6600,
+   "y": 7200,
    "w": 232,
    "h": 980,
    "title": "Sidebar (component)",
@@ -181,7 +191,7 @@
   },
   "TopBar.dc.html": {
    "x": 912,
-   "y": 6600,
+   "y": 7200,
    "w": 1208,
    "h": 64,
    "title": "Top bar (component)",
