@@ -425,7 +425,7 @@ class Component extends DCLogic {
       toggles.push({ key: 'sl_' + j.name, def: j.sl, label: 'Slack on failure', on: 'Posts to #data-alerts when a run fails and when it recovers.', off: 'No Slack message.' },
         { key: 'pd_' + j.name, def: j.pd, label: 'PagerDuty on failure', on: 'Pages data-oncall. Resolves when the next run succeeds.', off: 'Does not page anyone.' });
       const sched = j.trigger.startsWith('Schedule');
-      return { name: j.name, k: j.k, status: j.status, tip: label[j.kind] + ' job · task queue ' + j.queue + ' · tier ' + j.tier + ' · owner data-platform', cells: [j.trigger.replace(/^Schedule: /, '').replace(/^Sensor: /, 'Sensor: '), s ? 'RAW.' + s.schema : j.kind === 'dbt' ? 'SEMANTIC' : '–', j.last, [String(j.cr), 'right']], routes,
+      return { name: j.name, k: j.k, status: j.status, tip: label[j.kind] + ' job · trigger: ' + j.trigger.replace(/^Schedule: /, '') + ' · writes to ' + (s ? 'RAW.' + s.schema : j.kind === 'dbt' ? 'SEMANTIC' : 'nothing') + ' · task queue ' + j.queue + ' · tier ' + j.tier + ' · owner data-platform', cells: [j.last, [String(j.cr), 'right']], routes,
         p: { title: j.name, sub: label[j.kind] + ' job · task queue ' + j.queue, k: j.k, status: j.status, tone: j.k === 'fail' ? 'fail' : j.k === 'warn' || j.paused ? 'warn' : 'info', note: j.note,
           facts: [['Trigger', j.trigger.replace(/^\w+: /, '')], ['Writes', writes], ['If still running', 'Skip the new run'], ['Retries', '3 tries, backoff 30 s to 5 min'],
             ['Snowflake credits', j.cr + ' in 7 days'], ['Owner', 'data-platform · tier ' + j.tier]],
@@ -440,7 +440,7 @@ class Component extends DCLogic {
       title: 'Jobs', sub: 'Every pipeline in one list. Search or filter, then switch auto dbt and alerts per job or for many jobs at once.',
       tiles: [['Jobs', '132', '118 ingestion, 6 dbt, 8 operations', 'idle'], ['Need a look', '3', '1 failed, 1 late, 1 retrying', 'fail'], ['Snowflake credits, 7 days', '1,436', 'top: ingest_cloud_api, 61', 'idle']],
       seg: { key: 'f', opts: [['all', 'All 132'], ['fail', 'Need a look 3'], ['paused', 'Paused 1']] },
-      card: { kind: 'rows', cols: [['Job'], ['Trigger'], ['Writes to'], ['Last run'], ['Credits 7d', 'right'], ['Status'], ['Auto dbt', 'center'], ['Slack', 'center'], ['PagerDuty', 'center']], title: f === 'all' ? 'All jobs' : f === 'fail' ? 'Jobs that need a look' : 'Paused jobs', note: 'Problems first · click a job name for details', rows,
+      card: { kind: 'rows', cols: [['Job'], ['Last run'], ['Credits 7d', 'right'], ['Status'], ['Auto dbt', 'center'], ['Slack', 'center'], ['PagerDuty', 'center']], title: f === 'all' ? 'All jobs' : f === 'fail' ? 'Jobs that need a look' : 'Paused jobs', note: 'Problems first · click a job name for details', rows,
         total: f === 'all' ? 132 : rows.length, pagerNote: f === 'all' ? '25 per page' : '',
         tools: { search: 'Search 132 jobs by name, source or tag', filters: [['Type', 'All'], ['Trigger', 'All'], ['Owner', 'All']],
           bulk: { label: 'Change many', p: { title: 'Change jobs in bulk', sub: 'Applies to the jobs that match your search and filters', tone: 'info',
