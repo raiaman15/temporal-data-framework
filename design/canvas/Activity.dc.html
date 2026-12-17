@@ -133,7 +133,7 @@ a{color:var(--color-text-link, #1450C9)}a:hover{color:var(--blue-700, #103F9E)}
               </thead>
               <tbody>
                 <sc-for list="{{ card.rows }}" as="r" hint-placeholder-count="10">
-                  <tr onMouseEnter="{{ r.enter }}" onMouseLeave="{{ r.leave }}" style="background: {{ r.bg }}; border-top: 1px solid var(--color-divider, #EBEEF4)">
+                  <tr title="{{ r.tip }}" onMouseEnter="{{ r.enter }}" onMouseLeave="{{ r.leave }}" style="background: {{ r.bg }}; border-top: 1px solid var(--color-divider, #EBEEF4)">
                     <td style="padding: 0 12px; height: 38px; white-space: nowrap"><button type="button" onClick="{{ r.open }}" style="border: none; background: none; padding: 0; font: inherit; font-weight: 600; color: var(--color-text-link, #1450C9); cursor: pointer; text-align: left">{{ r.name }}</button></td>
                     <sc-for list="{{ r.cells }}" as="cl" hint-placeholder-count="4">
                       <td style="padding: 0 12px; height: 38px; white-space: nowrap; text-align: {{ cl.al }}; color: var(--neutral-700, #3A475E); font-variant-numeric: tabular-nums; font-family: {{ cl.ff }}">{{ cl.t }}</td>
@@ -462,6 +462,7 @@ class Component extends DCLogic {
       bg: this.state.hov === i ? 'var(--neutral-25, #FAFBFD)' : '#FFFFFF',
       enter: () => this.setState({ hov: i }), leave: () => this.setState({ hov: null }),
       open: () => this.setState({ pk: 'r' + i }),
+      tip: r.tip || '',
       cells: (r.cells || []).map((x) => Array.isArray(x) ? { t: x[0], al: x[1] || 'left', ff: x[2] ? 'JetBrains Mono, ui-monospace, monospace' : 'inherit' } : { t: x, al: 'left', ff: 'inherit' }),
       hasRoutes: !!r.routes, routesAria: 'Alerts for ' + r.name,
       routes: (r.routes || []).map((x) => { if (!x) return { has: false, label: '', pressed: 'false', aria: '', bd: '', bg: '', c: '', dot: '', track: '', knob: 2, flip: () => {} }; const [label, key, def] = x; const on = this.isOn(key, def); return { has: true, label, pressed: on ? 'true' : 'false', track: on ? 'var(--color-primary, #1F63E8)' : 'var(--neutral-300, #C7D0DE)', knob: on ? 16 : 2,

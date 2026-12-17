@@ -133,7 +133,7 @@ a{color:var(--color-text-link, #1450C9)}a:hover{color:var(--blue-700, #103F9E)}
               </thead>
               <tbody>
                 <sc-for list="{{ card.rows }}" as="r" hint-placeholder-count="10">
-                  <tr onMouseEnter="{{ r.enter }}" onMouseLeave="{{ r.leave }}" style="background: {{ r.bg }}; border-top: 1px solid var(--color-divider, #EBEEF4)">
+                  <tr title="{{ r.tip }}" onMouseEnter="{{ r.enter }}" onMouseLeave="{{ r.leave }}" style="background: {{ r.bg }}; border-top: 1px solid var(--color-divider, #EBEEF4)">
                     <td style="padding: 0 12px; height: 38px; white-space: nowrap"><button type="button" onClick="{{ r.open }}" style="border: none; background: none; padding: 0; font: inherit; font-weight: 600; color: var(--color-text-link, #1450C9); cursor: pointer; text-align: left">{{ r.name }}</button></td>
                     <sc-for list="{{ r.cells }}" as="cl" hint-placeholder-count="4">
                       <td style="padding: 0 12px; height: 38px; white-space: nowrap; text-align: {{ cl.al }}; color: var(--neutral-700, #3A475E); font-variant-numeric: tabular-nums; font-family: {{ cl.ff }}">{{ cl.t }}</td>
@@ -425,7 +425,7 @@ class Component extends DCLogic {
       toggles.push({ key: 'sl_' + j.name, def: j.sl, label: 'Slack on failure', on: 'Posts to #data-alerts when a run fails and when it recovers.', off: 'No Slack message.' },
         { key: 'pd_' + j.name, def: j.pd, label: 'PagerDuty on failure', on: 'Pages data-oncall. Resolves when the next run succeeds.', off: 'Does not page anyone.' });
       const sched = j.trigger.startsWith('Schedule');
-      return { name: j.name, k: j.k, status: j.status, cells: [label[j.kind], j.trigger.replace(/^Schedule: /, '').replace(/^Sensor: /, 'Sensor: '), s ? 'RAW.' + s.schema : j.kind === 'dbt' ? 'SEMANTIC' : '–', j.last, [String(j.cr), 'right']], routes,
+      return { name: j.name, k: j.k, status: j.status, tip: label[j.kind] + ' job · task queue ' + j.queue + ' · tier ' + j.tier + ' · owner data-platform', cells: [j.trigger.replace(/^Schedule: /, '').replace(/^Sensor: /, 'Sensor: '), s ? 'RAW.' + s.schema : j.kind === 'dbt' ? 'SEMANTIC' : '–', j.last, [String(j.cr), 'right']], routes,
         p: { title: j.name, sub: label[j.kind] + ' job · task queue ' + j.queue, k: j.k, status: j.status, tone: j.k === 'fail' ? 'fail' : j.k === 'warn' || j.paused ? 'warn' : 'info', note: j.note,
           facts: [['Trigger', j.trigger.replace(/^\w+: /, '')], ['Writes', writes], ['If still running', 'Skip the new run'], ['Retries', '3 tries, backoff 30 s to 5 min'],
             ['Snowflake credits', j.cr + ' in 7 days'], ['Owner', 'data-platform · tier ' + j.tier]],
@@ -440,7 +440,7 @@ class Component extends DCLogic {
       title: 'Jobs', sub: 'Every pipeline in one list. Search or filter, then switch auto dbt and alerts per job or for many jobs at once.',
       tiles: [['Jobs', '132', '118 ingestion, 6 dbt, 8 operations', 'idle'], ['Need a look', '3', '1 failed, 1 late, 1 retrying', 'fail'], ['Snowflake credits, 7 days', '1,436', 'top: ingest_cloud_api, 61', 'idle']],
       seg: { key: 'f', opts: [['all', 'All 132'], ['fail', 'Need a look 3'], ['paused', 'Paused 1']] },
-      card: { kind: 'rows', cols: [['Job'], ['Type'], ['Trigger'], ['Writes to'], ['Last run'], ['Credits 7d', 'right'], ['Status'], ['Auto dbt', 'center'], ['Slack', 'center'], ['PagerDuty', 'center']], title: f === 'all' ? 'All jobs' : f === 'fail' ? 'Jobs that need a look' : 'Paused jobs', note: 'Problems first · click a job name for details', rows,
+      card: { kind: 'rows', cols: [['Job'], ['Trigger'], ['Writes to'], ['Last run'], ['Credits 7d', 'right'], ['Status'], ['Auto dbt', 'center'], ['Slack', 'center'], ['PagerDuty', 'center']], title: f === 'all' ? 'All jobs' : f === 'fail' ? 'Jobs that need a look' : 'Paused jobs', note: 'Problems first · click a job name for details', rows,
         total: f === 'all' ? 132 : rows.length, pagerNote: f === 'all' ? '25 per page' : '',
         tools: { search: 'Search 132 jobs by name, source or tag', filters: [['Type', 'All'], ['Trigger', 'All'], ['Owner', 'All']],
           bulk: { label: 'Change many', p: { title: 'Change jobs in bulk', sub: 'Applies to the jobs that match your search and filters', tone: 'info',
@@ -483,6 +483,7 @@ class Component extends DCLogic {
       bg: this.state.hov === i ? 'var(--neutral-25, #FAFBFD)' : '#FFFFFF',
       enter: () => this.setState({ hov: i }), leave: () => this.setState({ hov: null }),
       open: () => this.setState({ pk: 'r' + i }),
+      tip: r.tip || '',
       cells: (r.cells || []).map((x) => Array.isArray(x) ? { t: x[0], al: x[1] || 'left', ff: x[2] ? 'JetBrains Mono, ui-monospace, monospace' : 'inherit' } : { t: x, al: 'left', ff: 'inherit' }),
       hasRoutes: !!r.routes, routesAria: 'Alerts for ' + r.name,
       routes: (r.routes || []).map((x) => { if (!x) return { has: false, label: '', pressed: 'false', aria: '', bd: '', bg: '', c: '', dot: '', track: '', knob: 2, flip: () => {} }; const [label, key, def] = x; const on = this.isOn(key, def); return { has: true, label, pressed: on ? 'true' : 'false', track: on ? 'var(--color-primary, #1F63E8)' : 'var(--neutral-300, #C7D0DE)', knob: on ? 16 : 2,
