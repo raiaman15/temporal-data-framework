@@ -228,6 +228,17 @@ a{color:var(--color-text-link, #1450C9)}a:hover{color:var(--blue-700, #103F9E)}
             </aside>
           </div>
         </sc-if>
+        <sc-if value="{{ card.isLog }}" hint-placeholder-val="{{ false }}">
+          <div style="overflow-x: auto; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; line-height: 18px">
+            <div style="padding: 6px 16px; white-space: pre; color: var(--neutral-500, #6B7A93); background: var(--neutral-25, #FAFBFD); border-bottom: 1px solid var(--color-divider, #EBEEF4)">{{ card.logHead }}</div>
+            <sc-for list="{{ card.rows }}" as="r" hint-placeholder-count="10">
+              <button type="button" title="{{ r.line }}" onClick="{{ r.open }}" onMouseEnter="{{ r.enter }}" onMouseLeave="{{ r.leave }}" style="display: flex; gap: 12px; width: 100%; box-sizing: border-box; padding: 4px 16px; border: none; border-top: 1px solid {{ r.bt }}; background: {{ r.lbg }}; font: inherit; text-align: left; cursor: pointer; white-space: pre; color: var(--color-text, #0B1F3B)"><span style="flex: none; color: var(--neutral-600, #51607B)">{{ r.ts }}</span><span style="flex: none; width: 40px; font-weight: 700; color: {{ r.lc }}">{{ r.lvl }}</span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis">{{ r.line }}</span></button>
+            </sc-for>
+          </div>
+          <sc-if value="{{ card.hasPager }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 16px; border-top: 1px solid var(--color-divider, #EBEEF4); font-size: 12px; color: var(--neutral-600, #51607B); font-variant-numeric: tabular-nums"><span>{{ card.pager }}</span><span>Newest first · times in UTC</span></div>
+          </sc-if>
+        </sc-if>
         <sc-if value="{{ card.isTable }}" hint-placeholder-val="{{ false }}">
           <div style="overflow-x: auto">
             <table style="width: 100%; border-collapse: collapse; font-size: 13px; line-height: 18px">
@@ -505,36 +516,31 @@ class Component extends DCLogic {
   data() {
 
     const f = this.state.f;
-    const A = [
-      { name: 'Aman re-ran 3 failed runs from their failed step', meta: 'Bulk action · 11:20 · 1 of 3 done', k: 'run', status: 'Running', bw: 33, bulk: true,
-        p: { title: 'Re-run 3 failed runs', sub: 'Bulk action by Aman at 11:20', k: 'run', status: '1 of 3 done',
-          note: 'Each run restarts from its failed step. Earlier steps keep their results.',
-          facts: [['Action', 'Re-run from failed step'], ['Runs', '3'], ['Done', '1'], ['Reason', 'Snowflake was down 10:00 to 10:15']],
-          codeLabel: 'Runs it applies to (Temporal filter)', code: 'ExecutionStatus = "Failed"\nAND StartTime > "2026-12-15T05:50:00Z"',
-          ext: ['Open in Temporal UI', '/batch-operations/bulk-2026-12-16-1120'] } },
-      { name: 'Aman paused the ingest_clari schedule', meta: 'Job · 10:55 · Clari API outage', k: 'warn', status: 'Paused',
-        p: { title: 'Paused the ingest_clari schedule', sub: 'By Aman at 10:55', k: 'warn', status: 'Paused',
-          facts: [['Action', 'Pause schedule'], ['Reason', 'Clari API outage, waiting for their fix'], ['Temporal call', 'Pause schedule, with note'], ['Undo', 'Set it to running on Jobs']], link: ['Jobs', 'Open jobs'] } },
-      { name: 'Neha started rolling out v43 to 10%', meta: 'Workers · 10:40 · dbt 1.10 upgrade', k: 'run', status: 'Ramping',
-        p: { title: 'Rolled out v43 to 10%', sub: 'By Neha at 10:40', k: 'run', status: 'Ramping',
-          facts: [['Action', 'Set ramping version'], ['Reason', 'Tests passed in staging'], ['Temporal call', 'Worker deployment ramp'], ['Undo', 'Roll back on Workers']], link: ['Workers', 'Open workers'] } },
-      { name: 'Aman cancelled 4 runs of SEMANTIC.REVENUE.PIPELINE_FORECAST', meta: 'Bulk action · 09:12 · all 4 done', k: 'ok', status: 'Done', bulk: true,
-        p: { title: 'Cancel 4 runs', sub: 'Bulk action by Aman at 09:12', k: 'ok', status: 'All 4 done',
-          facts: [['Action', 'Cancel'], ['Runs', '4'], ['Done', '4'], ['Reason', 'Waiting on late web sessions data']],
-          codeLabel: 'Runs it applies to (Temporal filter)', code: 'AssetKey = "SEMANTIC.REVENUE.PIPELINE_FORECAST"\nAND ExecutionStatus = "Running"' } },
-      { name: 'Aman rotated the Snowflake key for svc_ingest', meta: 'Credential rotation · yesterday 18:40 · on this machine', k: 'ok', status: 'Done',
-        p: { title: 'Rotated the Snowflake key for svc_ingest', sub: 'Credential rotation by Aman, yesterday 18:40', k: 'ok', status: 'Done',
-          facts: [['Job', 'Snowflake key-pair rotation'], ['Where', 'Aman\'s machine'], ['Reason', 'Every 90 days'], ['Credentials', 'From 1Password, not stored']], link: ['CredentialRotation', 'Open credential rotation'] } },
-      { name: 'Neha stopped run 9b1e44c2', meta: 'Run · yesterday 16:05 · stuck on a locked table', k: 'fail', status: 'Stopped',
-        p: { title: 'Stopped run 9b1e44c2', sub: 'By Neha, yesterday 16:05', k: 'fail', status: 'Stopped',
-          facts: [['Action', 'Stop now (terminate)'], ['Run', 'ACCOUNT'], ['Reason', 'Stuck on a locked table'], ['Temporal call', 'Terminate workflow']] } },
+    // Standard log line used by every component: <UTC time> <LEVEL> <component>.<action> key=value ...
+    const L = [
+      ['2026-12-17T05:50:04Z', 'INFO', 'runs.rerun', 'actor=aman count=3 from=failed_step reason="Snowflake down 04:30-04:45Z" status=running done=1/3 batch=bulk-2026-12-17-0550'],
+      ['2026-12-17T05:25:41Z', 'WARN', 'jobs.schedule.pause', 'actor=aman job=ingest_clari reason="Clari API outage"'],
+      ['2026-12-17T05:10:12Z', 'INFO', 'workers.deployment.ramp', 'actor=neha version=v43 percent=10 reason="dbt 1.10 upgrade"'],
+      ['2026-12-17T04:58:30Z', 'INFO', 'jobs.alerts.update', 'actor=aman job=ingest_cxsmapi pagerduty=on slack=on'],
+      ['2026-12-17T04:20:03Z', 'ERROR', 'checks.fail', 'actor=system check=arr_non_negative asset=CLEAN.CXSMAPI.SUBSCRIPTIONS blocking=true run=e21b74d0'],
+      ['2026-12-17T03:42:19Z', 'INFO', 'runs.cancel', 'actor=aman asset=SEMANTIC.REVENUE.PIPELINE_FORECAST count=4 reason="late web sessions data" status=done'],
+      ['2026-12-17T01:06:55Z', 'WARN', 'governance.retention.hold', 'actor=priya table=RAW.INTERCOM.CONVERSATIONS until=2027-06-30 reason="legal hold"'],
+      ['2026-12-16T13:10:27Z', 'INFO', 'utilities.credential.rotate', 'actor=aman credential=sf_svc_ingest type=keypair stores=1password,aws_dev,aws_prod test=passed'],
+      ['2026-12-16T10:35:48Z', 'ERROR', 'runs.terminate', 'actor=neha run=9b1e44c2 asset=RAW.SALESFORCE.ACCOUNT reason="stuck on a locked table"'],
+      ['2026-12-16T09:02:11Z', 'INFO', 'settings.alert_channel.update', 'actor=aman channel=slack target=#data-platform'],
     ];
-    const rows = A;
+    const rows = L.map(([ts, lvl, ev, kv]) => {
+      const facts = [['Time (UTC)', ts], ['Level', lvl], ['Event', ev]].concat(kv.match(/(\w+)=("[^"]*"|\S+)/g).map((x) => { const i = x.indexOf('='); return [x.slice(0, i), x.slice(i + 1).replace(/"/g, '')]; }));
+      const k = lvl === 'ERROR' ? 'fail' : lvl === 'WARN' ? 'warn' : 'ok';
+      return { name: ev, ts: ts.replace('T', ' '), lvl, line: ev + '  ' + kv, k, status: lvl,
+        p: { title: ev, sub: ts.replace('T', ' ') + ' UTC', k, status: lvl, facts, codeLabel: 'Log line', code: ts + ' ' + lvl + ' ' + ev + ' ' + kv,
+          note: 'Same format everywhere: UTC time, level, component.action, then key=value pairs. Also sent to OpenTelemetry logs.' } };
+    });
     return {
-      title: 'Activity', sub: 'Who changed what, when and why. Every action carries your name and reason into Temporal too.',
-      tiles: [['Actions today', '9', 'by 2 people', 'idle'], ['Batch operations', '1 running', 're-run of 3 failed runs', 'run'], ['Paused schedules', '1', 'ingest_clari', 'warn']],
-      card: { kind: 'rows', title: 'Activity log', note: 'Newest first', rows, total: 1284, pagerNote: 'last 30 days',
-        tools: { search: 'Search by person, job, run or reason', filters: [['Person', 'All'], ['Action', 'All'], ['When', 'Last 30 days']] } },
+      title: 'Activity', sub: 'One log for every action in the app, one line per event, times in UTC. Each action also carries your name and reason into Temporal.',
+      tiles: [['Events today', '9', 'by 2 people and the system', 'idle'], ['Errors today', '1', 'checks.fail', 'fail'], ['Warnings today', '2', 'pause, retention hold', 'warn']],
+      card: { kind: 'log', title: 'Activity log', note: 'Click a line for its fields', rows, total: 1284, pagerNote: 'last 30 days', logHead: 'TIME (UTC)           LEVEL   EVENT  key=value ...',
+        tools: { search: 'Filter, e.g. component=jobs actor=aman', filters: [['Level', 'All'], ['Component', 'All'], ['Actor', 'All'], ['When', 'Last 30 days']] } },
     };
   }
   st(k) {
@@ -570,6 +576,7 @@ class Component extends DCLogic {
       enter: () => this.setState({ hov: i }), leave: () => this.setState({ hov: null }),
       open: () => this.setState({ pk: 'r' + i }),
       tip: r.tip || '',
+      ts: r.ts || '', lvl: r.lvl || '', lc: ({ INFO: '#1450C9', WARN: '#8A5300', ERROR: '#B7383C' })[r.lvl] || 'var(--neutral-600, #51607B)', line: r.line || '', lbg: this.state.hov === i ? 'var(--neutral-50, #F4F6FA)' : (r.lvl === 'ERROR' ? '#FFF8F8' : '#FFFFFF'),
       cells: (r.cells || []).map((x) => Array.isArray(x) ? { t: x[0], al: x[1] || 'left', ff: x[2] ? 'JetBrains Mono, ui-monospace, monospace' : 'inherit' } : { t: x, al: 'left', ff: 'inherit' }),
       hasRoutes: !!r.routes, routesAria: 'Alerts for ' + r.name,
       routes: (r.routes || []).map((x) => { if (!x) return { has: false, label: '', pressed: 'false', aria: '', bd: '', bg: '', c: '', dot: '', track: '', knob: 2, flip: () => {} }; const [label, key, def] = x; const on = this.isOn(key, def); return { has: true, label, pressed: on ? 'true' : 'false', track: on ? 'var(--color-primary, #1F63E8)' : 'var(--neutral-300, #C7D0DE)', knob: on ? 16 : 2,
@@ -792,7 +799,7 @@ class Component extends DCLogic {
     const lim = c.total ? all.length : (c.limit || 6);
     const cut = all.length > lim && !this.state.all;
     const shown = cut ? all.slice(0, lim) : all;
-    const card = { title: c.title, note: c.note, isRows: c.kind === 'rows' && !c.cols, isTable: c.kind === 'rows' && !!c.cols, heads: (c.cols || []).map(([h, al]) => ({ t: h, al: al || 'left' })), isChart: c.kind === 'chart', isGrid: c.kind === 'grid', isLanes: c.kind === 'lanes', isFlow: c.kind === 'flow', isForm: c.kind === 'form',
+    const card = { title: c.title, note: c.note, isRows: c.kind === 'rows' && !c.cols, isTable: c.kind === 'rows' && !!c.cols, heads: (c.cols || []).map(([h, al]) => ({ t: h, al: al || 'left' })), isChart: c.kind === 'chart', isGrid: c.kind === 'grid', isLanes: c.kind === 'lanes', isFlow: c.kind === 'flow', isForm: c.kind === 'form', isLog: c.kind === 'log', logHead: c.logHead || '',
       rows: shown.map((r, i) => this.row(r, i)), hasMore: cut,
       hasTools: !!c.tools, search: c.tools ? c.tools.search : '', filters: c.tools ? (c.tools.filters || []).map(([k, v]) => ({ k: k + ':', v })) : [],
       hasBulk: !!(c.tools && c.tools.bulk), bulkLabel: c.tools && c.tools.bulk ? c.tools.bulk.label : '', bulk: () => this.setState({ pk: 'b' }),
@@ -807,7 +814,7 @@ class Component extends DCLogic {
     let P = null;
     if (pk === 'a' && D.action) P = D.action.p;
     else if (pk === 'b' && c.tools && c.tools.bulk) P = c.tools.bulk.p;
-    else if (pk && pk[0] === 'r' && (card.isRows || card.isTable)) { const r = shown[+pk.slice(1)]; P = r ? r.p : null; }
+    else if (pk && pk[0] === 'r' && (card.isRows || card.isTable || card.isLog)) { const r = shown[+pk.slice(1)]; P = r ? r.p : null; }
     return { L, nl, nav, h, tiles, hasSeg, segs, card, chart, grid, lanes, flow, form, p: this.panel(P) };
   }
 }
