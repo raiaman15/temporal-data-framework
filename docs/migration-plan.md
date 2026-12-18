@@ -8,7 +8,7 @@ Move all 60 pipelines to self-hosted Temporal, and rebuild Dagster's data featur
 
 - **Temporal does the running:** durable execution, retries, timeouts, long-running and event-driven ingestion, per-source rate limits.
 - **The asset layer adds what Dagster gave you:** assets, partitions, backfills, asset checks, sensors, declarative automation and dbt runs. You use all of them today, so all of them need a home.
-- **Built as a framework, not glue code:** its own repository, Python SDK, workers and data UI, so other teams can adopt it later. the company's 60 pipelines are its first users.
+- **Built as a framework, not glue code:** its own repository, Python SDK, workers and data UI, so other teams can adopt it later. About 60 existing ingestion pipelines are its first users.
 - **OpenMetadata becomes the asset and lineage UI:** it accepts OpenLineage events over HTTP and ingests dbt artifacts, so no new catalog is needed.
 - **A small data UI replaces the Dagster UI:** asset graph, asset detail with partitions and checks, backfills and eager automation, with links out to the Temporal UI, OpenMetadata and Grafana. See the [UI mockup](https://claude.ai/artifact/HvMo74QQk8GpukmP74mYK3).
 - **Migrate pipeline by pipeline:** shadow-run each one against Dagster, compare the output, then cut over. Dagster goes off after the last of the 60.
@@ -113,7 +113,7 @@ Temporal is the better engine for ingestion, but it costs more code and gives a 
 | B. Split | Temporal for ingestion; Dagster keeps transforms and records ingestion results as external assets | Dagster also runs dbt or many transforms, and analysts use the asset graph |
 | C. Dagster on top | Dagster ops start Temporal workflows | Short-term bridge only; two engines to run, which adds cost and confusion |
 
-the company has chosen Temporal only, so option A is the plan. B and C stay here as a record of the trade-off: they would have kept dbt and declarative automation in Dagster, and now both must be rebuilt on Temporal.
+The team has chosen Temporal only, so option A is the plan. B and C stay here as a record of the trade-off: they would have kept dbt and declarative automation in Dagster, and now both must be rebuilt on Temporal.
 
 ## Target architecture
 
@@ -215,7 +215,7 @@ Keep workflows thin and deterministic, make every activity safe to run twice, an
 
 - **Worker Versioning:** pin short ingestion workflows to the version they started on; use the patching API only for long-lived workflows.
 - **Replay tests in CI:** replay recent production histories against new code to catch non-deterministic changes before deploy.
-- **Encrypt payloads:** optional when self-hosted, since payloads stay inside the company; add a payload codec only if security wants Temporal's database encrypted at the field level.
+- **Encrypt payloads:** optional when self-hosted, since payloads stay inside our own network; add a payload codec only if security wants Temporal's database encrypted at the field level.
 - **Metrics and traces:** turn on SDK Prometheus metrics and the OpenTelemetry interceptor from day one.
 
 ## Jobs and internal jobs
