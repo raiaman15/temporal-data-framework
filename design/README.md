@@ -4,7 +4,7 @@ UI designs for the framework's data UI, made in Claude design. All data is sampl
 
 ## Current design: `canvas/`
 
-A clean, professional look based on Acquia's public brand colours: navy sidebar, magenta for primary actions, Inter and JetBrains Mono fonts. It uses our own logo mark and name; no Acquia logo is used. Credentials are always shown masked; the design holds no real secrets.
+A clean, professional look: navy sidebar, magenta for primary actions, Inter and JetBrains Mono fonts, with our own logo mark and name. Credentials are always shown masked; the design holds no real secrets.
 
 ### One layout on every screen ("less is more")
 
@@ -59,7 +59,7 @@ View the live canvas here: [Temporal data framework UI mockup](https://claude.ai
 
 ## Colours
 
-Based on Acquia's public brand colours (magenta `#E1126E`, navy `#141938`), with supporting shades checked for text contrast.
+Navy and magenta palette (magenta `#E1126E`, navy `#141938`), with supporting shades checked for text contrast.
 
 | Use | Colour |
 |---|---|
@@ -72,7 +72,7 @@ Based on Acquia's public brand colours (magenta `#E1126E`, navy `#141938`), with
 | Running | dot `#3B6BF0`, text `#2453D4`, background `#E9EEFC` |
 | Page | `#F5F6FA`, borders `#E3E5EE`, muted text `#5F6485` |
 
-Fonts: Inter and JetBrains Mono (SIL Open Font License), standing in for Acquia's own typeface.
+Fonts: Inter and JetBrains Mono (SIL Open Font License).
 
 ## Earlier design: `archive/dagster-style/`
 

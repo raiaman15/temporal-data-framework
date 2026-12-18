@@ -43,7 +43,7 @@ flowchart LR
 
 - `docs/migration-plan.md`: the Dagster to Temporal migration plan (first user of the framework)
 - `docs/findings/orchestrator-landscape.md`: what to borrow from 20 orchestrators, the framework feature plan and the standards it enforces
-- `design/canvas/`: current UI design from Claude design (17 screens, each with a mobile version, plus a Temporal UI link; one simple layout on every screen, Acquia-inspired colours, details in side panels, own logo); the earlier Dagster-style design is in `design/archive/`
+- `design/canvas/`: current UI design from Claude design (17 screens, each with a mobile version, plus a Temporal UI link; one simple layout on every screen, navy and magenta colours, details in side panels, own logo); the earlier Dagster-style design is in `design/archive/`
 - `design/mockup/`: first UI sketch from Claude design (3 screens), kept for reference
 - `ui/`: first coded prototype (Tailwind + plain JavaScript). It will be rebuilt on TailAdmin's free version (MIT) to match `design/canvas/`
 
