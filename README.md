@@ -59,4 +59,4 @@ Planning and design. The current UI design is in `design/canvas/`; next is rebui
 
 ## Orchestrator comparison site
 
-`site/index.html` compares 23 orchestration tools across 51 data and ingestion features and shows how each lands on Temporal. Open the file in any browser, or the live copy: [Orchestrator comparison](https://claude.ai/artifact/MteG7pxWQkb8wSTkGA1wDB). Notes: [docs/findings/orchestrator-site.md](docs/findings/orchestrator-site.md).
+`site/index.html` compares 23 orchestration tools and tool families, with 51 data and ingestion features in a matrix of 11 tools, and shows how each lands on Temporal. Open the file in any browser, or the live copy: [Orchestrator comparison](https://claude.ai/artifact/MteG7pxWQkb8wSTkGA1wDB). Notes: [docs/findings/orchestrator-site.md](docs/findings/orchestrator-site.md).
