@@ -563,7 +563,7 @@ class Component extends DCLogic {
       tiles: [['Status', 'Retrying', 'attempt 3 of 5', 'run'], ['Duration', '27m', 'so far', 'idle'], ['Code', 'v42', 'pinned for this run', 'idle']],
       seg: { key: 'view', opts: [['steps', 'Steps 8'], ['talk', 'Signals and queries 3']] },
       card: this.state.view === 'steps'
-        ? { kind: 'rows', title: '', note: '', rows: steps }
+        ? { kind: 'rows', title: '', note: '', rows: steps, limit: 10 }
         : { kind: 'rows', title: '', note: '', rows: H },
     };
   }
