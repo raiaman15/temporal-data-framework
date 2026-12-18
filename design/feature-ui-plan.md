@@ -41,3 +41,5 @@ Connectors (6), durable state (18), OpenLineage events (37, shown in Settings), 
 - Timeline at the top (Aman, 18 Dec: like Dagster's run Gantt, no in-row bars): one lane per step, retries as separate segments, running segment animated, live "now" line; click a bar to open the step. Replaces the tiles; status and elapsed time sit in the timeline header, code version in the hero line.
 - Actions panel links to Temporal and to the run's trace (OpenTelemetry backend from Settings).
 - Card titles removed (the tab already names the list).
+- Events tab (Aman, 18 Dec: no step logs, since Temporal stores none; show event history and full errors instead): one friendly row per step or action, newest first, raw event IDs in the panel; the running step comes from pending-activity info (attempt, last heartbeat, last failure). Step and event panels show the full last error with stack trace.
+- Note: Temporal history keeps only the final attempt of a retried activity (pending info keeps the last failure). Showing every attempt on the timeline needs the framework's activity interceptor to record attempts in the state DB.

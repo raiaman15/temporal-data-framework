@@ -555,6 +555,7 @@ class Component extends DCLogic {
     return { view: 'steps', act: 'rerun', sa: 'retry', bs: '5000' };
   }
   data() {
+    const ERR = 'ActivityError: copy_into_snowflake failed (attempt 2 of 5)\n  cause: ApplicationError: OperationalError 000630, retryable\n  last heartbeat 11:13:58: rows_loaded=0 status=QUEUED warehouse=LOAD_S\n\n  File "tdf/assets/ingest.py", line 212, in copy_into_snowflake\n    cur.execute(copy_sql, timeout=240)\n  File "snowflake/connector/cursor.py", line 1083, in execute\n    raise OperationalError("000630: Statement reached its statement or warehouse timeout of 240 second(s) and was canceled.")';
 
     const steps = [
       { name: 'fetch_since_cursor', meta: 'Intercom API · 1m 10s', k: 'ok', status: 'Done', lead: '11:02',
@@ -564,9 +565,9 @@ class Component extends DCLogic {
           facts: [['Items', '3 files'], ['Done', '3'], ['Failed', '0'], ['At once', '2'], ['Failures allowed', '0%'], ['Took', '2m 30s']] } },
       { name: 'copy_into_snowflake', meta: 'COPY INTO raw table · 2 timeouts', k: 'run', status: 'Attempt 3', lead: '11:05',
         p: { title: 'copy_into_snowflake', sub: 'Activity with retries, up to 5 attempts', k: 'run', status: 'Attempt 3 running', tone: 'warn',
-          note: 'Attempts 1 and 2 timed out after 4 minutes waiting for the warehouse. Attempt 3 runs on a Medium warehouse.',
-          itemsTitle: 'Attempts', items: [['Attempt 1, 11:05 to 11:09', 'Timed out', 'fail'], ['Attempt 2, 11:10 to 11:14', 'Timed out', 'fail'], ['Attempt 3, from 11:15', 'Running', 'run']],
-          facts: [['Retry policy', '5 tries, backoff 30 s to 5 min'], ['Timeout per try', '4 minutes']] } },
+          note: 'Tries 1 and 2 hit the Snowflake statement timeout.',
+          facts: [['Now', 'Attempt 3 of 5, from 11:15'], ['Last heartbeat', '11:28 · 2.1M of 4.2M rows'], ['Retry policy', 'Backoff 30 s to 5 min'], ['Timeout per try', '4 minutes']],
+          codeLabel: 'Last error', code: ERR } },
       { name: 'merge_into_raw', meta: 'MERGE on conversation_id', k: 'idle', status: 'Waiting',
         p: { title: 'merge_into_raw', sub: 'Activity', k: 'idle', status: 'Waiting', note: 'Starts when copy_into_snowflake finishes.' } },
       { name: 'emit_lineage', meta: 'OpenLineage event to OpenMetadata', k: 'idle', status: 'Waiting',
@@ -577,6 +578,23 @@ class Component extends DCLogic {
         p: { title: 'on_failure: alert', sub: 'Exit hook', k: 'idle', status: 'Runs if the run fails', facts: [['Sends', 'Slack #data-alerts'], ['Set by', 'Job alert switches']] } },
       { name: 'finally: release_slot', meta: 'Hook · frees 1 snowflake-load slot', k: 'idle', status: 'Always', lead: 'Hook',
         p: { title: 'finally: release_slot', sub: 'Exit hook', k: 'idle', status: 'Runs at the end, always', facts: [['Frees', '1 slot in pool snowflake-load'], ['Also on', 'Cancel']] } },
+    ];
+    const EV = [
+      { name: 'copy_into_snowflake running', meta: 'Attempt 3 of 5 · last heartbeat 11:28 · 2.1M of 4.2M rows', k: 'run', status: 'Live', lead: 'Now',
+        p: { title: 'copy_into_snowflake', sub: 'Pending activity, read live from Temporal', k: 'run', status: 'Attempt 3 running', tone: 'fail', note: 'Last failure: Snowflake statement timeout (attempt 2).',
+          facts: [['Scheduled', '11:05:41 · event 17'], ['Attempt', '3 of 5'], ['Last started', '11:15:11'], ['Last heartbeat', '11:28:52'], ['Progress', '2.1M of 4.2M rows'], ['Worker', 'ingest-api-7f9c']],
+          codeLabel: 'Last error', code: ERR, ext: ['Open in Temporal', '/workflows/asset-job-ingest_intercom-7c41e09a/7c41e09a/pending-activities'] } },
+      { name: 'Update set_batch_size accepted', meta: 'By aman · 5,000 to 2,000 rows', k: 'idle', status: 'Update', lead: '11:21',
+        p: { title: 'set_batch_size', sub: 'Update · events 18 to 19', k: 'ok', status: 'Accepted', facts: [['Sent by', 'aman'], ['Reason', 'Warehouse busy'], ['Before', '5,000'], ['After', '2,000']] } },
+      { name: 'copy_into_snowflake scheduled', meta: 'Retries up to 5 times · 4 min per try', k: 'idle', status: 'Scheduled', lead: '11:05',
+        p: { title: 'copy_into_snowflake', sub: 'Event 17 · ActivityTaskScheduled', k: 'idle', status: 'Scheduled', facts: [['Task queue', 'ingest-api'], ['Input', 's3://raw/intercom/7c41e09a/ (3 files)'], ['Start to close', '4 minutes'], ['Heartbeat timeout', '60 seconds']] } },
+      { name: 'write_raw_to_s3 done', meta: 'Fan-out 3 files · 38 MB · 2m 30s', k: 'ok', status: 'Done', lead: '11:05',
+        p: { title: 'write_raw_to_s3', sub: 'Events 8 to 16', k: 'ok', status: 'Done', facts: [['Files', '3 Parquet'], ['Size', '38 MB'], ['Took', '2m 30s'], ['Attempts', '1 each']] } },
+      { name: 'fetch_since_cursor done', meta: '4,212 conversations · 1m 10s', k: 'ok', status: 'Done', lead: '11:03',
+        p: { title: 'fetch_since_cursor', sub: 'Events 5 to 7', k: 'ok', status: 'Done', facts: [['Result', '4,212 conversations'], ['Cursor', '2026-12-16T05:30Z'], ['Took', '1m 10s'], ['Attempts', '1']] } },
+      { name: 'Run started', meta: 'Schedule ingest_intercom-hourly · code v42', k: 'ok', status: 'Started', lead: '11:02',
+        p: { title: 'Run started', sub: 'Events 1 to 4 · WorkflowExecutionStarted', k: 'ok', status: 'Started', facts: [['Started by', 'Schedule ingest_intercom-hourly'], ['Code', 'v42, pinned'], ['Task queue', 'ingest-api'], ['Run timeout', '2 hours']],
+          codeLabel: 'Input', code: '{ "job": "ingest_intercom", "mode": "incremental", "tables": ["CONVERSATIONS", "CONTACTS"] }' } },
     ];
     const H = [
       { name: 'set_batch_size', meta: 'Update · changes rows per COPY batch, returns the new size', k: 'idle', status: 'Update',
@@ -605,9 +623,9 @@ class Component extends DCLogic {
           { name: 'copy_into_snowflake', row: 2, segs: [['11:05', '11:09', 'fail', 'timeout', 'Attempt 1 · timed out'], ['11:10', '11:14', 'fail', 'timeout', 'Attempt 2 · timed out'], ['11:15', 'now', 'run', 'attempt 3', 'Attempt 3 · running 14m']] },
           { name: 'merge_into_raw', row: 3, segs: [] },
           { name: 'emit_lineage', row: 4, segs: [] }] },
-      seg: { key: 'view', opts: [['steps', 'Steps 8'], ['talk', 'Signals and queries 3']] },
-      card: this.state.view === 'steps'
-        ? { kind: 'rows', title: '', note: '', rows: steps, limit: 10 }
+      seg: { key: 'view', opts: [['steps', 'Steps 8'], ['events', 'Events'], ['talk', 'Signals and queries 3']] },
+      card: this.state.view === 'steps' ? { kind: 'rows', title: '', note: '', rows: steps, limit: 10 }
+        : this.state.view === 'events' ? { kind: 'rows', title: '', note: '', rows: EV, limit: 10 }
         : { kind: 'rows', title: '', note: '', rows: H },
     };
   }
