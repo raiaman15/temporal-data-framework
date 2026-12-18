@@ -1,0 +1,21 @@
+/* ============================================================
+   Framework design system — Elevation / shadow tokens
+   Soft, cool-tinted (navy) shadows. Light mode uses drop
+   shadows for elevation; the ring token gives a hairline
+   surface edge.
+   ============================================================ */
+
+:root {
+  --shadow-xs: 0 1px 2px rgba(11, 31, 59, 0.06);
+  --shadow-sm: 0 1px 3px rgba(11, 31, 59, 0.08), 0 1px 2px rgba(11, 31, 59, 0.06);
+  --shadow-md: 0 4px 12px rgba(11, 31, 59, 0.08), 0 2px 4px rgba(11, 31, 59, 0.05);
+  --shadow-lg: 0 12px 28px rgba(11, 31, 59, 0.12), 0 4px 8px rgba(11, 31, 59, 0.06);
+  --shadow-xl: 0 24px 56px rgba(11, 31, 59, 0.16), 0 8px 16px rgba(11, 31, 59, 0.08);
+
+  --shadow-ring:  inset 0 0 0 1px rgba(11, 31, 59, 0.08);
+  --shadow-focus: 0 0 0 3px var(--color-focus-ring);
+
+  /* Colored glow for AI / primary emphasis */
+  --shadow-primary-glow: 0 8px 24px rgba(31, 99, 232, 0.28);
+  --shadow-ai-glow:      0 8px 28px rgba(109, 90, 230, 0.30);
+}
