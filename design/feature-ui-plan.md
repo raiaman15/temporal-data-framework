@@ -49,4 +49,4 @@ Own layout (design-gen/parts/run_main.html), no hero banner, tiles or pill tabs:
 - Header: breadcrumb, job name, run ID, status badge; Temporal and Trace links; Cancel, Terminate, Re-run from failed step.
 - Meta strip: started, duration, trigger, asset, code version, task queue, priority.
 - Timeline: one lane per step, minute grid, failed tries red, running try animated, live now marker; click a lane to select the step.
-- Lower panel: underline tabs (Steps, Events, Signals and queries); table on the left, detail pane on the right (facts, last error or input with Copy button, controls for updates and signals).
+- Lower panel: underline tabs (Steps, Events, Signals and queries); table on the left, detail pane on the right (facts, one-line error or input preview with View, controls for updates and signals). View opens a large modal (Aman, 18 Dec, like Dagster): error headline in red, numbered lines with stack frames highlighted, Copy and close.
