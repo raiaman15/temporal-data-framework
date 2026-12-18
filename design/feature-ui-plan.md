@@ -17,9 +17,9 @@ Connectors (6), durable state (18), OpenLineage events (37, shown in Settings), 
 | # | Gap (matrix row) | Where | Phase | Status |
 |---|---|---|---|---|
 | 1 | Typed run form (49); overlap (15), business calendar (12), auto-pause after failures (16), priority (20) | Jobs: side panel, Run now | 1 | Approved 18 Dec |
-| 2 | Fan-out progress (10), exit hooks (28), pinned code version (29), trace link (44) | Run detail | 1 | In review |
-| 3 | Site standards: `tdf check` results per job (42) | Jobs: filter + panel | 1 | Next |
-| 4 | Sources control table (7) and incremental watermarks (4) | Jobs panel, Asset detail | 1 | |
+| 2 | Fan-out progress (10), exit hooks (28), pinned code version (29), trace link (44) | Run detail | 1 | Approved 18 Dec |
+| 3 | Site standards: `tdf check` results per job (42) | Jobs: filter + panel | 1 | In review |
+| 4 | Sources control table (7) and incremental watermarks (4) | Jobs panel, Asset detail | 1 | Next |
 | 5 | Triggers: file arrival with "must arrive by" (9), table updated (13), event or other job (14) | Jobs panel | 2 | |
 | 6 | Approval and input gate inbox (26) | Overview, Run detail | 2 | |
 | 7 | Cost per run and asset (43, today only per job) | Run detail, Asset detail | 2 | |
@@ -50,3 +50,11 @@ Own layout (design-gen/parts/run_main.html), no hero banner, tiles or pill tabs:
 - Meta strip: started, duration, trigger, asset, code version, task queue, priority.
 - Timeline: one lane per step, minute grid, failed tries red, running try animated, live now marker; click a lane to select the step.
 - Lower panel: underline tabs (Steps, Events, Signals and queries); table on the left, detail pane on the right (facts, one-line error or input preview with View, controls for updates and signals). View opens a large modal (Aman, 18 Dec, like Dagster): error headline in red, numbered lines with stack frames highlighted, Copy and close.
+
+## Detail pages (18 Dec)
+- No hero banner on detail pages (Run detail, Asset detail, Credential rotation). They use a plain header: breadcrumb, title, one muted line, primary action. List pages keep the banner.
+
+## Gap 3: standards on Jobs
+- Jobs filter tab "Off standard N" lists jobs failing any `tdf check` rule.
+- Job panel: "Standards · X of 9 pass", only the failing rules with the found value, then "Others pass" (or "All pass · tdf check, deploy vNN").
+- Row hover adds "N standards failing".
