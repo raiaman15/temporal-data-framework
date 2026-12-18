@@ -532,6 +532,9 @@ a{color:var(--color-text-link, #1450C9)}a:hover{color:var(--blue-700, #103F9E)}
               </sc-for>
             </div>
           </sc-if>
+          <sc-if value="{{ p.hasMore }}" hint-placeholder-val="{{ false }}">
+            <button type="button" onClick="{{ p.moreAct }}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 0 14px; border: 1px solid var(--color-border, #DDE3EC); border-radius: 10px; background: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600; color: var(--ink-900, #071224); text-align: left; cursor: pointer"><span>{{ p.moreLabel }}</span><span style="display: inline-flex; align-items: center; gap: 8px; font-weight: 500; color: var(--neutral-600, #51607B)">{{ p.moreNote }}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></button>
+          </sc-if>
           <sc-if value="{{ p.hasCode }}" hint-placeholder-val="{{ false }}">
             <div style="display: flex; flex-direction: column; gap: 8px">
               <span style="font-size: 13px; font-weight: 600">{{ p.codeLabel }}</span>
@@ -868,6 +871,7 @@ class Component extends DCLogic {
       hasSteps: !!P.steps, steps: (P.steps || []).map(([t, sub, k], n) => { const c = this.st(k); return { n: n + 1, t, sub, cb: c.tb, cc: c.tc }; }),
       hasItems: !!P.items, itemsTitle: P.itemsTitle || '',
       items: (P.items || []).map(([t, status, k, mono]) => ({ t, ...this.st(k), status, ff: mono ? 'JetBrains Mono, ui-monospace, monospace' : 'inherit' })),
+      hasMore: !!P.more, moreLabel: P.more ? P.more[0] : '', moreNote: P.more ? P.more[2] || '' : '', moreAct: () => this.setState({ pk: P.more ? P.more[1] : null }),
       hasCode: !!P.code, codeLabel: P.codeLabel || '', code: P.code || '',
       hasReason: !!P.reason, reason: P.reason || '', pbg: P.danger ? '#B7383C' : 'var(--color-primary, #1F63E8)',
       hasExt2: !!P.ext2, ext2Label: P.ext2 ? P.ext2[0] : '', ext2Href: P.ext2 ? P.ext2[1] : '#', hasExt: !!P.ext, extLabel: P.ext ? P.ext[0] : '', extHref: P.ext ? "http://localhost:8080/namespaces/data-prod" + P.ext[1] : '#',

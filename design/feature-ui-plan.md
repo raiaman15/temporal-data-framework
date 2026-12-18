@@ -18,9 +18,9 @@ Connectors (6), durable state (18), OpenLineage events (37, shown in Settings), 
 |---|---|---|---|---|
 | 1 | Typed run form (49); overlap (15), business calendar (12), auto-pause after failures (16), priority (20) | Jobs: side panel, Run now | 1 | Approved 18 Dec |
 | 2 | Fan-out progress (10), exit hooks (28), pinned code version (29), trace link (44) | Run detail | 1 | Approved 18 Dec |
-| 3 | Site standards: `tdf check` results per job (42) | Jobs: filter + panel | 1 | In review |
-| 4 | Sources control table (7) and incremental watermarks (4) | Jobs panel, Asset detail | 1 | Next |
-| 5 | Triggers: file arrival with "must arrive by" (9), table updated (13), event or other job (14) | Jobs panel | 2 | |
+| 3 | Site standards: `tdf check` results per job (42) | Jobs: filter + panel | 1 | Approved 18 Dec |
+| 4 | Sources control table (7) and incremental watermarks (4) | Jobs: Add source, job panel | 1 | In review |
+| 5 | Triggers: file arrival with "must arrive by" (9), table updated (13), event or other job (14) | Jobs panel | 2 | Next |
 | 6 | Approval and input gate inbox (26) | Overview, Run detail | 2 | |
 | 7 | Cost per run and asset (43, today only per job) | Run detail, Asset detail | 2 | |
 | 8 | Timeline view of runs (46) | Runs: tab | 2 | |
@@ -58,3 +58,9 @@ Own layout (design-gen/parts/run_main.html), no hero banner, tiles or pill tabs:
 - Jobs filter tab "Off standard N" lists jobs failing any `tdf check` rule.
 - Job panel: "Standards · X of 9 pass", only the failing rules with the found value, then "Others pass" (or "All pass · tdf check, deploy vNN").
 - Row hover adds "N standards failing".
+
+## Gap 4: sources table and watermarks
+- Jobs header action "Add source": connector, load mode, trigger. Opens a PR that adds one row to the sources table (no new code).
+- Ingestion job panel: "Tables and watermarks" opens a second panel: source row, connector, cursor column, write mode, and each table with the point it is loaded up to.
+- "Reset watermark…": pick tables and a reload point (1 day, 7 days, beginning), reason required. Merge keys keep the reload free of duplicates.
+- Asset detail is unchanged: watermarks belong to RAW tables, which their ingestion job owns.
