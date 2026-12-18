@@ -12,6 +12,11 @@
 <helmet>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Hanken+Grotesk:wght@400..800&amp;family=JetBrains+Mono:wght@400..700&amp;display=swap" rel="stylesheet">
 <style>
+@keyframes tl-run{from{background-position:0 0}to{background-position:28px 0}}
+@keyframes tl-now{0%,100%{opacity:1}50%{opacity:.35}}
+.tl-run{background-image:repeating-linear-gradient(-45deg,rgba(255,255,255,.28) 0 7px,transparent 7px 14px);background-size:28px 100%;animation:tl-run .9s linear infinite}
+.tl-now{animation:tl-now 1.6s ease-in-out infinite}
+.tl-bar{cursor:pointer;transition:filter .15s}.tl-bar:hover{filter:brightness(1.12)}
 body{margin:0;background:var(--color-bg-subtle, #F4F6FA)}
 a{color:var(--color-text-link, #1450C9)}a:hover{color:var(--blue-700, #103F9E)}
 .rs{min-height:100vh;min-height:100dvh}
@@ -95,6 +100,38 @@ a{color:var(--color-text-link, #1450C9)}a:hover{color:var(--blue-700, #103F9E)}
           </div>
         </sc-for>
       </div>
+      </sc-if>
+
+      <sc-if value="{{ tl.has }}" hint-placeholder-val="{{ false }}">
+        <section aria-label="Timeline" style="background: #FFFFFF; border: 1px solid var(--color-border, #DDE3EC); border-radius: 16px; box-shadow: 0 1px 2px rgba(11, 31, 59, 0.04); padding: 14px 16px 12px; display: flex; flex-direction: column; gap: 8px; min-width: 0">
+          <div style="display: flex; align-items: center; gap: 10px; font-size: 13px">
+            <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; border-radius: 999px; padding: 3px 10px; color: {{ tl.tc }}; background: {{ tl.tb }}"><span style="width: 6px; height: 6px; border-radius: 50%; background: {{ tl.td }}"></span>{{ tl.status }}</span>
+            <span style="color: var(--neutral-600, #51607B)">{{ tl.note }}</span>
+          </div>
+          <div style="display: grid; grid-template-columns: 150px minmax(0, 1fr); column-gap: 12px">
+            <span></span>
+            <div style="position: relative; height: 18px; font-size: 11px; color: var(--neutral-600, #51607B)">
+              <sc-for list="{{ tl.ticks }}" as="tk" hint-placeholder-count="4"><span style="position: absolute; left: {{ tk.x }}; transform: translateX(-50%); white-space: nowrap">{{ tk.t }}</span></sc-for>
+            </div>
+            <sc-for list="{{ tl.lanes }}" as="ln" hint-placeholder-count="5">
+              <span style="font-size: 12px; line-height: 26px; font-family: 'JetBrains Mono', ui-monospace, monospace; color: var(--ink-900, #071224); overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ ln.name }}</span>
+              <div style="position: relative; height: 26px; border-top: 1px solid var(--color-divider, #EBEEF4)">
+                <sc-for list="{{ tl.grid }}" as="g" hint-placeholder-count="4"><span style="position: absolute; top: 0; bottom: 0; left: {{ g.x }}; width: 1px; background: var(--color-divider, #EBEEF4)"></span></sc-for>
+                <sc-for list="{{ ln.segs }}" as="sg" hint-placeholder-count="1">
+                  <span class="tl-bar {{ sg.cls }}" title="{{ sg.tip }}" onClick="{{ ln.open }}" style="position: absolute; top: 5px; height: 16px; left: {{ sg.x }}; width: {{ sg.w }}; border-radius: 4px; background-color: {{ sg.c }}; color: #FFFFFF; font-size: 10px; line-height: 16px; padding: 0 6px; box-sizing: border-box; overflow: hidden; white-space: nowrap">{{ sg.label }}</span>
+                </sc-for>
+                <sc-if value="{{ ln.waiting }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: {{ tl.nowX }}; margin-left: 8px; font-size: 11px; line-height: 26px; color: var(--neutral-600, #51607B)">waiting</span></sc-if>
+              </div>
+            </sc-for>
+          </div>
+          <div style="display: grid; grid-template-columns: 150px minmax(0, 1fr); column-gap: 12px; margin-top: -2px">
+            <span></span>
+            <div style="position: relative; height: 0">
+              <span class="tl-now" style="position: absolute; left: {{ tl.nowX }}; bottom: 0; height: {{ tl.h }}; width: 2px; margin-left: -1px; background: var(--color-primary, #1F63E8)"></span>
+              <span style="position: absolute; left: {{ tl.nowX }}; bottom: 2px; transform: translateX(-50%) translateY(100%); font-size: 10px; font-weight: 600; color: var(--color-primary, #1F63E8); background: #FFFFFF; padding: 0 3px">now {{ tl.nowT }}</span>
+            </div>
+          </div>
+        </section>
       </sc-if>
 
       <sc-if value="{{ hasSeg }}" hint-placeholder-val="{{ true }}">
@@ -769,6 +806,16 @@ class Component extends DCLogic {
       rt: node.full || node.label, rv: parts.join(' · '), rdot: this.st(node.k).td,
       hasLink: !!link, href: link ? this.href(link[0]) : '#', linkLabel: link ? link[1] : '' };
   }
+  timeline(T) {
+    if (!T) return { has: false, ticks: [], grid: [], lanes: [], nowX: '0%', nowT: '', h: '0px', status: '', note: '', tc: '', tb: '', td: '' };
+    const m = (s) => { const [h, mi] = s.split(':').map(Number); return h * 60 + mi; };
+    const a = m(T.from), b = m(T.to), pct = (s) => ((m(s) - a) / (b - a) * 100).toFixed(2) + '%';
+    const C = { ok: '#12A150', fail: '#D9534F', run: '#1F63E8', idle: '#9AA4B8' };
+    const ticks = T.ticks.map((t) => ({ t, x: pct(t) }));
+    return { has: true, ticks, grid: ticks.map((k) => ({ x: k.x })), nowX: pct(T.now), nowT: T.now, h: (T.lanes.length * 26 + 18) + 'px', status: T.status, note: T.note, ...this.st(T.k),
+      lanes: T.lanes.map((L) => ({ name: L.name, waiting: !L.segs.length, open: () => this.setState({ pk: 'r' + L.row }),
+        segs: L.segs.map(([s, e, k, label, tip]) => ({ x: pct(s), w: 'calc(' + ((m(e === 'now' ? T.now : e) - m(s)) / (b - a) * 100).toFixed(2) + '% - 2px)', c: C[k], cls: k === 'run' ? 'tl-run' : '', label: label || '', tip: tip || '' })) })) };
+  }
   panel(P) {
     const on = !!P;
     P = P || {};
@@ -834,7 +881,7 @@ class Component extends DCLogic {
     else if (pk === 'a' && D.action) P = D.action.p;
     else if (pk === 'b' && c.tools && c.tools.bulk) P = c.tools.bulk.p;
     else if (pk && pk[0] === 'r' && (card.isRows || card.isTable || card.isLog)) { const r = shown[+pk.slice(1)]; P = r ? r.p : null; }
-    return { L, nl, nav, h, tiles, hasTiles: tiles.length > 0, hasSeg, segs, card, chart, grid, lanes, flow, form, p: this.panel(P) };
+    return { L, nl, nav, h, tl: this.timeline(D.timeline), tiles, hasTiles: tiles.length > 0, hasSeg, segs, card, chart, grid, lanes, flow, form, p: this.panel(P) };
   }
 }
 </script>

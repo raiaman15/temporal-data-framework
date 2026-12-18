@@ -38,6 +38,6 @@ Connectors (6), durable state (18), OpenLineage events (37, shown in Settings), 
 ## 2. Run detail (18 Dec)
 - Fan-out step shows items, done, failed, how many at once, failures allowed.
 - Exit hooks listed after the steps: on_success (auto dbt), on_failure (alert), finally (free pool slot).
-- Third tile is the pinned code version; hero line shortened to job and start.
+- Timeline at the top (Aman, 18 Dec: like Dagster's run Gantt, no in-row bars): one lane per step, retries as separate segments, running segment animated, live "now" line; click a bar to open the step. Replaces the tiles; status and elapsed time sit in the timeline header, code version in the hero line.
 - Actions panel links to Temporal and to the run's trace (OpenTelemetry backend from Settings).
 - Card titles removed (the tab already names the list).
