@@ -75,384 +75,111 @@ a{color:var(--color-text-link, #1450C9)}a:hover{color:var(--blue-700, #103F9E)}
     <div class="r-top">
       <dc-import name="TopBar" hint-size="100%,64px"></dc-import>
     </div>
-    <main style="width: 100%; max-width: 1160px; margin: 0 auto; box-sizing: border-box; display: flex; flex-direction: column" class="r-main">
-      <div class="r-hero" style="position: relative; overflow: hidden; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 16px; min-height: 124px; box-sizing: border-box; padding: 18px 22px; border-radius: 16px; background-color: var(--ink-900, #071224); background-image: {{ h.bi }}; background-size: cover; background-position: center right; box-shadow: 0 1px 2px rgba(11, 31, 59, 0.08)">
-        <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7, 18, 36, 0.96) 0%, rgba(7, 18, 36, 0.90) 45%, rgba(7, 18, 36, 0.55) 65%, rgba(7, 18, 36, 0.10) 88%)"></div>
-        <div style="position: relative; flex: 1 1 320px; max-width: 600px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
-          <sc-if value="{{ h.hasCrumb }}" hint-placeholder-val="{{ false }}">
-            <a href="{{ h.crumbHref }}" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; min-height: 24px; font-size: 13px; font-weight: 500; text-decoration: none; color: #BFD3FB"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M15 6l-6 6 6 6"></path></svg>{{ h.crumb }}</a>
-          </sc-if>
-          <h1 class="r-h1" style="margin: 0; color: #FFFFFF; font-family: var(--font-display, 'Bricolage Grotesque', system-ui, sans-serif); font-weight: 700; letter-spacing: -0.01em; overflow-wrap: anywhere">{{ h.title }}</h1>
-          <sc-if value="{{ h.hasSub }}" hint-placeholder-val="{{ true }}"><p style="margin: 0; font-size: 13px; line-height: 19px; color: rgba(255, 255, 255, 0.80)">{{ h.sub }}</p></sc-if>
+    <main style="width: 100%; max-width: 1320px; margin: 0 auto; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; padding: 18px 24px 40px">
+      <header style="display: flex; flex-direction: column; gap: 12px">
+        <nav aria-label="Breadcrumb" style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--neutral-600, #51607B)">
+          <a href="{{ nl.Runs }}" style="color: inherit; text-decoration: none">Runs</a><span aria-hidden="true">/</span>
+          <a href="{{ nl.Jobs }}" style="color: inherit; text-decoration: none">{{ r.job }}</a><span aria-hidden="true">/</span>
+          <span style="color: var(--ink-900, #071224)">{{ r.id }}</span>
+        </nav>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+          <h1 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -0.01em">{{ r.job }}</h1>
+          <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: var(--neutral-600, #51607B)">{{ r.id }}</span>
+          <span style="display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 8px; border-radius: 4px; font-size: 12px; font-weight: 600; color: {{ r.tc }}; background: {{ r.tb }}"><span class="tl-now" style="width: 6px; height: 6px; border-radius: 50%; background: {{ r.td }}"></span>{{ r.status }}</span>
+          <span style="flex: 1"></span>
+          <a href="{{ r.temporal }}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 10px; font-size: 13px; font-weight: 500; text-decoration: none; color: var(--neutral-700, #3A475E)">Temporal<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
+          <a href="{{ r.trace }}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 10px; font-size: 13px; font-weight: 500; text-decoration: none; color: var(--neutral-700, #3A475E)">Trace<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
+          <button type="button" onClick="{{ r.cancel }}" style="height: 32px; padding: 0 12px; border: 1px solid var(--color-border-strong, #C7D0DE); border-radius: 6px; background: #FFFFFF; font: inherit; font-size: 13px; font-weight: 500; color: var(--ink-900, #071224); cursor: pointer">Cancel</button>
+          <button type="button" onClick="{{ r.terminate }}" style="height: 32px; padding: 0 12px; border: 1px solid var(--color-border-strong, #C7D0DE); border-radius: 6px; background: #FFFFFF; font: inherit; font-size: 13px; font-weight: 500; color: #B7383C; cursor: pointer">Terminate</button>
+          <button type="button" onClick="{{ r.rerun }}" style="height: 32px; padding: 0 14px; border: none; border-radius: 6px; background: var(--color-primary, #1F63E8); font: inherit; font-size: 13px; font-weight: 600; color: #FFFFFF; cursor: pointer">Re-run from failed step</button>
         </div>
-        <sc-if value="{{ h.hasAction }}" hint-placeholder-val="{{ false }}">
-          <button type="button" class="r-act" onClick="{{ h.act }}" style="position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border: none; border-radius: 10px; background: var(--color-primary, #1F63E8); color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; justify-content: center">{{ h.action }}</button>
-        </sc-if>
-      </div>
+        <dl style="margin: 0; display: grid; grid-template-columns: repeat(7, minmax(0, auto)); justify-content: start; column-gap: 32px; padding: 10px 0 0; border-top: 1px solid var(--color-border, #DDE3EC)">
+          <sc-for list="{{ r.meta }}" as="mt" hint-placeholder-count="7">
+            <div style="min-width: 0"><dt style="font-size: 11px; line-height: 16px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; color: var(--neutral-600, #51607B)">{{ mt.k }}</dt><dd style="margin: 2px 0 0; font-size: 13px; line-height: 18px; font-weight: 500; white-space: nowrap; font-family: {{ mt.ff }}">{{ mt.v }}</dd></div>
+          </sc-for>
+        </dl>
+      </header>
 
-      <sc-if value="{{ hasTiles }}" hint-placeholder-val="{{ true }}">
-      <div class="r-tiles" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr))">
-        <sc-for list="{{ tiles }}" as="t" hint-placeholder-count="3">
-          <div class="r-tile" style="background: #FFFFFF; border: 1px solid var(--color-border, #DDE3EC); border-radius: 16px; box-shadow: 0 1px 2px rgba(11, 31, 59, 0.04); min-width: 0; display: flex; flex-direction: column; gap: 4px">
-            <span class="r-tl" style="display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--neutral-600, #51607B)"><span style="width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex: none; background: {{ t.td }}"></span><span class="r-tlt" style="overflow: hidden; text-overflow: ellipsis">{{ t.label }}</span></span>
-            <span class="r-tv" style="line-height: 1.3; font-family: var(--font-display, 'Bricolage Grotesque', system-ui, sans-serif); font-weight: 700; letter-spacing: -0.01em; overflow-wrap: anywhere">{{ t.value }}</span>
-            <span class="r-tn" style="font-size: 12px; color: var(--neutral-600, #51607B); overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ t.note }}</span>
+      <section aria-label="Timeline" style="background: #FFFFFF; border: 1px solid var(--color-border, #DDE3EC); border-radius: 8px">
+        <div style="display: flex; align-items: center; gap: 16px; padding: 10px 14px; border-bottom: 1px solid var(--color-divider, #EBEEF4)">
+          <span style="font-size: 13px; font-weight: 600">Timeline</span>
+          <span style="display: flex; gap: 14px; font-size: 12px; color: var(--neutral-600, #51607B)">
+            <sc-for list="{{ tl.legend }}" as="lg" hint-placeholder-count="4"><span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 2px; background: {{ lg.c }}"></span>{{ lg.t }}</span></sc-for>
+          </span>
+          <span style="margin-left: auto; font-size: 12px; color: var(--neutral-600, #51607B); font-family: 'JetBrains Mono', ui-monospace, monospace">{{ tl.range }}</span>
+        </div>
+        <div style="display: grid; grid-template-columns: 200px minmax(0, 1fr); padding: 6px 14px 22px">
+          <span></span>
+          <div style="position: relative; height: 20px; font-size: 11px; font-family: 'JetBrains Mono', ui-monospace, monospace; color: var(--neutral-600, #51607B)">
+            <sc-for list="{{ tl.ticks }}" as="tk" hint-placeholder-count="4"><span style="position: absolute; top: 2px; left: {{ tk.x }}; transform: translateX(-50%)">{{ tk.t }}</span></sc-for>
           </div>
-        </sc-for>
-      </div>
-      </sc-if>
-
-      <sc-if value="{{ tl.has }}" hint-placeholder-val="{{ false }}">
-        <section aria-label="Timeline" style="background: #FFFFFF; border: 1px solid var(--color-border, #DDE3EC); border-radius: 16px; box-shadow: 0 1px 2px rgba(11, 31, 59, 0.04); padding: 14px 16px 12px; display: flex; flex-direction: column; gap: 8px; min-width: 0">
-          <div style="display: flex; align-items: center; gap: 10px; font-size: 13px">
-            <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; border-radius: 999px; padding: 3px 10px; color: {{ tl.tc }}; background: {{ tl.tb }}"><span style="width: 6px; height: 6px; border-radius: 50%; background: {{ tl.td }}"></span>{{ tl.status }}</span>
-            <span style="color: var(--neutral-600, #51607B)">{{ tl.note }}</span>
-          </div>
-          <div style="display: grid; grid-template-columns: 150px minmax(0, 1fr); column-gap: 12px">
-            <span></span>
-            <div style="position: relative; height: 18px; font-size: 11px; color: var(--neutral-600, #51607B)">
-              <sc-for list="{{ tl.ticks }}" as="tk" hint-placeholder-count="4"><span style="position: absolute; left: {{ tk.x }}; transform: translateX(-50%); white-space: nowrap">{{ tk.t }}</span></sc-for>
+          <sc-for list="{{ tl.lanes }}" as="ln" hint-placeholder-count="5">
+            <button type="button" onClick="{{ ln.pick }}" style="display: flex; align-items: center; gap: 8px; height: 28px; padding: 0 8px 0 0; border: none; background: transparent; font: inherit; text-align: left; cursor: pointer; min-width: 0"><span style="flex: none; width: 7px; height: 7px; border-radius: 50%; background: {{ ln.dot }}"></span><span style="font-size: 12px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: {{ ln.fw }}; color: var(--ink-900, #071224); overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ ln.name }}</span></button>
+            <div style="position: relative; height: 28px; background: {{ ln.bg }}">
+              <sc-for list="{{ tl.grid }}" as="g" hint-placeholder-count="8"><span style="position: absolute; top: 0; bottom: 0; left: {{ g.x }}; width: 1px; background: var(--color-divider, #EBEEF4)"></span></sc-for>
+              <sc-for list="{{ ln.segs }}" as="sg" hint-placeholder-count="1">
+                <span class="tl-bar {{ sg.cls }}" title="{{ sg.tip }}" onClick="{{ ln.pick }}" style="position: absolute; top: 7px; height: 14px; left: {{ sg.x }}; width: {{ sg.w }}; border-radius: 2px; background-color: {{ sg.c }}; color: #FFFFFF; font-size: 10px; line-height: 14px; font-weight: 600; padding: 0 5px; box-sizing: border-box; overflow: hidden; white-space: nowrap">{{ sg.label }}</span>
+              </sc-for>
             </div>
-            <sc-for list="{{ tl.lanes }}" as="ln" hint-placeholder-count="5">
-              <span style="font-size: 12px; line-height: 26px; font-family: 'JetBrains Mono', ui-monospace, monospace; color: var(--ink-900, #071224); overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ ln.name }}</span>
-              <div style="position: relative; height: 26px; border-top: 1px solid var(--color-divider, #EBEEF4)">
-                <sc-for list="{{ tl.grid }}" as="g" hint-placeholder-count="4"><span style="position: absolute; top: 0; bottom: 0; left: {{ g.x }}; width: 1px; background: var(--color-divider, #EBEEF4)"></span></sc-for>
-                <sc-for list="{{ ln.segs }}" as="sg" hint-placeholder-count="1">
-                  <span class="tl-bar {{ sg.cls }}" title="{{ sg.tip }}" onClick="{{ ln.open }}" style="position: absolute; top: 5px; height: 16px; left: {{ sg.x }}; width: {{ sg.w }}; border-radius: 4px; background-color: {{ sg.c }}; color: #FFFFFF; font-size: 10px; line-height: 16px; padding: 0 6px; box-sizing: border-box; overflow: hidden; white-space: nowrap">{{ sg.label }}</span>
-                </sc-for>
-                <sc-if value="{{ ln.waiting }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: {{ tl.nowX }}; margin-left: 8px; font-size: 11px; line-height: 26px; color: var(--neutral-600, #51607B)">waiting</span></sc-if>
+          </sc-for>
+          <span></span>
+          <div style="position: relative; height: 0">
+            <span class="tl-now" style="position: absolute; left: {{ tl.nowX }}; bottom: 0; height: {{ tl.h }}; width: 1px; background: var(--color-primary, #1F63E8)"></span>
+            <span style="position: absolute; left: {{ tl.nowX }}; top: 4px; transform: translateX(-50%); font-size: 10px; font-weight: 600; font-family: 'JetBrains Mono', ui-monospace, monospace; color: #FFFFFF; background: var(--color-primary, #1F63E8); border-radius: 3px; padding: 1px 4px">{{ tl.nowT }}</span>
+          </div>
+        </div>
+      </section>
+
+      <section style="background: #FFFFFF; border: 1px solid var(--color-border, #DDE3EC); border-radius: 8px; display: flex; flex-direction: column; min-width: 0">
+        <div role="tablist" style="display: flex; gap: 20px; padding: 0 14px; border-bottom: 1px solid var(--color-border, #DDE3EC)">
+          <sc-for list="{{ tabs }}" as="tb" hint-placeholder-count="3">
+            <button type="button" role="tab" aria-selected="{{ tb.on }}" onClick="{{ tb.pick }}" style="display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0; border: none; border-bottom: 2px solid {{ tb.bc }}; margin-bottom: -1px; background: transparent; font: inherit; font-size: 13px; font-weight: {{ tb.fw }}; color: {{ tb.c }}; cursor: pointer">{{ tb.t }}<span style="font-size: 11px; font-weight: 600; padding: 0 6px; border-radius: 9px; background: var(--neutral-100, #EBEEF4); color: var(--neutral-700, #3A475E)">{{ tb.n }}</span></button>
+          </sc-for>
+        </div>
+        <div style="display: grid; grid-template-columns: minmax(0, 1fr) 440px; min-height: 380px">
+          <div role="table" style="display: flex; flex-direction: column; min-width: 0; border-right: 1px solid var(--color-border, #DDE3EC)">
+            <div role="row" style="display: grid; grid-template-columns: {{ list.cols }}; gap: 12px; align-items: center; height: 32px; padding: 0 14px; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; color: var(--neutral-600, #51607B); border-bottom: 1px solid var(--color-divider, #EBEEF4); background: var(--neutral-25, #FAFBFD)">
+              <sc-for list="{{ list.heads }}" as="hd" hint-placeholder-count="5"><span role="columnheader" style="text-align: {{ hd.al }}">{{ hd.t }}</span></sc-for>
+            </div>
+            <sc-for list="{{ list.rows }}" as="rw" hint-placeholder-count="6">
+              <button type="button" role="row" onClick="{{ rw.pick }}" aria-selected="{{ rw.on }}" style="display: grid; grid-template-columns: {{ list.cols }}; gap: 12px; align-items: center; min-height: 38px; padding: 0 14px 0 12px; border: none; border-left: 2px solid {{ rw.bl }}; border-bottom: 1px solid var(--color-divider, #EBEEF4); background: {{ rw.bg }}; font: inherit; font-size: 13px; text-align: left; color: var(--ink-900, #071224); cursor: pointer">
+                <sc-for list="{{ rw.cells }}" as="cl" hint-placeholder-count="5"><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: {{ cl.al }}; font-family: {{ cl.ff }}; color: {{ cl.c }}; font-weight: {{ cl.fw }}"><sc-if value="{{ cl.dot }}" hint-placeholder-val="{{ false }}"><span style="display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; vertical-align: 1px; background: {{ cl.dc }}"></span></sc-if>{{ cl.t }}</span></sc-for>
+              </button>
+            </sc-for>
+          </div>
+          <aside style="display: flex; flex-direction: column; gap: 14px; padding: 14px 16px; min-width: 0">
+            <div style="display: flex; align-items: center; gap: 8px">
+              <span style="font-size: 14px; font-weight: 600; font-family: 'JetBrains Mono', ui-monospace, monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ d.title }}</span>
+              <span style="margin-left: auto; display: inline-flex; align-items: center; gap: 6px; height: 20px; padding: 0 7px; border-radius: 4px; font-size: 11px; font-weight: 600; color: {{ d.tc }}; background: {{ d.tb }}"><span style="width: 6px; height: 6px; border-radius: 50%; background: {{ d.td }}"></span>{{ d.status }}</span>
+            </div>
+            <span style="margin-top: -10px; font-size: 12px; color: var(--neutral-600, #51607B)">{{ d.sub }}</span>
+            <sc-if value="{{ d.hasNote }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 8px 10px; border-left: 3px solid {{ d.td }}; background: {{ d.tb }}; font-size: 13px; line-height: 19px; color: {{ d.tc }}">{{ d.note }}</p></sc-if>
+            <dl style="margin: 0; display: grid; grid-template-columns: 120px minmax(0, 1fr); row-gap: 7px; column-gap: 12px; font-size: 13px">
+              <sc-for list="{{ d.facts }}" as="fc" hint-placeholder-count="4"><dt style="color: var(--neutral-600, #51607B)">{{ fc.k }}</dt><dd style="margin: 0; font-weight: 500; overflow-wrap: anywhere">{{ fc.v }}</dd></sc-for>
+            </dl>
+            <sc-if value="{{ d.hasCode }}" hint-placeholder-val="{{ false }}">
+              <div style="display: flex; flex-direction: column; border: 1px solid #1E2A44; border-radius: 6px; overflow: hidden">
+                <div style="display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 6px 0 12px; background: #111C33; color: #AEB9D0; font-size: 12px; font-weight: 500">
+                  {{ d.codeLabel }}
+                  <button type="button" onClick="{{ d.copy }}" style="margin-left: auto; display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px; border: 1px solid #2C3A5C; border-radius: 4px; background: transparent; font: inherit; font-size: 12px; color: #E6EBF5; cursor: pointer"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>{{ d.copyLabel }}</button>
+                </div>
+                <pre style="margin: 0; padding: 10px 12px; max-height: 220px; overflow: auto; background: #0B1324; color: #E6EBF5; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11.5px; line-height: 17px; white-space: pre-wrap; overflow-wrap: anywhere">{{ d.code }}</pre>
               </div>
-            </sc-for>
-          </div>
-          <div style="display: grid; grid-template-columns: 150px minmax(0, 1fr); column-gap: 12px; margin-top: -2px">
-            <span></span>
-            <div style="position: relative; height: 0">
-              <span class="tl-now" style="position: absolute; left: {{ tl.nowX }}; bottom: 0; height: {{ tl.h }}; width: 2px; margin-left: -1px; background: var(--color-primary, #1F63E8)"></span>
-              <span style="position: absolute; left: {{ tl.nowX }}; bottom: 2px; transform: translateX(-50%) translateY(100%); font-size: 10px; font-weight: 600; color: var(--color-primary, #1F63E8); background: #FFFFFF; padding: 0 3px">now {{ tl.nowT }}</span>
-            </div>
-          </div>
-        </section>
-      </sc-if>
-
-      <sc-if value="{{ hasSeg }}" hint-placeholder-val="{{ true }}">
-        <div style="display: flex; max-width: 100%; overflow-x: auto">
-          <div role="group" class="r-seg" style="padding: 3px; gap: 2px; background: var(--neutral-100, #EBEEF4); border-radius: 10px">
-            <sc-for list="{{ segs }}" as="o" hint-placeholder-count="3">
-              <button type="button" onClick="{{ o.pick }}" aria-pressed="{{ o.pressed }}" class="r-sb" style="border: none; border-radius: 8px; background: {{ o.bg }}; color: {{ o.c }}; box-shadow: {{ o.sh }}; font: inherit; font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer">{{ o.label }}</button>
-            </sc-for>
-          </div>
-        </div>
-      </sc-if>
-
-      <section aria-labelledby="card-h" style="background: #FFFFFF; border: 1px solid var(--color-border, #DDE3EC); border-radius: 16px; box-shadow: 0 1px 2px rgba(11, 31, 59, 0.04); overflow: hidden; display: flex; flex-direction: column; min-width: 0">
-        <sc-if value="{{ card.hasHead }}" hint-placeholder-val="{{ true }}">
-        <div class="r-ch" style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; border-bottom: 1px solid var(--color-border, #DDE3EC)">
-          <h2 id="card-h" style="margin: 0; font-size: 15px; line-height: 22px; font-weight: 600">{{ card.title }}</h2>
-          <span style="font-size: 13px; color: var(--neutral-600, #51607B)">{{ card.note }}</span>
-        </div>
-        </sc-if>
-        <sc-if value="{{ card.hasTools }}" hint-placeholder-val="{{ false }}">
-          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 16px; border-bottom: 1px solid var(--color-divider, #EBEEF4); background: var(--neutral-25, #FAFBFD)">
-            <label style="flex: 1 1 220px; min-width: 180px; display: flex; align-items: center; gap: 8px; height: 32px; box-sizing: border-box; padding: 0 10px; border: 1px solid var(--color-border, #DDE3EC); border-radius: 8px; background: #FFFFFF; color: var(--neutral-500, #6B7A93)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input type="search" placeholder="{{ card.search }}" aria-label="{{ card.search }}" style="flex: 1; min-width: 0; border: none; outline: none; background: transparent; font: inherit; font-size: 13px; color: var(--color-text, #0B1F3B)"></label>
-            <sc-for list="{{ card.filters }}" as="fl" hint-placeholder-count="2">
-              <button type="button" aria-haspopup="listbox" style="display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border: 1px solid var(--color-border, #DDE3EC); border-radius: 8px; background: #FFFFFF; font: inherit; font-size: 13px; color: var(--neutral-600, #51607B); white-space: nowrap; cursor: pointer">{{ fl.k }}<span style="font-weight: 600; color: var(--color-text, #0B1F3B)">{{ fl.v }}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
-            </sc-for>
-            <sc-if value="{{ card.hasBulk }}" hint-placeholder-val="{{ false }}">
-              <button type="button" onClick="{{ card.bulk }}" style="display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border: 1px solid var(--color-primary, #1F63E8); border-radius: 8px; background: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600; color: var(--blue-700, #103F9E); white-space: nowrap; cursor: pointer">{{ card.bulkLabel }}</button>
             </sc-if>
-          </div>
-        </sc-if>
-        <sc-if value="{{ card.isForm }}" hint-placeholder-val="{{ false }}">
-          <div style="display: flex; align-items: stretch; min-width: 0">
-            <div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column">
-              <sc-for list="{{ form.sections }}" as="fs" hint-placeholder-count="4">
-                <fieldset style="margin: 0; border: none; border-top: 1px solid {{ fs.bt }}; padding: 14px 18px 16px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
-                  <legend style="float: left; width: 100%; padding: 0; display: flex; align-items: center; gap: 10px">
-                    <span style="flex: none; width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--color-primary-tint, #EAF1FE); color: var(--blue-700, #103F9E); font-size: 12px; font-weight: 700">{{ fs.n }}</span>
-                    <span style="flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px"><span style="font-size: 14px; line-height: 20px; font-weight: 600">{{ fs.title }}</span><span style="font-size: 12px; color: var(--neutral-600, #51607B)">{{ fs.sub }}</span></span>
-                  </legend>
-                  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; padding-left: 32px">
-                    <sc-for list="{{ fs.fields }}" as="fd" hint-placeholder-count="3">
-                      <div style="grid-column: {{ fd.span }}; min-width: 0; display: flex; flex-direction: column; gap: 5px">
-                        <sc-if value="{{ fd.hasLabel }}" hint-placeholder-val="{{ true }}">
-                          <span style="font-size: 12px; line-height: 16px; font-weight: 600; color: var(--neutral-700, #3A475E)">{{ fd.label }}</span>
-                        </sc-if>
-                        <sc-if value="{{ fd.isSelect }}" hint-placeholder-val="{{ true }}">
-                          <select aria-label="{{ fd.label }}" value="{{ fd.val }}" onChange="{{ fd.change }}" style="box-sizing: border-box; width: 100%; height: 34px; padding: 0 10px; border: 1px solid var(--color-border-strong, #C7D0DE); border-radius: 8px; background: #FFFFFF; font: inherit; font-size: 13px; color: var(--color-text, #0B1F3B); cursor: pointer">
-                            <sc-for list="{{ fd.opts }}" as="fo" hint-placeholder-count="3">
-                              <option value="{{ fo.v }}">{{ fo.t }}</option>
-                            </sc-for>
-                          </select>
-                        </sc-if>
-                        <sc-if value="{{ fd.isText }}" hint-placeholder-val="{{ false }}">
-                          <input type="text" aria-label="{{ fd.label }}" value="{{ fd.val }}" placeholder="{{ fd.ph }}" onChange="{{ fd.change }}" style="box-sizing: border-box; width: 100%; height: 34px; padding: 0 10px; border: 1px solid var(--color-border-strong, #C7D0DE); border-radius: 8px; background: #FFFFFF; font: inherit; font-size: 13px; font-family: {{ fd.ff }}; color: var(--color-text, #0B1F3B)">
-                        </sc-if>
-                        <sc-if value="{{ fd.isSeg }}" hint-placeholder-val="{{ false }}">
-                          <div role="radiogroup" aria-label="{{ fd.label }}" style="display: flex; flex-wrap: wrap; gap: 6px">
-                            <sc-for list="{{ fd.opts }}" as="fo" hint-placeholder-count="3">
-                              <button type="button" role="radio" aria-checked="{{ fo.on }}" onClick="{{ fo.pick }}" style="min-height: 30px; padding: 0 11px; border: 1px solid {{ fo.bd }}; border-radius: 8px; background: {{ fo.bg }}; color: {{ fo.c }}; font: inherit; font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer">{{ fo.t }}</button>
-                            </sc-for>
-                          </div>
-                        </sc-if>
-                        <sc-if value="{{ fd.isChecks }}" hint-placeholder-val="{{ false }}">
-                          <div style="display: flex; flex-direction: column; border: 1px solid var(--color-border, #DDE3EC); border-radius: 10px; overflow: hidden">
-                            <sc-for list="{{ fd.opts }}" as="fo" hint-placeholder-count="3">
-                              <button type="button" role="checkbox" aria-checked="{{ fo.on }}" onClick="{{ fo.pick }}" style="display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 12px; border: none; border-top: 1px solid {{ fo.bt }}; background: {{ fo.rbg }}; font: inherit; text-align: left; cursor: pointer">
-                                <span style="flex: none; width: 16px; height: 16px; box-sizing: border-box; border-radius: 4px; border: 1.5px solid {{ fo.bd }}; background: {{ fo.bg }}; display: inline-flex; align-items: center; justify-content: center; color: #FFFFFF; font-size: 11px; font-weight: 700">{{ fo.mark }}</span>
-                                <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 13px; font-weight: 600; color: var(--color-text, #0B1F3B)">{{ fo.t }}</span><span style="font-size: 12px; color: var(--neutral-600, #51607B); font-family: 'JetBrains Mono', ui-monospace, monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ fo.sub }}</span></span>
-                                <span style="flex: none; font-size: 11px; font-weight: 600; border-radius: 999px; padding: 2px 8px; color: {{ fo.tc }}; background: {{ fo.tb }}">{{ fo.tag }}</span>
-                              </button>
-                            </sc-for>
-                          </div>
-                        </sc-if>
-                        <sc-if value="{{ fd.isChips }}" hint-placeholder-val="{{ false }}">
-                          <div role="group" aria-label="{{ fd.label }}" style="display: flex; flex-wrap: wrap; gap: 6px">
-                            <sc-for list="{{ fd.opts }}" as="fo" hint-placeholder-count="4">
-                              <button type="button" role="checkbox" aria-checked="{{ fo.on }}" onClick="{{ fo.pick }}" style="display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 10px; border: 1px solid {{ fo.bd }}; border-radius: 8px; background: {{ fo.rbg }}; color: var(--color-text, #0B1F3B); font: inherit; font-size: 13px; white-space: nowrap; cursor: pointer"><span style="flex: none; width: 14px; height: 14px; box-sizing: border-box; border-radius: 3px; border: 1.5px solid {{ fo.bd }}; background: {{ fo.bg }}; display: inline-flex; align-items: center; justify-content: center; color: #FFFFFF; font-size: 10px; font-weight: 700">{{ fo.mark }}</span>{{ fo.t }}</button>
-                            </sc-for>
-                          </div>
-                        </sc-if>
-                        <sc-if value="{{ fd.isStep }}" hint-placeholder-val="{{ false }}">
-                          <div style="display: flex; align-items: center; gap: 8px">
-                            <div style="display: inline-flex; align-items: center; border: 1px solid var(--color-border-strong, #C7D0DE); border-radius: 8px; overflow: hidden; background: #FFFFFF">
-                              <button type="button" aria-label="Less" onClick="{{ fd.dec }}" style="width: 32px; height: 32px; border: none; background: var(--neutral-25, #FAFBFD); font: inherit; font-size: 16px; color: var(--neutral-700, #3A475E); cursor: pointer">&#8722;</button>
-                              <span style="min-width: 52px; text-align: center; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums">{{ fd.val }}</span>
-                              <button type="button" aria-label="More" onClick="{{ fd.inc }}" style="width: 32px; height: 32px; border: none; background: var(--neutral-25, #FAFBFD); font: inherit; font-size: 16px; color: var(--neutral-700, #3A475E); cursor: pointer">+</button>
-                            </div>
-                            <span style="font-size: 12px; color: var(--neutral-600, #51607B)">{{ fd.unit }}</span>
-                          </div>
-                        </sc-if>
-                        <sc-if value="{{ fd.isSwitch }}" hint-placeholder-val="{{ false }}">
-                          <button type="button" role="switch" aria-checked="{{ fd.pressed }}" onClick="{{ fd.flip }}" style="display: flex; align-items: flex-start; gap: 10px; padding: 0; border: none; background: none; font: inherit; text-align: left; cursor: pointer">
-                            <span style="position: relative; flex: none; width: 32px; height: 18px; margin-top: 1px; border-radius: 999px; background: {{ fd.track }}"><span style="position: absolute; top: 2px; left: {{ fd.knob }}px; width: 14px; height: 14px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 2px rgba(11, 31, 59, 0.25)"></span></span>
-                            <span style="display: flex; flex-direction: column; gap: 1px"><span style="font-size: 13px; font-weight: 600; color: var(--color-text, #0B1F3B)">{{ fd.sw }}</span><span style="font-size: 12px; line-height: 17px; color: var(--neutral-600, #51607B)">{{ fd.swNote }}</span></span>
-                          </button>
-                        </sc-if>
-                        <sc-if value="{{ fd.isNote }}" hint-placeholder-val="{{ false }}">
-                          <p style="margin: 0; padding: 8px 12px; border-radius: 8px; font-size: 12px; line-height: 18px; background: {{ fd.nb }}; color: {{ fd.nc }}">{{ fd.note }}</p>
-                        </sc-if>
-                        <sc-if value="{{ fd.hasHelp }}" hint-placeholder-val="{{ false }}">
-                          <span style="font-size: 12px; line-height: 17px; color: var(--neutral-600, #51607B)">{{ fd.help }}</span>
-                        </sc-if>
-                      </div>
-                    </sc-for>
-                  </div>
-                </fieldset>
-              </sc-for>
-            </div>
-            <aside aria-label="Summary" style="flex: 0 0 300px; min-width: 0; box-sizing: border-box; padding: 14px 16px 16px; border-left: 1px solid var(--color-border, #DDE3EC); background: var(--neutral-25, #FAFBFD); display: flex; flex-direction: column; gap: 12px">
-              <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--neutral-600, #51607B)">{{ form.sumTitle }}</span>
-              <dl style="margin: 0; display: flex; flex-direction: column; gap: 6px">
-                <sc-for list="{{ form.facts }}" as="sm" hint-placeholder-count="4">
-                  <div style="display: flex; gap: 8px; font-size: 12px; line-height: 17px"><dt style="flex: 0 0 92px; color: var(--neutral-600, #51607B)">{{ sm.k }}</dt><dd style="margin: 0; flex: 1; min-width: 0; font-weight: 500; overflow-wrap: anywhere">{{ sm.v }}</dd></div>
-                </sc-for>
-              </dl>
-              <div style="display: flex; flex-direction: column; gap: 4px">
-                <span style="font-size: 12px; font-weight: 600; color: var(--neutral-700, #3A475E)">{{ form.prevLabel }}</span>
-                <code style="display: block; padding: 8px 10px; border-radius: 8px; background: var(--ink-900, #071224); color: #D7E3FA; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11.5px; line-height: 17px; white-space: pre-wrap; overflow-wrap: anywhere">{{ form.preview }}</code>
-              </div>
-              <div style="display: flex; flex-direction: column; gap: 6px">
-                <span style="font-size: 12px; font-weight: 600; color: var(--neutral-700, #3A475E)">{{ form.stepsLabel }}</span>
-                <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px">
-                  <sc-for list="{{ form.steps }}" as="sm" hint-placeholder-count="5">
-                    <li style="display: flex; gap: 8px; font-size: 12px; line-height: 17px"><span style="flex: none; width: 18px; height: 18px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; background: {{ sm.cb }}; color: {{ sm.cc }}">{{ sm.n }}</span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-weight: 600">{{ sm.t }}</span><span style="color: var(--neutral-600, #51607B); overflow-wrap: anywhere">{{ sm.sub }}</span></span></li>
-                  </sc-for>
-                </ol>
-              </div>
-              <sc-if value="{{ form.hasMsg }}" hint-placeholder-val="{{ false }}">
-                <p style="margin: 0; padding: 8px 10px; border-radius: 8px; font-size: 12px; line-height: 17px; background: {{ form.mb }}; color: {{ form.mc }}">{{ form.msg }}</p>
-              </sc-if>
-              <div style="display: flex; gap: 8px; margin-top: auto">
-                <button type="button" onClick="{{ form.dry }}" style="flex: 1; min-height: 38px; border: 1px solid var(--color-border-strong, #C7D0DE); border-radius: 10px; background: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600; color: var(--color-text, #0B1F3B); cursor: pointer">{{ form.dryLabel }}</button>
-                <button type="button" onClick="{{ form.go }}" style="flex: 1.4; min-height: 38px; border: none; border-radius: 10px; background: {{ form.goBg }}; font: inherit; font-size: 13px; font-weight: 600; color: #FFFFFF; cursor: pointer">{{ form.goLabel }}</button>
-              </div>
-            </aside>
-          </div>
-        </sc-if>
-        <sc-if value="{{ card.isLog }}" hint-placeholder-val="{{ false }}">
-          <div style="overflow-x: auto; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; line-height: 18px">
-            <div style="padding: 6px 16px; white-space: pre; color: var(--neutral-500, #6B7A93); background: var(--neutral-25, #FAFBFD); border-bottom: 1px solid var(--color-divider, #EBEEF4)">{{ card.logHead }}</div>
-            <sc-for list="{{ card.rows }}" as="r" hint-placeholder-count="10">
-              <button type="button" title="{{ r.line }}" onClick="{{ r.open }}" onMouseEnter="{{ r.enter }}" onMouseLeave="{{ r.leave }}" style="display: flex; gap: 12px; width: 100%; box-sizing: border-box; padding: 4px 16px; border: none; border-top: 1px solid {{ r.bt }}; background: {{ r.lbg }}; font: inherit; text-align: left; cursor: pointer; white-space: pre; color: var(--color-text, #0B1F3B)"><span style="flex: none; color: var(--neutral-600, #51607B)">{{ r.ts }}</span><span style="flex: none; width: 40px; font-weight: 700; color: {{ r.lc }}">{{ r.lvl }}</span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis">{{ r.line }}</span></button>
-            </sc-for>
-          </div>
-          <sc-if value="{{ card.hasPager }}" hint-placeholder-val="{{ false }}">
-            <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 16px; border-top: 1px solid var(--color-divider, #EBEEF4); font-size: 12px; color: var(--neutral-600, #51607B); font-variant-numeric: tabular-nums"><span>{{ card.pager }}</span><span>Newest first · times in UTC</span></div>
-          </sc-if>
-        </sc-if>
-        <sc-if value="{{ card.isTable }}" hint-placeholder-val="{{ false }}">
-          <div style="overflow-x: auto">
-            <table style="width: 100%; border-collapse: collapse; font-size: 13px; line-height: 18px">
-              <thead>
-                <tr style="background: var(--neutral-25, #FAFBFD)">
-                  <sc-for list="{{ card.heads }}" as="th" hint-placeholder-count="8">
-                    <th scope="col" style="padding: 8px 12px; text-align: {{ th.al }}; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--neutral-600, #51607B); white-space: nowrap; border-bottom: 1px solid var(--color-border, #DDE3EC)">{{ th.t }}</th>
-                  </sc-for>
-                </tr>
-              </thead>
-              <tbody>
-                <sc-for list="{{ card.rows }}" as="r" hint-placeholder-count="10">
-                  <tr title="{{ r.tip }}" onMouseEnter="{{ r.enter }}" onMouseLeave="{{ r.leave }}" style="background: {{ r.bg }}; border-top: 1px solid var(--color-divider, #EBEEF4)">
-                    <td style="padding: 0 12px; height: 38px; white-space: nowrap"><button type="button" onClick="{{ r.open }}" style="border: none; background: none; padding: 0; font: inherit; font-weight: 600; color: var(--color-text-link, #1450C9); cursor: pointer; text-align: left">{{ r.name }}</button></td>
-                    <sc-for list="{{ r.cells }}" as="cl" hint-placeholder-count="4">
-                      <td style="padding: 0 12px; height: 38px; white-space: nowrap; text-align: {{ cl.al }}; color: var(--neutral-700, #3A475E); font-variant-numeric: tabular-nums; font-family: {{ cl.ff }}">{{ cl.t }}</td>
-                    </sc-for>
-                    <td style="padding: 0 12px; height: 38px; white-space: nowrap"><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; border-radius: 999px; padding: 2px 9px; color: {{ r.tc }}; background: {{ r.tb }}"><span style="width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex: none; background: {{ r.td }}"></span>{{ r.status }}</span></td>
-                    <sc-for list="{{ r.routes }}" as="ro" hint-placeholder-count="3">
-                      <td style="padding: 0 12px; height: 38px; text-align: center">
-                        <sc-if value="{{ ro.has }}" hint-placeholder-val="{{ true }}">
-                          <button type="button" role="switch" aria-checked="{{ ro.pressed }}" aria-label="{{ ro.aria }}" title="{{ ro.aria }}" onClick="{{ ro.flip }}" style="position: relative; width: 32px; height: 18px; border: none; border-radius: 999px; padding: 0; background: {{ ro.track }}; cursor: pointer; vertical-align: middle"><span style="position: absolute; top: 2px; left: {{ ro.knob }}px; width: 14px; height: 14px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 2px rgba(11, 31, 59, 0.25)"></span></button>
-                        </sc-if>
-                      </td>
-                    </sc-for>
-                  </tr>
-                </sc-for>
-              </tbody>
-            </table>
-          </div>
-          <sc-if value="{{ card.hasPager }}" hint-placeholder-val="{{ false }}">
-            <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 16px; border-top: 1px solid var(--color-divider, #EBEEF4); font-size: 12px; color: var(--neutral-600, #51607B); font-variant-numeric: tabular-nums">
-              <span>{{ card.pager }}</span>
-              <span style="display: flex; gap: 4px"><button type="button" aria-label="Previous page" disabled style="width: 28px; height: 28px; border: 1px solid var(--color-border, #DDE3EC); border-radius: 6px; background: #FFFFFF; color: var(--neutral-300, #C7D0DE); font: inherit; cursor: default">&#8249;</button><button type="button" aria-label="Next page" style="width: 28px; height: 28px; border: 1px solid var(--color-border, #DDE3EC); border-radius: 6px; background: #FFFFFF; color: var(--neutral-700, #3A475E); font: inherit; cursor: pointer">&#8250;</button></span>
-            </div>
-          </sc-if>
-        </sc-if>
-        <sc-if value="{{ card.isRows }}" hint-placeholder-val="{{ true }}">
-          <ul style="margin: 0; padding: 0; list-style: none">
-            <sc-for list="{{ card.rows }}" as="r" hint-placeholder-count="6">
-              <li style="border-top: 1px solid {{ r.bt }}; display: flex; flex-wrap: wrap; align-items: center; background: {{ r.bg }}">
-                <button type="button" onClick="{{ r.open }}" onMouseEnter="{{ r.enter }}" onMouseLeave="{{ r.leave }}" class="r-rp" style="flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 12px; border: none; background: {{ r.bg }}; font: inherit; color: inherit; text-align: left; cursor: pointer">
-                  <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
-                    <span class="r-rn" style="font-size: 14px; line-height: 20px; font-weight: 600">{{ r.name }}</span>
-                    <span class="r-meta" style="line-height: 17px; color: var(--neutral-600, #51607B)">{{ r.meta }}</span>
-                    <sc-if value="{{ r.hasBar }}" hint-placeholder-val="{{ false }}">
-                      <span style="position: relative; display: block; height: 6px; margin-top: 4px; border-radius: 999px; background: var(--color-divider, #EBEEF4); overflow: hidden"><span style="position: absolute; top: 0; bottom: 0; left: {{ r.bo }}%; width: {{ r.bw }}%; border-radius: 999px; background: {{ r.bc }}"></span></span>
-                    </sc-if>
-                  </span>
-                  <sc-if value="{{ r.showLead }}" hint-placeholder-val="{{ false }}">
-                    <span class="r-lead" style="flex: none; width: 88px; text-align: right; font-size: 13px; color: var(--neutral-700, #3A475E); font-variant-numeric: tabular-nums">{{ r.lead }}</span>
-                  </sc-if>
-                  <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; border-radius: 999px; padding: 3px 10px; white-space: nowrap; color: {{ r.tc }}; background: {{ r.tb }}"><span style="width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex: none; background: {{ r.td }}"></span>{{ r.status }}</span>
-                  <span style="flex: none; color: var(--neutral-400, #9AA6BC); display: flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M9 6l6 6-6 6"></path></svg></span>
-                </button>
-                <sc-if value="{{ r.hasRoutes }}" hint-placeholder-val="{{ false }}">
-                  <span class="r-routes" role="group" aria-label="{{ r.routesAria }}" style="display: flex; align-items: center; gap: 6px">
-                    <sc-for list="{{ r.routes }}" as="ro" hint-placeholder-count="2">
-                      <button type="button" aria-pressed="{{ ro.pressed }}" aria-label="{{ ro.aria }}" title="{{ ro.aria }}" onClick="{{ ro.flip }}" class="r-rt" style="display: inline-flex; align-items: center; gap: 6px; border: 1px solid {{ ro.bd }}; border-radius: 999px; background: {{ ro.bg }}; color: {{ ro.c }}; font: inherit; font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer"><span style="width: 8px; height: 8px; border-radius: 50%; flex: none; background: {{ ro.dot }}"></span>{{ ro.label }}</button>
-                    </sc-for>
-                  </span>
-                </sc-if>
-              </li>
-            </sc-for>
-          </ul>
-          <sc-if value="{{ card.hasPager }}" hint-placeholder-val="{{ false }}">
-            <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 16px; border-top: 1px solid var(--color-divider, #EBEEF4); font-size: 12px; color: var(--neutral-600, #51607B); font-variant-numeric: tabular-nums">
-              <span>{{ card.pager }}</span>
-              <span style="display: flex; gap: 4px"><button type="button" aria-label="Previous page" disabled style="width: 28px; height: 28px; border: 1px solid var(--color-border, #DDE3EC); border-radius: 6px; background: #FFFFFF; color: var(--neutral-300, #C7D0DE); font: inherit; cursor: default">&#8249;</button><button type="button" aria-label="Next page" style="width: 28px; height: 28px; border: 1px solid var(--color-border, #DDE3EC); border-radius: 6px; background: #FFFFFF; color: var(--neutral-700, #3A475E); font: inherit; cursor: pointer">&#8250;</button></span>
-            </div>
-          </sc-if>
-          <sc-if value="{{ card.hasMore }}" hint-placeholder-val="{{ false }}">
-            <button type="button" onClick="{{ card.more }}" style="min-height: 44px; border: none; border-top: 1px solid var(--color-divider, #EBEEF4); background: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600; color: var(--color-text-link, #1450C9); cursor: pointer">{{ card.moreLabel }}</button>
-          </sc-if>
-        </sc-if>
-        <sc-if value="{{ card.isChart }}" hint-placeholder-val="{{ false }}">
-          <div class="r-cp" style="display: flex; flex-direction: column; gap: 10px">
-            <div class="r-bars" style="display: flex; align-items: flex-end; height: 200px; border-bottom: 1px solid var(--color-border-strong, #C7D0DE)">
-              <sc-for list="{{ chart.bars }}" as="b" hint-placeholder-count="24">
-                <button type="button" aria-label="{{ b.aria }}" aria-pressed="{{ b.on }}" onClick="{{ b.pick }}" onMouseEnter="{{ b.pick }}" onFocus="{{ b.pick }}" style="flex: 1 1 0; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding: 0; border: none; background: transparent; cursor: pointer">
-                  <span style="display: flex; flex-direction: column; width: 100%; height: {{ b.h }}%; border-radius: 3px 3px 0 0; overflow: hidden; background: {{ b.fill }}"><span style="display: block; height: {{ b.fh }}%; background: #E5484D"></span></span>
-                </button>
-              </sc-for>
-            </div>
-            <div style="display: flex; justify-content: space-between; font-size: 12px; color: var(--neutral-600, #51607B)"><span>{{ chart.a0 }}</span><span>{{ chart.a1 }}</span><span>{{ chart.a2 }}</span></div>
-            <div style="display: flex; align-items: center; gap: 8px">
-            <p aria-live="polite" style="margin: 0; flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 10px 12px; border-radius: 10px; background: var(--color-bg-subtle, #F4F6FA); font-size: 13px; line-height: 19px">
-            <span style="width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex: none; width: 8px; height: 8px; background: {{ chart.rdot }}"></span><span style="font-weight: 600">{{ chart.rt }}</span><span style="color: var(--neutral-700, #3A475E)">{{ chart.rv }}</span>
-          </p>
-            <button type="button" aria-label="Previous" onClick="{{ chart.prev }}" style="width: 40px; height: 40px; flex: none; display: flex; align-items: center; justify-content: center; border: 1px solid var(--color-border, #DDE3EC); border-radius: 8px; background: #FFFFFF; color: var(--ink-900, #071224); cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M15 6l-6 6 6 6"></path></svg></button>
-            <button type="button" aria-label="Next" onClick="{{ chart.next }}" style="width: 40px; height: 40px; flex: none; display: flex; align-items: center; justify-content: center; border: 1px solid var(--color-border, #DDE3EC); border-radius: 8px; background: #FFFFFF; color: var(--ink-900, #071224); cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M9 6l6 6-6 6"></path></svg></button>
-          </div>
-          </div>
-        </sc-if>
-        <sc-if value="{{ card.isGrid }}" hint-placeholder-val="{{ false }}">
-          <div class="r-cp" style="display: flex; flex-direction: column; gap: 14px">
-            <div style="display: flex; flex-wrap: wrap; gap: 4px">
-              <sc-for list="{{ grid.cells }}" as="g" hint-placeholder-count="90">
-                <button type="button" aria-label="{{ g.aria }}" aria-pressed="{{ g.on }}" onClick="{{ g.pick }}" onMouseEnter="{{ g.pick }}" onFocus="{{ g.pick }}" class="r-cell" style="padding: 0; border: none; border-radius: 4px; background: {{ g.fill }}; box-shadow: {{ g.ring }}; cursor: pointer"></button>
-              </sc-for>
-            </div>
-            <div style="display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--neutral-700, #3A475E)">
-              <sc-for list="{{ grid.legend }}" as="lg" hint-placeholder-count="4">
-                <span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: {{ lg.c }}"></span>{{ lg.label }}</span>
-              </sc-for>
-            </div>
-            <div style="display: flex; align-items: center; gap: 8px">
-            <p aria-live="polite" style="margin: 0; flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 10px 12px; border-radius: 10px; background: var(--color-bg-subtle, #F4F6FA); font-size: 13px; line-height: 19px">
-            <span style="width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex: none; width: 8px; height: 8px; background: {{ grid.rdot }}"></span><span style="font-weight: 600">{{ grid.rt }}</span><span style="color: var(--neutral-700, #3A475E)">{{ grid.rv }}</span>
-          </p>
-            <button type="button" aria-label="Previous" onClick="{{ grid.prev }}" style="width: 40px; height: 40px; flex: none; display: flex; align-items: center; justify-content: center; border: 1px solid var(--color-border, #DDE3EC); border-radius: 8px; background: #FFFFFF; color: var(--ink-900, #071224); cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M15 6l-6 6 6 6"></path></svg></button>
-            <button type="button" aria-label="Next" onClick="{{ grid.next }}" style="width: 40px; height: 40px; flex: none; display: flex; align-items: center; justify-content: center; border: 1px solid var(--color-border, #DDE3EC); border-radius: 8px; background: #FFFFFF; color: var(--ink-900, #071224); cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M9 6l6 6-6 6"></path></svg></button>
-          </div>
-          </div>
-        </sc-if>
-        <sc-if value="{{ card.isLanes }}" hint-placeholder-val="{{ false }}">
-          <div class="r-cp" style="display: flex; flex-direction: column; gap: 16px">
-            <div class="r-lanes" style="display: grid; gap: 16px 24px">
-              <sc-for list="{{ lanes.cols }}" as="col" hint-placeholder-count="3">
-                <div style="min-width: 0; display: flex; flex-direction: column; gap: 8px">
-                  <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--neutral-600, #51607B)">{{ col.label }}</span>
-                  <div class="r-ldir" style="display: flex; flex-wrap: wrap; gap: 6px">
-                    <sc-for list="{{ col.nodes }}" as="nd" hint-placeholder-count="6">
-                      <button type="button" aria-pressed="{{ nd.on }}" onClick="{{ nd.pick }}" onMouseEnter="{{ nd.pick }}" onFocus="{{ nd.pick }}" style="max-width: 100%; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; box-sizing: border-box; padding: 0 12px; border: 1px solid {{ nd.bd }}; border-radius: 8px; background: {{ nd.bg }}; font: inherit; font-size: 13px; font-weight: 500; color: var(--ink-900, #071224); text-align: left; cursor: pointer"><span style="width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex: none; background: {{ nd.td }}"></span><span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ nd.name }}</span></button>
-                    </sc-for>
+            <sc-if value="{{ d.hasSegs }}" hint-placeholder-val="{{ false }}">
+              <sc-for list="{{ d.segs }}" as="sg" hint-placeholder-count="1">
+                <div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 600">{{ sg.legend }}</span>
+                  <div role="group" style="display: inline-flex; align-self: flex-start; border: 1px solid var(--color-border-strong, #C7D0DE); border-radius: 6px; overflow: hidden">
+                    <sc-for list="{{ sg.opts }}" as="po" hint-placeholder-count="3"><button type="button" onClick="{{ po.pick }}" aria-pressed="{{ po.on }}" style="height: 28px; padding: 0 12px; border: none; border-right: 1px solid var(--color-border, #DDE3EC); background: {{ po.bg }}; font: inherit; font-size: 12px; font-weight: 500; color: {{ po.c }}; cursor: pointer">{{ po.t }}</button></sc-for>
                   </div>
                 </div>
               </sc-for>
-            </div>
-            <p aria-live="polite" style="margin: 0; flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 10px 12px; border-radius: 10px; background: var(--color-bg-subtle, #F4F6FA); font-size: 13px; line-height: 19px">
-            <span style="width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex: none; width: 8px; height: 8px; background: {{ lanes.rdot }}"></span><span style="font-weight: 600">{{ lanes.rt }}</span><span style="color: var(--neutral-700, #3A475E)">{{ lanes.rv }}</span>
-          </p>
-            <sc-if value="{{ lanes.hasLink }}" hint-placeholder-val="{{ false }}">
-              <a href="{{ lanes.href }}" style="align-self: flex-start; font-size: 13px; font-weight: 600">{{ lanes.linkLabel }}</a>
             </sc-if>
-          </div>
-        </sc-if>
-        <sc-if value="{{ card.isFlow }}" hint-placeholder-val="{{ false }}">
-          <div class="r-cp" style="display: flex; flex-direction: column; gap: 14px">
-            <div style="overflow-x: auto; margin: 0 -4px; padding: 0 4px">
-              <div role="group" aria-label="Lineage flowchart" style="position: relative; min-width: 760px; height: {{ flow.h }}px">
-                <sc-for list="{{ flow.heads }}" as="fh" hint-placeholder-count="4">
-                  <span style="position: absolute; top: 0; left: {{ fh.left }}; width: {{ fh.w }}; font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace); font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--neutral-500, #6E7B94)">{{ fh.label }}</span>
-                </sc-for>
-                <svg viewBox="{{ flow.vb }}" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible">
-                  <path d="{{ flow.dOff }}" fill="none" stroke="var(--neutral-300, #C7D0DE)" stroke-width="1.5" vector-effect="non-scaling-stroke"></path>
-                  <path d="{{ flow.dDash }}" fill="none" stroke="var(--neutral-300, #C7D0DE)" stroke-width="1.5" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"></path>
-                  <path d="{{ flow.dOn }}" fill="none" stroke="var(--color-primary, #1F63E8)" stroke-width="2" vector-effect="non-scaling-stroke"></path>
-                  <path d="{{ flow.dDashOn }}" fill="none" stroke="var(--color-primary, #1F63E8)" stroke-width="2" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"></path>
-                </svg>
-                <sc-for list="{{ flow.nodes }}" as="fn" hint-placeholder-count="12">
-                  <button type="button" aria-pressed="{{ fn.on }}" onClick="{{ fn.pick }}" onFocus="{{ fn.pick }}" style="position: absolute; left: {{ fn.left }}; top: {{ fn.top }}px; width: {{ fn.w }}; height: 44px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 10px; border: 1px solid {{ fn.bd }}; border-radius: 10px; background: {{ fn.bg }}; box-shadow: {{ fn.sh }}; opacity: {{ fn.op }}; font: inherit; color: var(--ink-900, #071224); text-align: left; cursor: pointer">
-                    <span style="width: 8px; height: 8px; border-radius: 50%; flex: none; background: {{ fn.td }}"></span>
-                    <span style="min-width: 0; display: flex; flex-direction: column">
-                      <span style="font-size: 12px; line-height: 16px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ fn.label }}</span>
-                      <span style="font-size: 11px; line-height: 14px; color: var(--neutral-600, #51607B); overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ fn.sub }}</span>
-                    </span>
-                  </button>
-                </sc-for>
-              </div>
-            </div>
-            <p aria-live="polite" style="margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 10px 12px; border-radius: 10px; background: var(--color-bg-subtle, #F4F6FA); font-size: 13px; line-height: 19px">
-              <span style="width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: none; background: {{ flow.rdot }}"></span><span style="font-weight: 600">{{ flow.rt }}</span><span style="color: var(--neutral-700, #3A475E)">{{ flow.rv }}</span>
-            </p>
-            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; font-size: 12px; color: var(--neutral-600, #51607B)">
-              <span style="display: inline-flex; align-items: center; gap: 6px"><svg width="24" height="8" aria-hidden="true"><path d="M0 4h24" stroke="var(--neutral-400, #9AA6BC)" stroke-width="1.5"></path></svg>Runs right after its parent</span>
-              <span style="display: inline-flex; align-items: center; gap: 6px"><svg width="24" height="8" aria-hidden="true"><path d="M0 4h24" stroke="var(--neutral-400, #9AA6BC)" stroke-width="1.5" stroke-dasharray="5 5"></path></svg>Auto dbt off, runs on its own schedule</span>
-              <sc-if value="{{ flow.hasLink }}" hint-placeholder-val="{{ false }}">
-                <a href="{{ flow.href }}" style="margin-left: auto; font-size: 13px; font-weight: 600">{{ flow.linkLabel }}</a>
-              </sc-if>
-            </div>
-          </div>
-        </sc-if>
+            <sc-if value="{{ d.hasAct }}" hint-placeholder-val="{{ false }}">
+              <div style="display: flex; gap: 8px; margin-top: auto"><input type="text" placeholder="Reason (saved in the activity log)" style="flex: 1; min-width: 0; height: 32px; padding: 0 10px; border: 1px solid var(--color-border-strong, #C7D0DE); border-radius: 6px; font: inherit; font-size: 13px"><button type="button" style="height: 32px; padding: 0 14px; border: none; border-radius: 6px; background: var(--color-primary, #1F63E8); font: inherit; font-size: 13px; font-weight: 600; color: #FFFFFF; cursor: pointer">{{ d.act }}</button></div>
+            </sc-if>
+          </aside>
+        </div>
       </section>
     </main>
   </div>
@@ -552,82 +279,118 @@ class Component extends DCLogic {
     this.state = Object.assign({ pk: null, navOpen: false, hov: null, sel: null, all: false }, this.init());
   }
   init() {
-    return { view: 'steps', act: 'rerun', sa: 'retry', bs: '5000' };
+    return { tab: 'steps', sel: 2, act: 'rerun', bs: '5000' };
   }
   data() {
-    const ERR = 'ActivityError: copy_into_snowflake failed (attempt 2 of 5)\n  cause: ApplicationError: OperationalError 000630, retryable\n  last heartbeat 11:13:58: rows_loaded=0 status=QUEUED warehouse=LOAD_S\n\n  File "tdf/assets/ingest.py", line 212, in copy_into_snowflake\n    cur.execute(copy_sql, timeout=240)\n  File "snowflake/connector/cursor.py", line 1083, in execute\n    raise OperationalError("000630: Statement reached its statement or warehouse timeout of 240 second(s) and was canceled.")';
-
-    const steps = [
-      { name: 'fetch_since_cursor', meta: 'Intercom API · 1m 10s', k: 'ok', status: 'Done', lead: '11:02',
-        p: { title: 'fetch_since_cursor', sub: 'Activity, attempt 1', k: 'ok', status: 'Done', facts: [['Started', '11:02:00'], ['Took', '1m 10s'], ['Result', '4,212 conversations']] } },
-      { name: 'write_raw_to_s3', meta: 'Fan-out · 3 of 3 files · 38 MB', k: 'ok', status: 'Done', lead: '11:03',
-        p: { title: 'write_raw_to_s3', sub: 'Fan-out over files', k: 'ok', status: 'Done',
-          facts: [['Items', '3 files'], ['Done', '3'], ['Failed', '0'], ['At once', '2'], ['Failures allowed', '0%'], ['Took', '2m 30s']] } },
-      { name: 'copy_into_snowflake', meta: 'COPY INTO raw table · 2 timeouts', k: 'run', status: 'Attempt 3', lead: '11:05',
-        p: { title: 'copy_into_snowflake', sub: 'Activity with retries, up to 5 attempts', k: 'run', status: 'Attempt 3 running', tone: 'warn',
-          note: 'Tries 1 and 2 hit the Snowflake statement timeout.',
-          facts: [['Now', 'Attempt 3 of 5, from 11:15'], ['Last heartbeat', '11:28 · 2.1M of 4.2M rows'], ['Retry policy', 'Backoff 30 s to 5 min'], ['Timeout per try', '4 minutes']],
-          codeLabel: 'Last error', code: ERR } },
-      { name: 'merge_into_raw', meta: 'MERGE on conversation_id', k: 'idle', status: 'Waiting',
-        p: { title: 'merge_into_raw', sub: 'Activity', k: 'idle', status: 'Waiting', note: 'Starts when copy_into_snowflake finishes.' } },
-      { name: 'emit_lineage', meta: 'OpenLineage event to OpenMetadata', k: 'idle', status: 'Waiting',
-        p: { title: 'emit_lineage', sub: 'Activity', k: 'idle', status: 'Waiting', note: 'Sends lineage and run status to OpenMetadata at the end.' } },
-      { name: 'on_success: run_dbt', meta: 'Hook · builds CLEAN.INTERCOM', k: 'idle', status: 'If it succeeds', lead: 'Hook',
-        p: { title: 'on_success: run_dbt', sub: 'Exit hook', k: 'idle', status: 'Runs if the run succeeds', facts: [['Starts', 'dbt build CLEAN.INTERCOM'], ['Set by', 'Auto dbt switch on the job']] } },
-      { name: 'on_failure: alert', meta: 'Hook · Slack #data-alerts', k: 'idle', status: 'If it fails', lead: 'Hook',
-        p: { title: 'on_failure: alert', sub: 'Exit hook', k: 'idle', status: 'Runs if the run fails', facts: [['Sends', 'Slack #data-alerts'], ['Set by', 'Job alert switches']] } },
-      { name: 'finally: release_slot', meta: 'Hook · frees 1 snowflake-load slot', k: 'idle', status: 'Always', lead: 'Hook',
-        p: { title: 'finally: release_slot', sub: 'Exit hook', k: 'idle', status: 'Runs at the end, always', facts: [['Frees', '1 slot in pool snowflake-load'], ['Also on', 'Cancel']] } },
+    return { title: 'Run 7c41e09a', tiles: [], card: { kind: 'rows', rows: [] } };
+  }
+  runVals() {
+    const L = { mode: this.props.layout === 'mobile' ? 'is-m' : this.props.layout === 'desktop' ? 'is-d' : '' };
+    const nl = {};
+    for (const f of ["Main", "Runs", "RunDetail", "Alerts", "Jobs", "Assets", "AssetDetail", "Checks", "Governance", "Workers", "Utilities", "CredentialRotation", "Activity", "Settings"]) nl[f] = this.href(f);
+    const no = this.state.navOpen;
+    const nav = { open: no, exp: no ? 'true' : 'false', show: () => this.setState({ navOpen: true }), hide: () => this.setState({ navOpen: false }) };
+    const mono = "'JetBrains Mono', ui-monospace, monospace";
+    const ERR = 'ActivityError: copy_into_snowflake failed (attempt 2 of 5)\n'
+      + '  cause: ApplicationError: OperationalError 000630, retryable\n'
+      + '  last heartbeat 11:13:58  rows_loaded=0 status=QUEUED warehouse=LOAD_S\n\n'
+      + 'Traceback (most recent call last):\n'
+      + '  File "tdf/assets/ingest.py", line 212, in copy_into_snowflake\n'
+      + '    cur.execute(copy_sql, timeout=240)\n'
+      + '  File "snowflake/connector/cursor.py", line 1083, in execute\n'
+      + '    raise OperationalError(msg)\n'
+      + 'snowflake.connector.errors.OperationalError: 000630 (57014): Statement reached its\n'
+      + '  statement or warehouse timeout of 240 second(s) and was canceled.';
+    // Steps: [name, type, k, status, started, duration, tries, detail]
+    const STEPS = [
+      ['fetch_since_cursor', 'Activity', 'ok', 'Done', '11:02:00', '1m 10s', '1', { sub: 'Activity · task queue ingest-api', facts: [['Result', '4,212 conversations'], ['Cursor', '2026-12-16T05:30Z'], ['Worker', 'ingest-api-7f9c']] }],
+      ['write_raw_to_s3', 'Fan-out', 'ok', 'Done', '11:03:10', '2m 30s', '1', { sub: 'Fan-out over 3 files, 2 at a time', facts: [['Items', '3 of 3 done, 0 failed'], ['Failures allowed', '0%'], ['Output', 's3://raw/intercom/7c41e09a/'], ['Size', '38 MB, Parquet']] }],
+      ['copy_into_snowflake', 'Activity', 'run', 'Retrying', '11:05:41', '23m 11s', '3 of 5', { sub: 'Activity · retries with backoff 30 s to 5 min', note: 'Tries 1 and 2 hit the Snowflake statement timeout. Try 3 is running.',
+        facts: [['Last heartbeat', '11:28:52 · 2.1M of 4.2M rows'], ['Timeout per try', '4 minutes'], ['Warehouse', 'LOAD_M (from try 3)'], ['Worker', 'ingest-api-7f9c']], code: ERR, codeLabel: 'Last error' }],
+      ['merge_into_raw', 'Activity', 'idle', 'Waiting', '', '', '', { sub: 'Activity · MERGE on conversation_id', facts: [['Starts after', 'copy_into_snowflake'], ['Writes', 'RAW.INTERCOM.CONVERSATIONS']] }],
+      ['emit_lineage', 'Activity', 'idle', 'Waiting', '', '', '', { sub: 'Activity · OpenLineage', facts: [['Sends', 'COMPLETE or FAIL event to OpenMetadata']] }],
+      ['on_success: run_dbt', 'Hook', 'idle', 'If succeeds', '', '', '', { sub: 'Exit hook', facts: [['Starts', 'dbt build CLEAN.INTERCOM'], ['Set by', 'Auto dbt on the job']] }],
+      ['on_failure: alert', 'Hook', 'idle', 'If fails', '', '', '', { sub: 'Exit hook', facts: [['Sends', 'Slack #data-alerts'], ['Set by', 'Job alert switches']] }],
+      ['finally: release_slot', 'Hook', 'idle', 'Always', '', '', '', { sub: 'Exit hook', facts: [['Frees', '1 slot in pool snowflake-load'], ['Also runs on', 'Cancel']] }],
     ];
+    // Events: [time, what, detail, k, status, panel]
     const EV = [
-      { name: 'copy_into_snowflake running', meta: 'Attempt 3 of 5 · last heartbeat 11:28 · 2.1M of 4.2M rows', k: 'run', status: 'Live', lead: 'Now',
-        p: { title: 'copy_into_snowflake', sub: 'Pending activity, read live from Temporal', k: 'run', status: 'Attempt 3 running', tone: 'fail', note: 'Last failure: Snowflake statement timeout (attempt 2).',
-          facts: [['Scheduled', '11:05:41 · event 17'], ['Attempt', '3 of 5'], ['Last started', '11:15:11'], ['Last heartbeat', '11:28:52'], ['Progress', '2.1M of 4.2M rows'], ['Worker', 'ingest-api-7f9c']],
-          codeLabel: 'Last error', code: ERR, ext: ['Open in Temporal', '/workflows/asset-job-ingest_intercom-7c41e09a/7c41e09a/pending-activities'] } },
-      { name: 'Update set_batch_size accepted', meta: 'By aman · 5,000 to 2,000 rows', k: 'idle', status: 'Update', lead: '11:21',
-        p: { title: 'set_batch_size', sub: 'Update · events 18 to 19', k: 'ok', status: 'Accepted', facts: [['Sent by', 'aman'], ['Reason', 'Warehouse busy'], ['Before', '5,000'], ['After', '2,000']] } },
-      { name: 'copy_into_snowflake scheduled', meta: 'Retries up to 5 times · 4 min per try', k: 'idle', status: 'Scheduled', lead: '11:05',
-        p: { title: 'copy_into_snowflake', sub: 'Event 17 · ActivityTaskScheduled', k: 'idle', status: 'Scheduled', facts: [['Task queue', 'ingest-api'], ['Input', 's3://raw/intercom/7c41e09a/ (3 files)'], ['Start to close', '4 minutes'], ['Heartbeat timeout', '60 seconds']] } },
-      { name: 'write_raw_to_s3 done', meta: 'Fan-out 3 files · 38 MB · 2m 30s', k: 'ok', status: 'Done', lead: '11:05',
-        p: { title: 'write_raw_to_s3', sub: 'Events 8 to 16', k: 'ok', status: 'Done', facts: [['Files', '3 Parquet'], ['Size', '38 MB'], ['Took', '2m 30s'], ['Attempts', '1 each']] } },
-      { name: 'fetch_since_cursor done', meta: '4,212 conversations · 1m 10s', k: 'ok', status: 'Done', lead: '11:03',
-        p: { title: 'fetch_since_cursor', sub: 'Events 5 to 7', k: 'ok', status: 'Done', facts: [['Result', '4,212 conversations'], ['Cursor', '2026-12-16T05:30Z'], ['Took', '1m 10s'], ['Attempts', '1']] } },
-      { name: 'Run started', meta: 'Schedule ingest_intercom-hourly · code v42', k: 'ok', status: 'Started', lead: '11:02',
-        p: { title: 'Run started', sub: 'Events 1 to 4 · WorkflowExecutionStarted', k: 'ok', status: 'Started', facts: [['Started by', 'Schedule ingest_intercom-hourly'], ['Code', 'v42, pinned'], ['Task queue', 'ingest-api'], ['Run timeout', '2 hours']],
-          codeLabel: 'Input', code: '{ "job": "ingest_intercom", "mode": "incremental", "tables": ["CONVERSATIONS", "CONTACTS"] }' } },
+      ['Live', 'copy_into_snowflake running', 'Try 3 of 5 · heartbeat 11:28:52', 'run', 'Pending', { sub: 'Pending activity, read live from Temporal', note: 'Last failure: Snowflake statement timeout (try 2).',
+        facts: [['Scheduled', '11:05:41 · event 17'], ['Last started', '11:15:11'], ['Progress', '2.1M of 4.2M rows']], code: ERR, codeLabel: 'Last failure' }],
+      ['11:21:30', 'Update set_batch_size', 'aman · 5,000 to 2,000 rows', 'ok', 'Accepted', { sub: 'Events 18 to 19 · WorkflowExecutionUpdateAccepted', facts: [['Sent by', 'aman'], ['Reason', 'Warehouse busy'], ['Result', 'batch_size = 2000']] }],
+      ['11:05:41', 'copy_into_snowflake scheduled', 'Event 17 · up to 5 tries', 'idle', 'Scheduled', { sub: 'ActivityTaskScheduled', facts: [['Task queue', 'ingest-api'], ['Start to close', '4 minutes'], ['Heartbeat timeout', '60 seconds']],
+        code: '{\n  "files": "s3://raw/intercom/7c41e09a/",\n  "table": "RAW.INTERCOM.CONVERSATIONS",\n  "batch_size": 5000\n}', codeLabel: 'Input' }],
+      ['11:05:40', 'write_raw_to_s3 completed', 'Events 8 to 16 · 3 child items', 'ok', 'Completed', { sub: 'ActivityTaskCompleted', facts: [['Took', '2m 30s'], ['Size', '38 MB']] }],
+      ['11:03:10', 'fetch_since_cursor completed', 'Events 5 to 7', 'ok', 'Completed', { sub: 'ActivityTaskCompleted', facts: [['Took', '1m 10s'], ['Rows', '4,212']] }],
+      ['11:02:00', 'Run started', 'Events 1 to 4 · schedule ingest_intercom-hourly', 'ok', 'Started', { sub: 'WorkflowExecutionStarted', facts: [['Started by', 'Schedule ingest_intercom-hourly'], ['Code', 'v42 (pinned)'], ['Run timeout', '2 hours']],
+        code: '{\n  "job": "ingest_intercom",\n  "mode": "incremental",\n  "tables": ["CONVERSATIONS", "CONTACTS"]\n}', codeLabel: 'Input' }],
     ];
-    const H = [
-      { name: 'set_batch_size', meta: 'Update · changes rows per COPY batch, returns the new size', k: 'idle', status: 'Update',
-        p: { title: 'set_batch_size', sub: 'Update on this run. The run checks the value and answers.', k: 'idle', status: 'Update',
-          note: 'Smaller batches finish sooner on a busy warehouse. It applies from the next batch.',
-          segs: [{ legend: 'Rows per batch', key: 'bs', opts: [['2000', '2,000'], ['5000', '5,000'], ['20000', '20,000']] }], reason: 'Why', primary: 'Send update' } },
-      { name: 'progress', meta: 'Query · reads live progress without changing the run', k: 'ok', status: '4,212 of 4,212 fetched',
-        p: { title: 'progress', sub: 'Query on this run', k: 'ok', status: 'Answered at 11:29', facts: [['Fetched', '4,212 conversations'], ['Written to S3', '3 files'], ['Loaded', '0 rows yet'], ['Cursor', '2026-12-16T05:30Z']] } },
-      { name: 'skip_to_next_window', meta: 'Signal · ends this window early, the next run picks up from the cursor', k: 'idle', status: 'Signal',
-        p: { title: 'skip_to_next_window', sub: 'Signal to this run', k: 'idle', status: 'Signal', tone: 'warn', note: 'The run finishes after the current step and saves the cursor. Nothing is lost.', reason: 'Why', primary: 'Send signal' } },
+    // Signals, queries, updates defined by the job
+    const HS = [
+      ['set_batch_size', 'Update', 'Rows per COPY batch', { sub: 'Update · the run validates and answers', segs: [{ legend: 'Rows per batch', key: 'bs', opts: [['2000', '2,000'], ['5000', '5,000'], ['20000', '20,000']] }], act: 'Send update' }],
+      ['progress', 'Query', 'Read live progress', { sub: 'Query · read only', facts: [['Fetched', '4,212'], ['Written to S3', '3 files'], ['Loaded', '2.1M of 4.2M rows'], ['Cursor', '2026-12-16T05:30Z']], act: 'Run query' }],
+      ['skip_to_next_window', 'Signal', 'Finish after this step', { sub: 'Signal · saves the cursor, nothing is lost', act: 'Send signal' }],
     ];
-    const ACT = { rerun: ['Re-run from failed step', 'Starts again from copy_into_snowflake. fetch_since_cursor and write_raw_to_s3 keep their results.', false],
-      cancel: ['Cancel run', 'The current attempt stops at a safe point and no more retries start. Files already in S3 stay. The next hourly run picks up from the same cursor.', false],
-      stop: ['Terminate', 'Ends the run at once without clean-up. Use it only when cancel does not work.', true] };
+    const tab = this.state.tab, sel = this.state.sel;
+    const pickRow = (i) => () => this.setState({ sel: i, copied: false });
+    const rowStyle = (i) => ({ on: sel === i ? 'true' : 'false', bg: sel === i ? '#F1F5FE' : '#FFFFFF', bl: sel === i ? 'var(--color-primary, #1F63E8)' : 'transparent' });
+    const cell = (t, o) => Object.assign({ t, al: 'left', ff: 'inherit', c: 'var(--ink-900, #071224)', fw: 400, dot: false, dc: '' }, o || {});
+    const stCell = (k, t) => { const s = this.st(k); return cell(t, { dot: true, dc: s.td, c: s.tc, fw: 500 }); };
+    let list, D;
+    if (tab === 'steps') {
+      list = { cols: 'minmax(0, 1.6fr) 80px 110px 80px 70px 60px', heads: [['Step'], ['Type'], ['Status'], ['Started'], ['Duration', 'right'], ['Tries', 'right']].map(([t, al]) => ({ t, al: al || 'left' })),
+        rows: STEPS.map((s, i) => ({ ...rowStyle(i), pick: pickRow(i), cells: [cell(s[0], { ff: mono, fw: 500 }), cell(s[1], { c: 'var(--neutral-600, #51607B)' }), stCell(s[2], s[3]), cell(s[4] || '—', { ff: mono }), cell(s[5] || '—', { al: 'right', ff: mono }), cell(s[6] || '—', { al: 'right', ff: mono })] })) };
+      const s = STEPS[Math.min(sel, STEPS.length - 1)]; D = { title: s[0], k: s[2], status: s[3], ...s[7] };
+    } else if (tab === 'events') {
+      list = { cols: '72px minmax(0, 1.2fr) minmax(0, 1fr) 100px', heads: [['Time'], ['Event'], ['Detail'], ['Status']].map(([t]) => ({ t, al: 'left' })),
+        rows: EV.map((e, i) => ({ ...rowStyle(i), pick: pickRow(i), cells: [cell(e[0], { ff: mono, c: e[0] === 'Live' ? '#1450C9' : 'var(--neutral-600, #51607B)', fw: e[0] === 'Live' ? 600 : 400 }), cell(e[1], { fw: 500 }), cell(e[2], { c: 'var(--neutral-600, #51607B)' }), stCell(e[3], e[4])] })) };
+      const e = EV[Math.min(sel, EV.length - 1)]; D = { title: e[1], k: e[3], status: e[4], ...e[5] };
+    } else {
+      list = { cols: 'minmax(0, 1fr) 80px minmax(0, 1.2fr)', heads: [['Name'], ['Kind'], ['What it does']].map(([t]) => ({ t, al: 'left' })),
+        rows: HS.map((h, i) => ({ ...rowStyle(i), pick: pickRow(i), cells: [cell(h[0], { ff: mono, fw: 500 }), cell(h[1], { c: 'var(--neutral-600, #51607B)' }), cell(h[2], { c: 'var(--neutral-600, #51607B)' })] })) };
+      const h = HS[Math.min(sel, HS.length - 1)]; D = { title: h[0], k: 'idle', status: h[1], ...h[3] };
+    }
+    const copied = this.state.copied;
+    const code = D.code || '';
+    const d = { title: D.title, sub: D.sub || '', status: D.status, ...this.st(D.k), hasNote: !!D.note, note: D.note || '',
+      facts: (D.facts || []).map(([k, v]) => ({ k, v })), hasCode: !!D.code, code, codeLabel: D.codeLabel || '', copyLabel: copied ? 'Copied' : 'Copy',
+      copy: () => { const fb = () => { const t = document.createElement('textarea'); t.value = code; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }; try { navigator.clipboard.writeText(code).catch(fb); } catch (e) { fb(); } this.setState({ copied: true }); },
+      hasSegs: !!D.segs, segs: (D.segs || []).map((g) => ({ legend: g.legend, opts: g.opts.map(([v, t]) => { const on = (this.state[g.key] || g.opts[0][0]) === v; return { t, on: on ? 'true' : 'false', bg: on ? '#EAF1FE' : '#FFFFFF', c: on ? '#1450C9' : 'var(--ink-900, #071224)', pick: () => this.setState({ [g.key]: v }) }; }) })),
+      hasAct: !!D.act, act: D.act || '' };
+    const tabs = [['steps', 'Steps', STEPS.length], ['events', 'Events', EV.length], ['talk', 'Signals and queries', HS.length]].map(([k, t, n]) => {
+      const on = tab === k; return { t, n: String(n), on: on ? 'true' : 'false', bc: on ? 'var(--color-primary, #1F63E8)' : 'transparent', fw: on ? 600 : 500, c: on ? 'var(--ink-900, #071224)' : 'var(--neutral-600, #51607B)',
+        pick: () => this.setState({ tab: k, sel: k === 'steps' ? 2 : 0, copied: false }) }; });
+    // Timeline: 11:00 to 11:35, now 11:29
+    const mm = (s) => { const [h, m, x] = s.split(':').map(Number); return h * 60 + m + (x || 0) / 60; };
+    const A = mm('11:00'), B = mm('11:35'), NOW = '11:29';
+    const pct = (s) => ((mm(s) - A) / (B - A) * 100).toFixed(2) + '%';
+    const C = { ok: '#16A34A', fail: '#DC2626', run: '#2563EB', idle: '#CBD5E1' };
+    const LANES = [
+      [0, [['11:02', '11:03:10', 'ok', '', 'fetch_since_cursor · done · 1m 10s']]],
+      [1, [['11:03:10', '11:05:40', 'ok', '3 files', 'write_raw_to_s3 · fan-out 3 files · 2m 30s']]],
+      [2, [['11:05:41', '11:09:41', 'fail', 'try 1', 'Try 1 · statement timeout'], ['11:10:11', '11:14:11', 'fail', 'try 2', 'Try 2 · statement timeout'], ['11:15:11', NOW, 'run', 'try 3', 'Try 3 · running']]],
+      [3, []], [4, []],
+    ];
+    const ticks = []; for (let t = 0; t <= 35; t += 5) ticks.push('11:' + String(t).padStart(2, '0'));
+    const tl = { range: '11:02:00 → now · 27m 14s', nowX: pct(NOW), nowT: NOW, h: (LANES.length * 28 + 20) + 'px',
+      legend: [['Done', C.ok], ['Failed try', C.fail], ['Running', C.run], ['Waiting', C.idle]].map(([t, c]) => ({ t, c })),
+      ticks: ticks.filter((_, i) => i % 2 === 0).map((t) => ({ t, x: pct(t) })), grid: ticks.map((t) => ({ x: pct(t) })),
+      lanes: LANES.map(([i, segs]) => { const s = STEPS[i]; const on = tab === 'steps' && sel === i; return { name: s[0], dot: this.st(s[2]).td, fw: on ? 700 : 400, bg: on ? '#F5F8FF' : 'transparent',
+        pick: () => this.setState({ tab: 'steps', sel: i, copied: false }),
+        segs: segs.map(([a, b, k, label, tip]) => ({ x: pct(a), w: 'calc(' + ((mm(b) - mm(a)) / (B - A) * 100).toFixed(2) + '% - 1px)', c: C[k], cls: k === 'run' ? 'tl-run' : '', label, tip })) }; }) };
+    const ACT = { rerun: ['Re-run from failed step', 'Starts again from copy_into_snowflake. Earlier steps keep their results.', false],
+      cancel: ['Cancel run', 'Stops at a safe point; no more tries. Files in S3 stay. The next run picks up from the same cursor.', false],
+      stop: ['Terminate', 'Ends the run at once, without clean-up. Use only if cancel does not work.', true] };
     const ac = ACT[this.state.act];
-    return {
-      crumb: ['Runs', 'Runs'], title: 'Run 7c41e09a', sub: 'ingest_intercom · started 11:02 by schedule · code v42',
-      action: { label: 'Actions', p: { title: 'Run 7c41e09a', sub: 'RAW.INTERCOM.CONVERSATIONS · priority 2 · code v42', tone: ac[2] ? 'warn' : 'info', note: ac[1],
-        segs: [{ legend: 'What to do', key: 'act', opts: [['rerun', 'Re-run'], ['cancel', 'Cancel'], ['stop', 'Terminate']] }],
-        reason: 'Why', primary: ac[0], danger: ac[2], ext: ['Open in Temporal', '/workflows/asset-job-ingest_intercom-7c41e09a/7c41e09a/history'], ext2: ['Open trace', 'http://localhost:16686/trace/4bf92f35577b34da'] } },
-      tiles: [],
-      timeline: { from: '11:00', to: '11:35', now: '11:29', ticks: ['11:00', '11:10', '11:20', '11:30'], k: 'run', status: 'Retrying', note: '27m so far · attempt 3 of 5',
-        lanes: [
-          { name: 'fetch_since_cursor', row: 0, segs: [['11:02', '11:03', 'ok', '', 'Done · 1m 10s']] },
-          { name: 'write_raw_to_s3', row: 1, segs: [['11:03', '11:06', 'ok', '3 files', 'Done · fan-out 3 files · 2m 30s']] },
-          { name: 'copy_into_snowflake', row: 2, segs: [['11:05', '11:09', 'fail', 'timeout', 'Attempt 1 · timed out'], ['11:10', '11:14', 'fail', 'timeout', 'Attempt 2 · timed out'], ['11:15', 'now', 'run', 'attempt 3', 'Attempt 3 · running 14m']] },
-          { name: 'merge_into_raw', row: 3, segs: [] },
-          { name: 'emit_lineage', row: 4, segs: [] }] },
-      seg: { key: 'view', opts: [['steps', 'Steps 8'], ['events', 'Events'], ['talk', 'Signals and queries 3']] },
-      card: this.state.view === 'steps' ? { kind: 'rows', title: '', note: '', rows: steps, limit: 10 }
-        : this.state.view === 'events' ? { kind: 'rows', title: '', note: '', rows: EV, limit: 10 }
-        : { kind: 'rows', title: '', note: '', rows: H },
-    };
+    const P = this.state.pk === 'a' ? { title: ac[0], sub: 'Run 7c41e09a · ingest_intercom', tone: ac[2] ? 'fail' : 'info', note: ac[1], reason: 'Why, e.g. OPS-123', primary: ac[0], danger: ac[2] } : null;
+    const open = (a) => () => this.setState({ act: a, pk: 'a' });
+    const st = this.st('run');
+    const r = { job: 'ingest_intercom', id: '7c41e09a', status: 'Retrying', tc: st.tc, tb: st.tb, td: st.td,
+      temporal: 'http://localhost:8080/namespaces/data-prod/workflows/asset-job-ingest_intercom-7c41e09a/7c41e09a/history', trace: 'http://localhost:16686/trace/4bf92f35577b34da',
+      rerun: open('rerun'), cancel: open('cancel'), terminate: open('stop'),
+      meta: [['Started', '11:02:00', 1], ['Duration', '27m 14s', 1], ['Trigger', 'Schedule, hourly'], ['Asset', 'RAW.INTERCOM.CONVERSATIONS', 1], ['Code', 'v42 (pinned)', 1], ['Task queue', 'ingest-api', 1], ['Priority', 'High']]
+        .map(([k, v, m]) => ({ k, v, ff: m ? mono : 'inherit' })) };
+    return { L, nl, nav, h: { gate: "url(data:image/jpeg;base64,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)" }, r, tl, tabs, list, d, p: this.panel(P) };
   }
   st(k) {
     const S = {
@@ -876,6 +639,7 @@ class Component extends DCLogic {
     };
   }
   renderVals() {
+    if (this.runVals) return this.runVals();
     this.m = this.props.layout === 'mobile';
     const m = this.m;
     const D = this.data();

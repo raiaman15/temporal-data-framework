@@ -43,3 +43,10 @@ Connectors (6), durable state (18), OpenLineage events (37, shown in Settings), 
 - Card titles removed (the tab already names the list).
 - Events tab (Aman, 18 Dec: no step logs, since Temporal stores none; show event history and full errors instead): one friendly row per step or action, newest first, raw event IDs in the panel; the running step comes from pending-activity info (attempt, last heartbeat, last failure). Step and event panels show the full last error with stack trace.
 - Note: Temporal history keeps only the final attempt of a retried activity (pending info keeps the last failure). Showing every attempt on the timeline needs the framework's activity interceptor to record attempts in the state DB.
+
+### Run detail rebuild (Aman, 18 Dec: "looking childish")
+Own layout (design-gen/parts/run_main.html), no hero banner, tiles or pill tabs:
+- Header: breadcrumb, job name, run ID, status badge; Temporal and Trace links; Cancel, Terminate, Re-run from failed step.
+- Meta strip: started, duration, trigger, asset, code version, task queue, priority.
+- Timeline: one lane per step, minute grid, failed tries red, running try animated, live now marker; click a lane to select the step.
+- Lower panel: underline tabs (Steps, Events, Signals and queries); table on the left, detail pane on the right (facts, last error or input with Copy button, controls for updates and signals).
