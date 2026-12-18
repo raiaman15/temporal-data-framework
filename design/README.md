@@ -4,7 +4,7 @@ UI designs for the framework's data UI, made in Claude design. All data is sampl
 
 ## Current design: `canvas/`
 
-Follows the Framework Design System from Claude design (tokens copied into the canvas at `project/ds/brand/`): Primary blue `#1F63E8` for primary actions, ink sidebar, Bricolage Grotesque headings, Hanken Grotesk text, JetBrains Mono labels. Screens use the system's tokens (`var(--color-primary)` and so on) in plain markup, not its React components, so the coded UI can use the same tokens with Tailwind. It uses our own logo mark and name; no the company logo is used. Credentials are always shown masked; the design holds no real secrets.
+Follows the framework design system from Claude design (tokens copied into the canvas at `project/ds/brand/`): primary blue `#1F63E8` for primary actions, ink sidebar, Bricolage Grotesque headings, Hanken Grotesk text, JetBrains Mono labels. Screens use the system's tokens (`var(--color-primary)` and so on) in plain markup, not its React components, so the coded UI can use the same tokens with Tailwind. It uses our own logo mark and name. Credentials are always shown masked; the design holds no real secrets.
 
 ### Round 4: built for 100+ jobs
 
@@ -86,7 +86,7 @@ For the coded UI: because the layers fix the columns, layout is simple and needs
 
 ## Colours
 
-From the Framework Design System tokens.
+From the design system tokens.
 
 | Use | Token |
 |---|---|

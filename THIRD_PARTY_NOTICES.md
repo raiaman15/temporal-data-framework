@@ -32,6 +32,6 @@ SOFTWARE.
 
 Dev-only tools (not shipped): `@tailwindcss/cli` (MIT), `jsdom` (MIT).
 
-The design files in `design/canvas/` load the Inter and JetBrains Mono fonts from Google Fonts (SIL Open Font License 1.1); the fonts are not stored in this repository. Colours in that design are based on the company's public brand colours; no the company logo or other the company material is used.
+The design files in `design/canvas/` load the Inter and JetBrains Mono fonts from Google Fonts (SIL Open Font License 1.1); the fonts are not stored in this repository. Colours and logo in that design are our own; no third-party logo or brand material is used.
 
 The archived design in `design/archive/dagster-style/` loads the Geist and Geist Mono fonts from Google Fonts (SIL Open Font License 1.1). Its colours are inspired by Dagster's UI; no Dagster code, logo or name is used.

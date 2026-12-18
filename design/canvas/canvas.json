@@ -32,7 +32,7 @@
   "intro": {
    "x": 0,
    "y": -300,
-   "text": "Data UI for Temporal: 14 compact desktop screens for 100+ jobs. Lists have search, filters, paging and bulk changes; only Temporal-native controls. Framework Design System, sample pipelines Salesforce, Clari, CXSMAPI and more flowing RAW \u2192 CLEAN \u2192 SEMANTIC",
+   "text": "Data UI for Temporal: 14 compact desktop screens for 100+ jobs. Lists have search, filters, paging and bulk changes; only Temporal-native controls. Framework design system, sample pipelines Salesforce, Clari, CXSMAPI and more flowing RAW \u2192 CLEAN \u2192 SEMANTIC",
    "kind": "title1",
    "maxW": 8000
   },
