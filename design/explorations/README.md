@@ -14,6 +14,10 @@ Side-by-side test of two Claude design skills on the same job: redesign the fram
 
 Both use the same sample data (`shared/data.js`, copied from the coded UI) and the same hand-drawn icons (`shared/icons.js`), so differences are design, not content.
 
+## Update 20 Dec (evening): Design B is now the real UI
+
+Design B moved to `ui/` (see `ui/README.md`). The folder `interface-design/` no longer exists here; its tokens are in `ui/.interface-design/system.md`. `shared/` is kept only because Design A reads it. The text below describes the prototype stage.
+
 ## Update 20 Dec: Design B is now the full prototype
 
 Aman chose Design B (tokens included). `interface-design/` now has all 14 screens of the current nav, on the same sample data as the coded UI, and the click-through works: tabs, filters, search, row drawers, bulk select, the credential-rotation form. Buttons that would change something show "Prototype only. Nothing is sent." Design A stays as the comparison.

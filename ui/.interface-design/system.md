@@ -77,9 +77,23 @@ Display: Newsreader (headings, 500). Body: Instrument Sans. Data: IBM Plex Mono 
 
 | Decision | Rationale |
 |----------|-----------|
-| Light, warm paper | Engineers read this for hours; paper reads like a log, not a screen. Dark mode is a later token swap. |
+| Light, warm paper, plus a dark theme | Engineers read this for hours; paper reads like a log, not a screen. Dark is a token swap (`:root[data-theme=dark]`, also follows the system setting). |
 | Borders-only depth | Dense tool; shadows add weight without information. |
 | Serif display face | The only place type carries personality; body and data stay neutral and technical. |
 | Run strip instead of status columns | 100+ jobs; shows history at a glance; one column instead of four. |
 | One page per entity, no tabs | Fewer clicks, matches the "less is more" rule; a section index does the navigating. |
 | Primary action in ink | Keeps colour reserved for state. |
+
+## Dark tokens (added 20 Dec)
+```
+--paper #15171A  --raised #1C1F23  --inset #23262B
+--ink #ECEAE4  --ink-2 #B4B8BE  --pencil #8D939B  --faint #4B4F56
+--rule rgba(236,234,228,.17)  --rule-soft rgba(236,234,228,.08)
+--lamp-go #4DB07A  --lamp-run #6C97F2  --lamp-hold #DBA645  --lamp-stop #EA6C61  --lamp-idle #6F747B
+```
+The primary button inverts (light on dark). Same hierarchy, same hairlines, no shadows.
+
+## Added patterns
+- Dialog: 460px, `--raised`, lists what an action touches, optional reason. Danger actions use `--lamp-stop` and focus Cancel first.
+- States: skeleton rows (loading), a centred title and one line with the next step (empty, error).
+- Phone (below 900px): menu drawer, rows become cards (below 700px), drawer becomes a bottom sheet.

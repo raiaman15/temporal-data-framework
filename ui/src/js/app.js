@@ -5,13 +5,14 @@
   const lamp = (k, t, q) => `<span class="lamp ${q ? 'q' : ''}" data-k="${k}">${esc(t)}</span>`;
   const NAV = [
     ['Monitor', [['overview', 'Overview', 'overview'], ['runs', 'Runs', 'runs'], ['alerts', 'Alerts', 'alerts', 3]]],
-    ['Data', [['jobs', 'Jobs', 'jobs', 132], ['assets', 'Assets', 'assets'], ['quality', 'Quality', 'quality'], ['governance', 'Governance', 'governance']]],
+    ['Data', [['jobs', 'Jobs', 'jobs', D.jobs.length], ['assets', 'Assets', 'assets'], ['quality', 'Quality', 'quality'], ['governance', 'Governance', 'governance']]],
     ['Operate', [['workers', 'Workers', 'workers'], ['utilities', 'Utilities', 'utilities']]],
     ['Admin', [['activity', 'Activity', 'activity'], ['setup', 'Settings', 'settings']]],
   ];
   const narrow = matchMedia('(max-width: 900px)').matches;
+  const STATES = ['loading', 'error', 'empty'];
   const PARENT = { run: 'runs', asset: 'assets', cred: 'utilities' };
-  const S = { route: 'overview', sel: { overview: null, jobs: narrow ? null : 'ingest_cxsmapi', run: narrow ? null : 'copy_into_snowflake', asset: null }, filter: 'all', q: '' };
+  const S = { route: 'overview', sel: { overview: null, jobs: narrow ? null : 'ingest_cxsmapi', run: narrow ? null : 'copy_into_snowflake', asset: null }, filter: 'all', q: '', state: '', subject: '', navOpen: false, searching: false };
 
   // Last 24 outcomes per job, deterministic, ending in the job's current state.
   const strip = (j) => {
@@ -27,56 +28,40 @@
   const stripHtml = (a) => `<span class="strip" role="img" aria-label="Last 24 runs">${a.map((k) => `<i data-k="${k}"></i>`).join('')}</span>`;
 
   const shell = (crumb, inner, drawer = '') => `
-  <div class="shell ${drawer ? 'docked' : ''}">
-    <aside class="side"><div class="brand"><i></i>Data Framework</div>
-      <nav>${NAV.map(([g, it]) => `<h6>${g}</h6>` + it.map(([r, l, ic, c]) => `<a href="#${r}" class="${PARENT[S.route] === r || S.route === r ? 'on' : ''}">${I(ic, 16)}${l}${c ? `<span class="c">${c}</span>` : ''}</a>`).join('')).join('')}</nav>
+  <div class="shell ${drawer ? 'docked' : ''} ${S.navOpen ? 'nav-open' : ''} ${S.searching ? 'searching' : ''}">
+    <aside class="side" aria-label="Main"><div class="brand"><i></i>Data Framework</div>
+      <nav>${NAV.map(([g, it]) => `<h6>${g}</h6>` + it.map(([r, l, ic, c]) => `<a href="#${r}" class="${PARENT[S.route] === r || S.route === r ? 'on' : ''}" ${PARENT[S.route] === r || S.route === r ? 'aria-current="page"' : ''}>${I(ic, 16)}${l}${c ? `<span class="c">${c}</span>` : ''}</a>`).join('')).join('')}</nav>
       <div class="foot"><div>${lamp('ok', D.env.name, true)} <span class="mono" style="color:var(--pencil);font-size:11px;margin-left:6px">Temporal ${D.env.temporal}</span></div><div>${D.env.user} · ${D.env.team}</div></div></aside>
-    <div class="main"><div class="bar"><div class="crumb">${crumb}</div><label class="find">${I('search', 14)}<input placeholder="Search assets, jobs, runs" aria-label="Search"><kbd>⌘K</kbd></label><a class="ext" href="#" onclick="return false">Temporal UI ${I('external', 13)}</a></div>${inner}</div>
+    <div class="main"><div class="bar"><button class="ibtn menu" data-nav aria-label="Menu">${I('menu', 18)}</button><div class="crumb">${crumb}</div>${BX.searchHtml()}<button class="ibtn sbtn" data-search aria-label="Search">${I('search', 18)}</button><a class="ext" href="#" onclick="return false">Temporal UI ${I('external', 13)}</a><button class="ibtn" data-tt aria-label="Switch to ${BX.theme() === 'dark' ? 'light' : 'dark'} theme" title="${BX.theme() === 'dark' ? 'Light' : 'Dark'} theme">${I(BX.theme() === 'dark' ? 'sun' : 'moon', 16)}</button></div>${inner}</div>
     ${drawer}
   </div>`;
-  const drawer = (title, sub, k, status, body, acts) => `<aside class="drawer" aria-label="Details"><button class="x" data-close aria-label="Close">${I('x', 16)}</button><div><h3>${esc(title)}</h3><div class="sub">${esc(sub)}</div><div style="margin-top:8px">${lamp(k, status)}</div></div>${body}<div class="acts">${acts}</div></aside>`;
+  const drawer = (title, sub, k, status, body, acts, id = '') => `<div class="sheet-scrim" data-close></div><aside class="drawer" aria-label="Details" data-id="${esc(id)}"><button class="x" data-close aria-label="Close">${I('x', 16)}</button><div><h3>${esc(title)}</h3><div class="sub">${esc(sub)}</div><div style="margin-top:8px">${lamp(k, status)}</div></div>${body}<div class="acts">${acts}</div></aside>`;
   const kv = (rows) => `<dl class="kv">${rows.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>`;
   const colour = { ok: 'lamp-go', run: 'lamp-run', fail: 'lamp-stop', warn: 'lamp-hold', wait: 'lamp-hold', idle: 'lamp-idle' };
 
   /* ---------- Overview ---------- */
   function overview() {
-    const s = D.stats, a = S.sel.overview !== null ? D.attention[S.sel.overview] : null, max = Math.max(...D.hourly.map((h) => h[0] + h[1]));
+    const s = D.stats, items = D.attention.map((x, i) => ({ ...x, i })).filter((x) => !S.over.att.has(String(x.i)));
+    const a = S.sel.overview !== null ? items.find((x) => x.i === S.sel.overview) : null, max = Math.max(...D.hourly.map((h) => h[0] + h[1]));
     const inner = `
-    <div class="head"><div><h1>${D.attention.length} things need you.</h1>
+    <div class="head"><div><h1>${items.length ? items.length + (items.length === 1 ? ' thing needs you.' : ' things need you.') : 'Nothing needs you.'}</h1>
       <p class="runin"><span><b>${s.jobs}</b> jobs</span><span><b>${s.assets.toLocaleString()}</b> assets</span><span><b>${s.runs24h.toLocaleString()}</b> runs in 24 h, <b>${s.failed24h}</b> failed</span><span><b>${s.credits}</b> credits today (avg ${s.creditsAvg})</span><span>${D.env.date} ${D.env.now} UTC</span></p></div></div>
     <section class="blk"><h2>Needs attention <small>newest first</small></h2>
-      ${D.attention.map((x, i) => `<div class="row ${S.sel.overview === i ? 'sel' : ''}" data-i="${i}" style="grid-template-columns:132px minmax(0,1.1fr) minmax(0,1.4fr) 120px">
-        ${lamp(x.k, x.status)}<span class="nm">${esc(x.title)}</span><span class="meta">${esc(x.meta)}</span><span class="go">${x.k === 'wait' ? '<button class="btn sm pri" data-act>Approve</button>' : ''}<a class="btn sm" href="#${x.go}">Open</a></span></div>`).join('')}</section>
+      ${items.map((x) => `<div class="row ${S.sel.overview === x.i ? 'sel' : ''}" data-i="${x.i}" style="grid-template-columns:132px minmax(0,1.1fr) minmax(0,1.4fr) 150px">
+        ${lamp(x.k, x.status)}<span class="nm">${esc(x.title)}</span><span class="meta">${esc(x.meta)}</span><span class="go">${x.k === 'wait' ? '<button class="btn sm pri">Approve</button>' : '<button class="btn sm">Snooze</button>'}<a class="btn sm" href="#${x.go}">Open</a></span></div>`).join('') ||
+      '<div class="state"><h3>All clear</h3><p>No failed runs, late assets or approvals waiting. New problems show up here first.</p></div>'}</section>
     <section class="blk"><h2>Last 24 hours <small>one cell per hour, darker means more runs · red mark means failures</small></h2>
       <div class="hours" role="img" aria-label="Runs per hour">${D.hourly.map(([o, f], i) => `<div class="${f ? 'f' : ''}" title="${o + f} runs, ${f} failed" style="opacity:${(0.25 + 0.75 * (o + f) / max).toFixed(2)}"></div>`).join('')}</div>
       <div class="hours-ax"><span>12:00</span><span>18:00</span><span>00:00</span><span>06:00</span><span>11:00</span></div></section>
-    <section class="blk"><h2>Running now <small>2</small></h2>
+    <section class="blk"><h2>Running now <small>${D.jobs.filter((j) => j.k === 'run').length}</small></h2>
       ${D.jobs.filter((j) => j.k === 'run').map((j) => `<div class="row" onclick="location.hash='run'" style="grid-template-columns:132px minmax(0,1fr) 220px 120px">${lamp('run', j.status)}<span class="nm">${j.name}</span><span>${stripHtml(strip(j))}</span><span class="meta r pn">started ${j.last}</span></div>`).join('')}</section>`;
-    const dr = a ? drawer(a.title, a.meta, a.k, a.status, `<p class="say" style="--c:var(--${colour[a.k]})">${esc(a.meta)}</p>`, `<a class="btn pri" href="#${a.go}">Open</a><button class="btn">Snooze</button>`) : '';
+    const dr = a ? drawer(a.title, a.meta, a.k, a.status, `<p class="say" style="--c:var(--${colour[a.k]})">${esc(a.meta)}</p>`, `${a.k === 'wait' ? '<button class="btn pri">Approve</button>' : ''}<a class="btn ${a.k === 'wait' ? '' : 'pri'}" href="#${a.go}">Open</a><button class="btn">Snooze</button>`, a.i) : '';
     return shell('Overview', inner, dr);
-  }
-
-  /* ---------- Jobs ---------- */
-  function jobs() {
-    const f = S.filter, q = S.q.toLowerCase();
-    const rows = D.jobs.filter((j) => (f === 'all' || (f === 'bad' ? j.k === 'fail' || j.k === 'warn' : f === 'run' ? j.k === 'run' : j.k === 'idle')) && j.name.includes(q));
-    const sel = D.jobs.find((j) => j.name === S.sel.jobs);
-    const cols = 'grid-template-columns:116px minmax(0,1.2fr) 160px minmax(0,1fr) 56px 126px 64px';
-    const inner = `
-    <div class="head"><div><h1>Jobs</h1><p class="lede">132 jobs on one standard structure. The strip is each job's last 24 runs, newest on the right.</p></div><div class="acts"><button class="btn">Add source</button><button class="btn pri">${I('play', 13)} Run job</button></div></div>
-    <section class="blk" style="margin-top:-8px"><div class="tools"><div class="seg">${[['all', 'All'], ['bad', 'Needs a look'], ['run', 'Running'], ['idle', 'Paused']].map(([k, l]) => `<button data-f="${k}" class="${f === k ? 'on' : ''}">${l}</button>`).join('')}</div>
-      <label class="find">${I('search', 14)}<input id="jq" placeholder="Search 132 jobs" value="${esc(S.q)}"></label><span class="pn" style="color:var(--pencil)">${rows.length} of 10 shown</span></div>
-      <div class="row hd" style="${cols}"><span>Status</span><span>Job</span><span>Last 24 runs</span><span>Trigger</span><span class="r">Last</span><span class="r">Next</span><span class="r">Credits</span></div>
-      ${rows.map((j) => `<div class="row ${sel && sel.name === j.name ? 'sel' : ''}" data-n="${j.name}" style="${cols}">${lamp(j.k, j.status)}<span class="nm">${j.name}</span><span>${stripHtml(strip(j))}</span><span class="meta">${esc(j.trigger)}</span><span class="r">${j.last}</span><span class="r meta">${esc(j.next)}</span><span class="r">${j.credits}</span></div>`).join('') || '<div class="row" style="cursor:default;color:var(--pencil)">No jobs match.</div>'}
-    </section>`;
-    const dr = sel ? drawer(sel.name, sel.kind + ' · ' + sel.trigger, sel.k, sel.status,
-      `<div><div class="lab">Last 24 runs</div>${stripHtml(strip(sel))}</div><p class="say" style="--c:var(--${colour[sel.k]})">${esc(sel.note)}</p>${kv([['Writes', sel.writes], ['Task queue', sel.queue], ['Owner', 'data-platform · tier ' + sel.tier], ['Retries', '3, backoff 30 s to 5 min'], ['Credits, 7 days', sel.credits]])}`,
-      `<button class="btn pri">${I('play', 13)} Run now…</button><button class="btn">${I('pause', 13)} Pause</button><a class="btn" href="#runs">Runs</a>`) : '';
-    return shell('Jobs', inner, dr);
   }
 
   /* ---------- Run ---------- */
   function run() {
+    S.subject = D.run.job + ' run ' + D.run.id;
     const r = D.run, W = r.axis.min, pct = (m) => (m / W * 100).toFixed(2) + '%', sel = r.steps.find((s) => s.name === S.sel.run);
     const lanes = r.steps.map((s) => {
       const hook = s.type === 'Hook';
@@ -98,7 +83,7 @@
       const live = sel.name === r.selected.name;
       dr = drawer(sel.name, sel.type + ' · started ' + sel.start, sel.k, sel.status,
         live ? `<p class="say" style="--c:var(--lamp-run)">${esc(r.selected.note)}</p>${kv(r.selected.facts)}<div><div class="lab">Last error</div><div class="err">${esc(r.selected.error)}</div></div>` : `<p class="say">${esc(sel.status)}. Nothing to show yet.</p>`,
-        live ? `<button class="btn">${I('copy', 13)} Copy error</button><a class="btn" href="#" onclick="return false">Open in Temporal ${I('external', 13)}</a>` : '');
+        live ? `<button class="btn" data-keep data-copy>${I('copy', 13)} Copy error</button><a class="btn" href="#" onclick="return false">Open in Temporal ${I('external', 13)}</a>` : '');
     }
     return shell(`<a href="#runs">Runs</a> / <a href="#jobs">${r.job}</a> / ${r.id}`, inner, dr);
   }
@@ -118,6 +103,7 @@
     return `<svg class="map" viewBox="0 0 960 ${y(3) + 40}" width="100%" role="img" aria-label="Lineage from four sources to CUSTOMER_360">${g}</svg>`;
   }
   function asset() {
+    S.subject = D.asset.name;
     const a = D.asset, lead = (new Date(Date.UTC(2026, 8, 18)).getUTCDay() + 6) % 7;
     const days = Array.from({ length: lead }, () => 'none').concat(Array.from({ length: 90 }, (_, i) => a.partKind(i)));
     const inner = `
@@ -134,33 +120,46 @@
     return shell(`<a href="#assets">Assets</a> / ${a.name.split('.')[0]}`, inner);
   }
 
-  const V = { overview, jobs, run, asset };
+  const V = { overview, run, asset };
   const BIND = {};
+  const parse = () => { const [r, q] = (location.hash || '#overview').slice(1).split('?'); const st = new URLSearchParams(q || '').get('state') || ''; return [r || 'overview', STATES.includes(st) ? st : '']; };
+  const TITLES = { overview: 'Overview', runs: 'Runs', run: 'Run', alerts: 'Alerts', jobs: 'Jobs', assets: 'Assets', asset: 'Asset', quality: 'Quality', governance: 'Governance', workers: 'Workers', utilities: 'Utilities', cred: 'Credential rotation', activity: 'Activity', setup: 'Settings' };
+  const skeleton = (n = 8) => Array.from({ length: n }, (_, i) => `<div class="skel" aria-hidden="true"><i style="width:${70 + (i * 37) % 40}px"></i><i style="width:${160 + (i * 53) % 120}px"></i><i style="flex:1;max-width:${200 + (i * 29) % 160}px"></i></div>`).join('');
+  const stateBlock = (kind, what) => kind === 'loading'
+    ? `<div role="status" aria-live="polite" aria-label="Loading">${skeleton(8)}</div>`
+    : `<div class="state err" role="alert"><h3>Cannot reach the control plane</h3><p>The request for ${esc(what)} did not answer in 10 seconds. What you see is not out of date, it is missing. Runs in Temporal are not affected.</p><div class="acts"><button class="btn pri" data-keep data-retry>Try again</button><a class="ext" href="#" onclick="return false">Temporal UI ${I('external', 13)}</a></div></div>`;
   function render() {
-    const r = (location.hash || '#overview').slice(1); S.route = r;
-    const f = V[r];
-    document.getElementById('app').innerHTML = f ? f() : shell(r, '<div class="head"><div><h1>Not found</h1></div></div>');
+    const [r, st] = parse(); S.route = r; S.state = st; S.subject = '';
+    const f = V[r], app = document.getElementById('app');
+    const keepScroll = app.firstChild ? window.scrollY : 0;
+    if (!f) app.innerHTML = shell(r, `<div class="head"><div><h1>Not found</h1><p class="lede">There is no page called “${esc(r)}”.</p></div></div><div class="state"><h3>Nothing here</h3><p>Pick a page from the menu, or search.</p><div class="acts"><a class="btn pri" href="#overview">Go to Overview</a></div></div>`);
+    else if (st === 'loading' || st === 'error') app.innerHTML = shell(TITLES[r] || r, `<div class="head"><div><h1>${TITLES[r] || r}</h1></div></div><section class="blk">${stateBlock(st, (TITLES[r] || r).toLowerCase())}</section>`);
+    else app.innerHTML = f();
+    document.title = (TITLES[r] || 'Data Framework') + ' · Data Framework';
     bind();
+    if (keepScroll) window.scrollTo(0, keepScroll);
   }
   function bind() {
     const $ = (s) => [...document.querySelectorAll(s)];
-    $('[data-close]').forEach((b) => b.onclick = () => { S.sel[S.route] = null; render(); });
+    $('[data-close]').forEach((b) => b.onclick = () => { S.sel[S.route] = null; if (window.BX.listClose) window.BX.listClose(S.route); render(); });
+    $('[data-nav]').forEach((b) => b.onclick = () => { S.navOpen = !S.navOpen; render(); });
+    $('.shell.nav-open').forEach((sh) => sh.onclick = (e) => { if (e.target === sh) { S.navOpen = false; render(); } });
+    $('.side a').forEach((a) => a.onclick = () => { S.navOpen = false; });
+    $('[data-tt]').forEach((b) => b.onclick = () => BX.toggleTheme());
+    $('[data-search]').forEach((b) => b.onclick = () => BX.focusSearch());
+    $('[data-retry]').forEach((b) => b.onclick = () => { location.hash = S.route; });
+    $('[data-copy]').forEach((b) => b.onclick = () => { try { navigator.clipboard.writeText(D.run.selected.error); } catch (e) { /* clipboard blocked */ } toast('Error copied.'); });
     if (S.route === 'overview') $('.row[data-i]').forEach((r) => r.onclick = (e) => { if (e.target.closest('a,button')) return; S.sel.overview = +r.dataset.i; render(); });
-    if (S.route === 'jobs') {
-      $('.row[data-n]').forEach((r) => r.onclick = () => { S.sel.jobs = r.dataset.n; render(); });
-      $('[data-f]').forEach((b) => b.onclick = () => { S.filter = b.dataset.f; render(); });
-      const q = $('#jq')[0]; q.oninput = () => { S.q = q.value; const p = q.selectionStart; render(); const n = $('#jq')[0]; n.focus(); n.setSelectionRange(p, p); };
-    }
     if (S.route === 'run') $('.lane').forEach((r) => r.onclick = () => { S.sel.run = r.dataset.s; render(); });
     if (S.route === 'asset') $('[data-sc]').forEach((a) => a.onclick = (e) => { e.preventDefault(); document.getElementById(a.dataset.sc).scrollIntoView({ behavior: 'smooth' }); });
+    BX.bindSearch();
     if (BIND[S.route]) BIND[S.route]($);
-    $('button.btn:not([data-keep])').forEach((b) => { if (!b.onclick) b.onclick = () => toast('Prototype only. Nothing is sent.'); });
   }
   function toast(t) {
     let el = document.getElementById('toast');
     if (!el) { el = document.createElement('div'); el.id = 'toast'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
-    el.textContent = t; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 2200);
+    el.textContent = t; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 3200);
   }
   const head = (title, lede, acts = '', runin = '') => `<div class="head"><div><h1>${title}</h1>${lede ? `<p class="lede">${lede}</p>` : ''}${runin}</div><div class="acts">${acts}</div></div>`;
-  window.BX = { D, I, esc, lamp, shell, drawer, kv, colour, strip, stripHtml, S, V, BIND, render, bind, toast, head };
+  window.BX = { D, I, esc, lamp, shell, drawer, kv, colour, strip, stripHtml, S, V, BIND, render, bind, toast, head, NAV, lists: {}, skeleton, stateBlock };
 })();

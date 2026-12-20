@@ -27,7 +27,7 @@
   };
   const HIST = [['2 Dec 10:42', 'Snowflake SVC_DBT key pair', 'Aman', '1Password, DEV, PROD', 'ok', 'Test passed'], ['18 Nov 14:05', 'Postgres temporal_app login', 'Neha', '1Password, DEV, PROD', 'ok', 'Test passed'], ['9 Nov 09:30', 'AWS s3-ingest access key', 'Aman', '1Password, DEV, PROD', 'ok', 'Test passed'],
     ['27 Oct 16:12', 'Clari API token', 'Aman', '1Password, DEV, PROD', 'fail', 'Test failed, restored previous'], ['27 Oct 16:20', 'Clari API token', 'Aman', '1Password, DEV, PROD', 'ok', 'Test passed'], ['12 Oct 11:00', 'Control plane TLS certificate', 'Priya', '1Password, PROD', 'ok', 'Test passed']];
-  const C = { tab: 'rotate', cred: 0, stores: { op: true, dev: true, prod: true }, type: null, src: 'gen', opt: {}, after: { hook: true, test: true, slack: true }, length: null, done: false };
+  const C = { tab: 'rotate', cred: 0, stores: { op: true, dev: true, prod: true }, type: null, src: 'gen', opt: {}, after: { hook: true, test: true, slack: true }, length: null, done: false, manual: '', run: null };
   const typeOf = () => C.type || CREDS[C.cred][3];
   const optv = (t, i) => (C.opt[t + i] != null ? C.opt[t + i] : OPT[t][i][2]);
   function strength() {
@@ -48,15 +48,26 @@
     if (t === 'Passphrase') return Array.from({ length: +optv(t, 0) }, () => '••••').join(optv(t, 2) === 'Space' ? ' ' : '-');
     return 'Shown as a fingerprint only';
   }
+  const plan = () => ['Write 1Password', 'Write AWS DEV', 'Write AWS PROD'].filter((_, i) => [C.stores.op, C.stores.dev, C.stores.prod][i]).concat(C.after.hook ? ['Update the system'] : [], C.after.test ? ['Test the new value'] : [], C.after.slack ? ['Post a note in Slack'] : []);
+  function runlog() {
+    const r = C.run, dry = r.mode === 'dry', fin = r.n >= r.steps.length;
+    return `<div class="runlog"><div class="lab">${dry ? 'Dry run' : 'Rotating'}</div>${r.steps.map((s, i) => `<div class="item">${lamp(i < r.n ? 'ok' : i === r.n ? 'run' : 'idle', '', true)}<span>${dry ? 'Would ' + s.charAt(0).toLowerCase() + s.slice(1) : s}</span><span class="pn">${i < r.n ? (dry ? 'checked' : 'done') : i === r.n ? 'now' : ''}</span></div>`).join('')}
+      ${fin ? `<p class="say done-note" style="--c:var(--lamp-go);margin-top:10px">${dry ? 'Dry run finished. Nothing was written.' : 'Rotated. The previous value stays readable until the test has passed.'}</p><div class="acts" style="flex-direction:column;margin-top:8px"><button class="btn pri" data-keep data-again>${dry ? 'Back to the form' : 'Rotate another'}</button></div>` : '<p class="pn" style="margin-top:8px">Leave this page open. If a step fails, the previous versions are restored.</p>'}</div>`;
+  }
+  function start(mode) {
+    const steps = plan(); C.run = { mode, steps, n: 0 };
+    const tick = () => { if (!C.run || C.run.steps !== steps) return; C.run.n++; if (S.route === 'cred') render(); if (C.run.n < steps.length) setTimeout(tick, 650); else window.BX.toast(mode === 'dry' ? 'Dry run finished. Nothing was written.' : 'Rotated ' + CREDS[C.cred][0] + '.'); };
+    render(); setTimeout(tick, 650);
+  }
   function body() {
     const cr = CREDS[C.cred], t = typeOf(), due = cr[1] >= cr[2] - 8, prov = PROVIDER.includes(t);
     const sel = (id, arr, v) => `<select id="${id}" class="fsel">${arr.map((o) => `<option ${o === v ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`;
     const seg = (k, arr, v) => `<div class="seg">${arr.map(([a, l]) => `<button data-seg="${k}:${a}" data-keep class="${v === a ? 'on' : ''}">${l}</button>`).join('')}</div>`;
     const st = [['op', '1Password', 'Data Platform vault / ' + cr[4] + ' / ' + cr[0].split(' ').slice(1, 3).join('_').toUpperCase(), 'Source'], ['dev', 'AWS Secrets Manager DEV', 'us-east-1 · dev/data-platform/' + cr[4].toLowerCase() + '/…', 'In sync'], ['prod', 'AWS Secrets Manager PROD', 'us-east-1 · prod/data-platform/' + cr[4].toLowerCase() + '/…', 'In sync']];
     const step = (n, h, sub, inner) => `<div class="step"><div class="sn">${n}</div><div class="sb"><h3>${h}</h3><div class="ss">${sub}</div>${inner}</div></div>`;
-    const opts = C.src === 'man' ? `<label class="field">Paste the value<textarea rows="3" placeholder="Paste here. It stays on this machine and is checked for format only." data-keep></textarea></label>` :
+    const opts = C.src === 'man' ? `<label class="field">Paste the value<textarea id="mv" rows="3" placeholder="Paste here. It stays on this machine and is checked for format only." data-keep>${esc(C.manual)}</textarea></label>` :
       `<div class="grid2">${OPT[t].map(([l, ch], i) => `<label class="field">${l}${sel('o' + i, ch, optv(t, i))}</label>`).join('')}</div>`;
-    const stepsList = ['Write 1Password', 'Write AWS DEV', 'Write AWS PROD'].filter((_, i) => [C.stores.op, C.stores.dev, C.stores.prod][i]).concat(C.after.hook ? ['Update the system'] : [], C.after.test ? ['Test the new value'] : [], C.after.slack ? ['Post a note in Slack'] : []);
+    const stepsList = plan();
     const bits = strength();
     return `<div class="credgrid"><div>
       ${step(1, 'Credential', 'Pick from all 126 credentials', `<label class="field">${sel('cc', CREDS.map((c) => c[0] + ' · ' + c[1] + ' days old' + (c[1] >= c[2] - 8 ? ' · due' : '')), cr[0] + ' · ' + cr[1] + ' days old' + (due ? ' · due' : ''))}</label>
@@ -69,14 +80,14 @@
     <aside class="summary"><h3>Summary</h3>
       <dl class="kv"><dt>Credential</dt><dd>${esc(cr[0])}</dd><dt>Type</dt><dd>${esc(t)}</dd><dt>Source</dt><dd>${C.src === 'gen' ? 'Generated here' : C.src === 'man' ? 'Entered by you' : 'From the provider'}</dd><dt>Strength</dt><dd>${bits ? bits + ' bits' + (t.includes('Key pair') ? ' equivalent' : '') : 'Set by the provider'}</dd><dt>Stores</dt><dd>${[C.stores.op && '1Password', C.stores.dev && 'AWS DEV', C.stores.prod && 'AWS PROD'].filter(Boolean).join(', ') || 'None picked'}</dd></dl>
       <div><div class="lab">Format preview, masked</div><div class="mask">${esc(preview())}</div></div>
-      <div><div class="lab">Steps, in order</div>${stepsList.map((s, i) => `<div class="item"><span class="mono" style="width:16px;color:var(--pencil)">${i + 1}</span><span>${s}</span></div>`).join('')}<p class="pn" style="margin-top:8px">If any step fails, the previous versions are restored and it stops.</p></div>
-      <div class="acts" style="flex-direction:column"><button class="btn pri" ${!stepsList.length ? 'disabled' : ''}>Rotate</button><button class="btn">Dry run</button></div>
+      ${C.run ? runlog() : `<div><div class="lab">Steps, in order</div>${stepsList.map((s, i) => `<div class="item"><span class="mono" style="width:16px;color:var(--pencil)">${i + 1}</span><span>${s}</span></div>`).join('')}<p class="pn" style="margin-top:8px">If any step fails, the previous versions are restored and it stops.</p></div>
+      <div class="acts" style="flex-direction:column"><button class="btn pri" data-keep data-go="real" ${!stepsList.length || (C.src === 'man' && !C.manual.trim()) ? 'disabled' : ''}>Rotate</button><button class="btn" data-keep data-go="dry" ${!stepsList.length ? 'disabled' : ''}>Dry run</button></div>${!stepsList.length ? '<p class="pn">Pick at least one store.</p>' : C.src === 'man' && !C.manual.trim() ? '<p class="pn">Paste the value to rotate.</p>' : ''}`}
       <p class="pn">Runs on this machine only. The value is never shown, logged, or sent to Temporal.</p></aside></div>`;
   }
   function history() {
     const g = 'grid-template-columns:120px minmax(0,1.4fr) 90px minmax(0,1fr) minmax(0,1fr)';
     return `<section class="blk"><h2>History <small>past rotations, from the store histories</small></h2><div class="row hd" style="${g}"><span>When</span><span>Credential</span><span>By</span><span>Where</span><span>Result</span></div>
-      ${HIST.map(([w, n, by, wh, k, r]) => `<div class="row" style="${g};cursor:default"><span class="mono">${w}</span><span class="nm">${n}</span><span>${by}</span><span class="meta">${wh}</span>${lamp(k, r)}</div>`).join('')}<div class="pager"><span>1 to 6 of 48</span></div></section>`;
+      ${HIST.map(([w, n, by, wh, k, r]) => `<div class="row" style="${g};cursor:default"><span class="mono">${w}</span><span class="nm">${n}</span><span>${by}</span><span class="meta">${wh}</span>${lamp(k, r)}</div>`).join('')}<div class="pager"><span>6 of 48, newest first</span></div></section>`;
   }
   window.BX.V.cred = () => shell('<a href="#utilities">Utilities</a> / Credential rotation',
     head('Credential rotation', 'Rotate any credential in 1Password and AWS Secrets Manager DEV and PROD. Runs on your machine with your own sign-ins; values are never shown.', '', window.BX.runin(['<b>126</b> credentials, 9 due in 14 days', 'this one <b>' + CREDS[C.cred][1] + ' of ' + CREDS[C.cred][2] + ' days</b>', '<b>3</b> stores connected'])) +
@@ -89,6 +100,13 @@
     const cc = $('#cc')[0]; if (cc) cc.onchange = () => { C.cred = cc.selectedIndex; C.type = null; C.opt = {}; render(); };
     const ct = $('#ct')[0]; if (ct) ct.onchange = () => { C.type = ct.value; C.opt = {}; if (C.src === 'prov' && !PROVIDER.includes(ct.value)) C.src = 'gen'; render(); };
     for (let i = 0; i < 8; i++) { const o = $('#o' + i)[0]; if (o) o.onchange = () => { C.opt[typeOf() + i] = o.value; render(); }; }
-    $('button.btn.pri:not([disabled])').forEach((b) => b.onclick = () => window.BX.toast('Prototype only. Nothing was rotated.'));
+    const mv = $('#mv')[0]; if (mv) mv.oninput = () => { C.manual = mv.value; const g = $('[data-go=real]')[0]; if (g) g.disabled = !mv.value.trim(); };
+    $('[data-again]').forEach((b) => b.onclick = () => { C.run = null; render(); });
+    $('[data-go]').forEach((b) => b.onclick = async () => {
+      const steps = plan(), cr = CREDS[C.cred][0], dry = b.dataset.go === 'dry';
+      if (dry) return start('dry');
+      const v = await window.BX.dialog({ title: 'Rotate ' + cr + '?', body: 'Writes the new value to ' + steps.filter((s) => s.startsWith('Write')).map((s) => s.slice(6)).join(', ') + ' in this order. Nothing is shown or logged.', items: steps.map((s, i) => [i + 1 + '. ' + s]), danger: true, reason: true, label: 'Rotate now' });
+      if (v) start('real');
+    });
   };
 })();

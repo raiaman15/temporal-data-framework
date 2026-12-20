@@ -1,11 +1,10 @@
 {
   "name": "tdf-ui",
   "private": true,
-  "version": "0.2.0",
-  "description": "Data UI for the Temporal data framework (sample data until the API is wired in)",
+  "version": "0.3.0",
+  "description": "Data UI for the Temporal data framework: Dispatch Board design, sample data until the API is wired in",
   "type": "module",
   "scripts": {
-    "import": "node scripts/import-canvas.mjs",
     "build": "node scripts/build.mjs",
     "test": "npm run build && node test/smoke.mjs"
   },

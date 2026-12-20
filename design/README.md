@@ -2,7 +2,9 @@
 
 UI designs for the framework's data UI, made in Claude design. All data is sample data and the product name is a placeholder.
 
-## Current design: `canvas/`
+> **Update 20 Dec 2026:** the current design is the **Dispatch Board** (see `explorations/README.md` for how it was chosen and `../ui/.interface-design/system.md` for its tokens). It is built in `../ui/`; the code is the source of truth. Everything below describes the earlier canvas, now in `archive/canvas/`.
+
+## Earlier design: `archive/canvas/`
 
 Follows the framework design system from Claude design (tokens copied into the canvas at `project/ds/brand/`): primary blue `#1F63E8` for primary actions, ink sidebar, Bricolage Grotesque headings, Hanken Grotesk text, JetBrains Mono labels. Screens use the system's tokens (`var(--color-primary)` and so on) in plain markup, not its React components, so the coded UI can use the same tokens with Tailwind. It uses our own logo mark and name. Credentials are always shown masked; the design holds no real secrets.
 
@@ -111,4 +113,4 @@ First 3-screen sketch with neutral styling, kept for reference.
 
 ## Coded UI
 
-The coded UI is in [`ui/`](../ui/README.md). It runs the 14 screens of `canvas/` as they are, from sample data. Re-import after a design change with `npm run import` in `ui/`.
+The coded UI is in [`ui/`](../ui/README.md) and now follows the Dispatch Board, not this canvas.
