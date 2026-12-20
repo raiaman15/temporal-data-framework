@@ -1,55 +1,49 @@
-// Loads the prototype in jsdom, visits every page and runs the main actions.
-import { JSDOM } from 'jsdom';
+// Loads dist/index.html in jsdom, opens every screen and clicks through its controls.
+// Fails on script errors, unresolved {{ }} bindings, "undefined" or "NaN" in the page text.
+import { JSDOM, VirtualConsole } from 'jsdom';
 import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const html = readFileSync(path.join(root, 'index.html'), 'utf8')
-  .replace('<script src="src/data.js"></script>', () => `<script>${readFileSync(path.join(root, 'src/data.js'), 'utf8')}</script>`)
-  .replace('<script src="src/app.js"></script>', () => `<script>${readFileSync(path.join(root, 'src/app.js'), 'utf8')}</script>`);
+import { fileURLToPath } from 'node:url';
+
+const file = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'dist', 'index.html');
+const html = readFileSync(file, 'utf8');
 const errors = [];
-const dom = new JSDOM(html, { runScripts: 'dangerously', url: 'https://example.test/', pretendToBeVisual: true,
-  beforeParse(w) { w.matchMedia = () => ({ matches: false }); w.scrollTo = () => {}; w.addEventListener('error', (e) => errors.push(e.message)); } });
-const w = dom.window, d = w.document;
-const go = (h) => { w.location.hash = h; w.TDF_APP.route(); };
-const click = (sel) => { const el = d.querySelector(sel); if (!el) throw new Error('missing ' + sel); el.dispatchEvent(new w.MouseEvent('click', { bubbles: true })); return el; };
-const ok = (cond, msg) => { if (!cond) { errors.push(msg); } else console.log('ok  ', msg); };
+const vc = new VirtualConsole();
+vc.on('jsdomError', (e) => errors.push(String(e.stack || e.message).split('\n').slice(0, 3).join(' | ')));
+vc.on('error', (e) => errors.push(String(e)));
+const dom = new JSDOM(html, { runScripts: 'dangerously', url: 'http://localhost/', virtualConsole: vc, pretendToBeVisual: true, beforeParse(w) { w.scrollTo = () => {}; } });
+const { window } = dom;
+const { document } = window;
+const tick = () => new Promise((r) => window.setTimeout(r, 0));
+const names = Object.keys(window.TDF.SCREENS);
+const bad = /\{\{|undefined|NaN|\[object/;
+let clicks = 0, failed = 0;
+const check = (where) => {
+  const t = document.getElementById('app').textContent;
+  const m = bad.exec(t);
+  if (m) { failed++; console.log('FAIL', where, 'found', JSON.stringify(t.slice(Math.max(0, m.index - 40), m.index + 40))); }
+};
 
-const pages = ['overview', 'graph', 'assets', 'runs', 'backfills', 'backfills/new', 'automation', 'checks', 'migration', 'asset/clean_support_tickets'];
-for (const p of pages) { go('#/' + p); ok(d.querySelector('#view h1'), `page ${p} renders a heading`); }
-
-go('#/assets'); ok(d.querySelectorAll('#assetRows tbody tr').length === 15, 'asset table lists 15 assets');
-const aq = d.querySelector('#aq'); aq.value = 'sem_'; aq.dispatchEvent(new w.Event('input', { bubbles: true }));
-ok(d.querySelectorAll('#assetRows tbody tr').length === 3, 'filter narrows to 3 semantic assets');
-
-go('#/graph'); ok(d.querySelectorAll('#graph [data-node]').length === 15, 'graph draws 15 nodes');
-d.querySelector('[data-node="clean_crm_accounts"]').dispatchEvent(new w.MouseEvent('mousedown', { bubbles: true }));
-ok(d.querySelector('#graphPanel').textContent.includes('clean_crm_accounts'), 'clicking a node opens its panel');
-ok(d.querySelectorAll('#graph .graph-node.dim').length > 0, 'unrelated nodes dim on selection');
-
-go('#/asset/clean_support_tickets');
-ok(d.querySelectorAll('[data-part]').length === 60, 'partition grid shows 60 days');
-click('[data-part="10"]'); d.querySelector('[data-part="15"]').dispatchEvent(new w.MouseEvent('click', { bubbles: true, shiftKey: true }));
-ok(d.querySelector('#tabBody').textContent.includes('6 partitions selected'), 'shift-click selects a range');
-for (const t of ['checks', 'runs', 'lineage', 'definition']) { click(`[data-tab="${t}"]`); ok(d.querySelector('#tabBody').innerHTML.length > 50, `tab ${t} renders`); }
-
-go('#/runs'); const n0 = d.querySelectorAll('#runRows tbody tr').length;
-click('[data-rs="failed"]'); const nf = d.querySelectorAll('#runRows tbody tr').length;
-ok(nf > 0 && nf < n0, 'failed filter narrows runs');
-click('#runRows tbody tr'); ok(!d.querySelector('#drawer').classList.contains('translate-x-full') && d.querySelector('#drawer').textContent.includes('Steps'), 'run drawer opens with steps');
-
-go('#/backfills/new?asset=clean_support_tickets&from=2026-11-20&to=2026-11-25');
-ok(/Partition runs/.test(d.querySelector('#bfPreview').textContent), 'backfill preview renders');
-d.querySelector('#bfForm').dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true }));
-w.TDF_APP.route();
-ok(d.querySelector('#view').textContent.includes('bf-1043'), 'launching adds a new backfill');
-
-d.querySelector('#searchBtn').click();
-ok(!d.querySelector('#palette').classList.contains('hidden'), 'command palette opens');
-const pi = d.querySelector('#paletteInput'); pi.value = 'revenue'; pi.dispatchEvent(new w.Event('input'));
-ok(d.querySelector('#paletteList').textContent.includes('sem_revenue_daily'), 'palette finds an asset');
-
-d.querySelector('#themeBtn').click(); ok(d.documentElement.classList.contains('dark'), 'dark mode toggles on');
-
-if (errors.length) { console.error('FAIL\n' + errors.join('\n')); process.exit(1); }
-console.log('All checks passed.');
+for (const name of names) {
+  window.location.hash = '#/' + name;
+  await tick();
+  const main = document.querySelector('main');
+  if (!main) { failed++; console.log('FAIL', name, 'no <main>'); continue; }
+  check(name);
+  // Click every button in the page once, re-reading the DOM after each click (the page re-renders).
+  const count = document.querySelectorAll('main button, main [role=button]').length;
+  for (let i = 0; i < count; i++) {
+    const btns = document.querySelectorAll('main button, main [role=button]');
+    const b = btns[i];
+    if (!b) break;
+    b.click(); clicks++;
+    await tick();
+    check(name + ' after click ' + i + ' (' + (b.textContent || b.getAttribute('aria-label') || '').trim().slice(0, 30) + ')');
+    const close = document.querySelector('[aria-label="Close panel"], [aria-label="Close"]');
+    if (window.location.hash !== '#/' + name) { window.location.hash = '#/' + name; await tick(); }
+  }
+}
+window.close();
+if (errors.length) { console.log('Script errors:\n' + [...new Set(errors)].join('\n')); process.exit(1); }
+if (failed) { console.log(failed + ' checks failed'); process.exit(1); }
+console.log('ok:', names.length, 'screens,', clicks, 'clicks');

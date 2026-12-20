@@ -1,0 +1,12 @@
+/* ============================================================
+   Framework design system — Web fonts
+   ------------------------------------------------------------
+   Substitute fonts.
+   ships a proprietary brand typeface we could not download.
+   These Google Fonts are chosen to match the brand character:
+   a confident, modern grotesque family with an editorial
+   display face and a technical mono for code / eyebrows.
+   Replace with final fonts when chosen.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Hanken+Grotesk:wght@400..800&family=JetBrains+Mono:wght@400..700&display=swap');

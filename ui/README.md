@@ -1,48 +1,36 @@
-# Data UI prototype
+# Data UI
 
-A clickable prototype of the framework's data UI. All data is sample data.
+The framework's web UI: 14 desktop screens (Overview, Runs, Run detail, Alerts, Jobs, Assets, Asset detail, Quality, Governance, Workers, Utilities, Credential rotation, Activity, Settings). Built from the latest design in `../design/canvas/`. All data is sample data for now.
 
-- Live copy: [Temporal data framework UI prototype](https://claude.ai/artifact/9ebh1xuZvpA1hJGu6rWksW)
-- Offline: open `dist/prototype.html` in any browser. It is one file with no server needed.
-
-## Screens
-
-| Screen | What you can do |
-|---|---|
-| Overview | Asset health, runs per hour, blocking checks, migration progress, "needs attention" list |
-| Asset graph | Pan and zoom; click an asset to light up its parents and children; filter by group |
-| Assets | Search, filter by layer, status and engine; sort by name, freshness or rows |
-| Asset detail | 60-day partition grid; click and Shift-click a range, then backfill it; checks, runs, lineage and definition tabs |
-| Runs | Every run is a Temporal workflow; filter by status and trigger; open a run to see its steps, cancel or rerun |
-| Backfills | Pause, resume, retry failed and cancel; new backfill form with a live preview of what will run |
-| Automation | Eager reconciler status, its recent decisions, and switches to pause eager per asset |
-| Checks | All checks, blocking or warn only, sorted with failures first |
-| Dagster migration | 60 pipelines by wave: on Dagster, in shadow runs, or on Temporal, with parity results |
-
-Also: command palette (`⌘K`, `Ctrl+K` or `/`), dark mode, mobile layout, toasts, and a two-step confirm instead of browser dialogs.
-
-## Stack and licences
-
-- Tailwind CSS 4 (MIT) for styling. Built at dev time; nothing loads from a CDN.
-- Plain JavaScript. No UI framework, no chart library, no icon pack. Icons and charts are drawn in SVG for this project.
-- System fonts, so no font files to license.
-- Not copied from TailAdmin or any other template. TailAdmin's free edition is MIT too, but writing our own avoids even the notice.
-- MIT needs no credit in the app. It only asks that the licence text stay with copies of the code. Tailwind's notice is kept as the comment at the top of the built CSS and in `THIRD_PARTY_NOTICES.md`.
-
-## Build and test
+## Run it
 
 ```bash
 npm install
-npm run build   # Tailwind CSS, then dist/prototype.html
-npm test        # loads every screen in jsdom and clicks through the main actions
-npm run dev     # rebuild CSS on change, then open index.html
+npm run build   # writes dist/index.html and dist/img/
+npm test        # build, then open every screen in jsdom and click every button
 ```
 
-## For the real app
+Open `dist/index.html` in a browser. No server needed. Screens are at `#/Jobs`, `#/RunDetail` and so on.
 
-The prototype is for agreeing on screens and flows. For the shipped UI, keep Tailwind and pick one of:
+## How it is built
 
-- **FastAPI + Jinja + htmx**: server-rendered, fits a Python team, very little JavaScript. htmx is 0BSD (no notice needed).
-- **React + Vite**: richer client, easier for the graph and partition grid. Both MIT.
+```
+design/canvas/*.dc.html ──npm run import──▶ src/ ──npm run build──▶ dist/index.html
+```
 
-Either way the data comes from the partition registry and the Temporal API, as in the migration plan.
+- `src/engine.js`: small template runtime (`{{ }}` bindings, `sc-if`, `sc-for`, event handlers, DOM patching so focus and animations survive a click).
+- `src/base.js`: logic shared by all screens (rows, panels, charts, lineage flow, forms, timeline).
+- `src/screens/*.js`: one class per screen. It holds the sample data and returns what to show.
+- `src/templates/`: the page layout, the Run detail layout, side navigation and top bar.
+- `src/tokens.css`, `src/app.css`: design-system tokens and the few global styles.
+- `scripts/import-canvas.mjs`: re-imports the design. It overwrites `src/` (except `engine.js` and `app.js`). Edit the design, then import, or edit `src/` and stop importing.
+
+## Next: real data
+
+Each screen class has one `data()` method. To wire a screen to the control plane, make `data()` return the same shape from the FastAPI service. Nothing else changes.
+
+## Design rules it follows
+
+- Desktop first (900 px and up). Phones see "Open on a laptop".
+- Same layout on every screen: header, three tiles, one switch, one card, side panel.
+- No third-party UI code, nothing that needs attribution. Fonts load from Google Fonts when online (see `../THIRD_PARTY_NOTICES.md`).

@@ -1,0 +1,21 @@
+/* ============================================================
+   Framework design system — Motion tokens
+   Calm, precise motion: quick fades and small lifts. No bounce
+   on UI; a gentle ease-out for entrances. Respect reduced motion.
+   ============================================================ */
+
+:root {
+  --duration-instant: 80ms;  /* @kind other */
+  --duration-fast:    140ms; /* @kind other */
+  --duration-base:    220ms; /* @kind other */
+  --duration-slow:    340ms; /* @kind other */
+  --duration-slower:  520ms; /* @kind other */
+
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);    /* @kind other */
+  --ease-out:      cubic-bezier(0.16, 1, 0.3, 1);  /* @kind other */
+  --ease-in-out:   cubic-bezier(0.65, 0, 0.35, 1); /* @kind other */
+
+  /* Interaction deltas */
+  --press-scale:  0.98; /* @kind other */
+  --hover-lift:  -2px;
+}
