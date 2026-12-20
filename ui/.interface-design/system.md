@@ -97,3 +97,9 @@ The primary button inverts (light on dark). Same hierarchy, same hairlines, no s
 - Dialog: 460px, `--raised`, lists what an action touches, optional reason. Danger actions use `--lamp-stop` and focus Cancel first.
 - States: skeleton rows (loading), a centred title and one line with the next step (empty, error).
 - Phone (below 900px): menu drawer, rows become cards (below 700px), drawer becomes a bottom sheet.
+
+## Copy
+- Terse and machine-like. Noun phrases and `Key: value`, not sentences. One idea per line.
+- Cut filler words; digits for numbers; `10×`, `30 min`, `d` for days where space is tight.
+- Page lede: one line, under about 80 characters. Tab and section notes: 1 to 4 words; they show as a tooltip on tabs.
+- Dialog text: what changes, then what stays. Say "Irreversible." instead of "This cannot be undone."

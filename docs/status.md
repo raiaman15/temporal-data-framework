@@ -1,6 +1,6 @@
 # Status
 
-Updated 20 Dec 2026 (evening).
+Updated 20 Dec 2026 (night): UI copy tightened (see decisions).
 
 - Research: orchestrator landscape and Temporal capabilities in `docs/research/`; comparison site in `site/`.
 - Design: **Dispatch Board** (warm paper, run strip per job, drawer detail), chosen 20 Dec from two skill-made explorations (`design/explorations/`). Tokens and rules: `ui/.interface-design/system.md`. The earlier Claude design canvas is in `design/archive/canvas/`; feature gaps from it are in `design/feature-ui-plan.md` and must be redone in the new look.
