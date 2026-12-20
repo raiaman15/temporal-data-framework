@@ -49,8 +49,8 @@
     <section class="blk"><h2>Needs attention <small>newest first</small></h2>
       ${items.map((x) => `<div class="row ${S.sel.overview === x.i ? 'sel' : ''}" data-i="${x.i}" style="grid-template-columns:132px minmax(0,1.1fr) minmax(0,1.4fr) 150px">
         ${lamp(x.k, x.status)}<span class="nm">${esc(x.title)}</span><span class="meta">${esc(x.meta)}</span><span class="go">${x.k === 'wait' ? '<button class="btn sm pri">Approve</button>' : '<button class="btn sm">Snooze</button>'}<a class="btn sm" href="#${x.go}">Open</a></span></div>`).join('') ||
-      '<div class="state"><h3>All clear</h3><p>No failed runs, late assets or approvals waiting. New problems show up here first.</p></div>'}</section>
-    <section class="blk"><h2>Last 24 hours <small>one cell per hour, darker means more runs · red mark means failures</small></h2>
+      '<div class="state"><h3>All clear</h3><p>No failed runs, late assets or pending approvals.</p></div>'}</section>
+    <section class="blk"><h2>Last 24 hours <small>1 cell = 1 hour · darker = more runs · red = failures</small></h2>
       <div class="hours" role="img" aria-label="Runs per hour">${D.hourly.map(([o, f], i) => `<div class="${f ? 'f' : ''}" title="${o + f} runs, ${f} failed" style="opacity:${(0.25 + 0.75 * (o + f) / max).toFixed(2)}"></div>`).join('')}</div>
       <div class="hours-ax"><span>12:00</span><span>18:00</span><span>00:00</span><span>06:00</span><span>11:00</span></div></section>
     <section class="blk"><h2>Running now <small>${D.jobs.filter((j) => j.k === 'run').length}</small></h2>
@@ -121,7 +121,7 @@
       <div class="legend">${[['ok', 'Built'], ['run', 'Running'], ['fail', 'Failed']].map(([k, l]) => lamp(k, l, true)).join('')}<span class="lamp q" style="--c:var(--faint)"><span style="width:10px;height:10px;border:1px solid var(--faint);border-radius:3px;display:inline-block"></span>Missing</span><span class="acts" style="margin-left:auto"><button class="btn sm">Retry failed partitions</button><button class="btn sm">Materialize missing…</button></span></div>
       <h3 class="sub">By region <small>last 30 days, a second partition dimension</small></h3>
       <div class="cal multi">${['AMER', 'EMEA', 'APAC'].map((rg, r) => `<span class="meta">${rg}</span>` + Array.from({ length: 30 }, (_, i) => `<i data-k="${(i * 7 + r * 11) % 29 === 0 ? 'fail' : i > 27 ? 'run' : (i * 5 + r * 3) % 23 === 0 ? 'idle' : 'ok'}" title="${rg}, day ${i + 1}"></i>`).join('')).join('')}</div></section>
-    <section class="blk" id="mat"><h2>Materializations <small>each build of this asset, newest first</small></h2>
+    <section class="blk" id="mat"><h2>Materializations <small>newest first</small></h2>
       ${(() => { const rows = [['11:09', '3fd0a8c1', 'ok', 1841220, 3, '3m 12s', 'all checks passed'], ['10:09', 'a41c77d2', 'ok', 1838977, 2243, '3m 04s', 'all checks passed'], ['09:09', '9be07310', 'ok', 1836734, 2301, '3m 20s', 'all checks passed'], ['08:09', '1c5aa3e8', 'warn', 1834433, 2198, '3m 41s', 'volume 12% under the usual'], ['07:09', 'e02d9b14', 'ok', 1832235, 2250, '3m 09s', 'all checks passed'], ['06:09', '77a0c3f5', 'fail', 1829985, 0, '0m 52s', 'arr_non_negative failed']];
         const pts = [1.62, 1.64, 1.66, 1.67, 1.7, 1.71, 1.73, 1.75, 1.77, 1.78, 1.79, 1.8, 1.8, 1.81, 1.82, 1.83, 1.83, 1.84].map((v, i, a) => `${i * 14},${42 - (v - 1.6) * 170}`).join(' ');
         return `<div class="spark"><svg viewBox="0 0 238 48" width="238" height="48" role="img" aria-label="Row count over the last 18 builds, rising from 1.62M to 1.84M"><polyline points="${pts}" fill="none" stroke="var(--lamp-run)" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="meta">Rows, last 18 builds: 1.62M to 1.84M</span></div>`
@@ -144,7 +144,7 @@
     const [r, st] = parse(); S.route = r; S.state = st; S.subject = '';
     const f = V[r], app = document.getElementById('app');
     const keepScroll = app.firstChild ? window.scrollY : 0;
-    if (!f) app.innerHTML = shell(r, `<div class="head"><div><h1>Not found</h1><p class="lede">There is no page called “${esc(r)}”.</p></div></div><div class="state"><h3>Nothing here</h3><p>Pick a page from the menu, or search.</p><div class="acts"><a class="btn pri" href="#overview">Go to Overview</a></div></div>`);
+    if (!f) app.innerHTML = shell(r, `<div class="head"><div><h1>Not found</h1><p class="lede">No page called “${esc(r)}”.</p></div></div><div class="state"><h3>Nothing here</h3><p>Use the menu or search.</p><div class="acts"><a class="btn pri" href="#overview">Go to Overview</a></div></div>`);
     else if (st === 'loading' || st === 'error') app.innerHTML = shell(TITLES[r] || r, `<div class="head"><div><h1>${TITLES[r] || r}</h1></div></div><section class="blk">${stateBlock(st, (TITLES[r] || r).toLowerCase())}</section>`);
     else app.innerHTML = f();
     document.title = (TITLES[r] || 'Data Framework') + ' · Data Framework';

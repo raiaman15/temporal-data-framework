@@ -23,7 +23,7 @@
       : `<input class="fsel" name="${k}" type="${t || 'text'}" value="${esc(v == null ? '' : v)}">`}</label>`;
     el.innerHTML = `<form class="modal" role="dialog" aria-modal="true" aria-label="${esc(o.title)}"><h3>${esc(o.title)}</h3>${o.body ? `<p>${o.body}</p>` : ''}${items}
       ${(o.fields || []).length ? `<div class="grid2" style="grid-template-columns:${o.fields.length > 3 ? '1fr 1fr' : '1fr'}">${o.fields.map(field).join('')}</div>` : ''}
-      ${o.reason ? '<label class="reason">Reason, saved with the action in Temporal<input type="text" name="reason" placeholder="Optional" autocomplete="off"></label>' : ''}
+      ${o.reason ? '<label class="reason">Reason (saved in Temporal)<input type="text" name="reason" placeholder="Optional" autocomplete="off"></label>' : ''}
       <div class="acts"><button type="button" class="btn" data-no>Cancel</button><button type="submit" class="btn ${o.danger ? 'danger' : 'pri'}">${esc(o.label || 'Confirm')}</button></div></form>`;
     document.body.appendChild(el);
     const form = el.querySelector('form');
@@ -44,40 +44,40 @@
   const O = (S.over = { jobs: {}, alerts: {}, att: new Set() });
   const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
   const RULES = [
-    { re: /^Terminate/, danger: true, reason: true, title: (n) => `Terminate ${n}?`, body: 'Stops each run at once, without cleanup. Only finally hooks still run. This cannot be undone.', label: 'Terminate' },
-    { re: /^Cancel/, danger: true, reason: true, title: (n) => `Cancel ${n}?`, body: 'Asks each one to stop at its next safe point. Work already finished is kept.', label: 'Cancel' },
-    { re: /^Roll back/, danger: true, reason: true, title: () => 'Roll back to v42?', body: 'Sends all new runs back to v42. Runs in flight finish on v43.', label: 'Roll back' },
-    { re: /^Turn off/, danger: true, title: (n) => `Turn off ${n}?`, body: 'Alerts that match this rule stop going out until it is turned on again.', label: 'Turn off' },
-    { re: /^Approve and apply/, danger: true, reason: true, title: (n) => `Delete rows for ${n}?`, body: 'Deletes the rows the dry run listed. This cannot be undone.', label: 'Delete rows' },
-    { re: /^Ramp to/, confirm: true, reason: true, title: () => 'Ramp v43 to 50%?', body: 'Half of new runs move to v43. Runs in flight stay on their version.', label: 'Ramp up' },
-    { re: /^Re-run from failed step/, many: true, title: (n) => `Re-run ${n} from the failed step?`, body: 'Starts a new run that resumes at the failed step. Steps that finished are not repeated.', label: 'Re-run' },
-    { re: /^Run now/, confirm: true, title: (n) => `Run ${n} now?`, body: 'Starts one run outside the schedule, on the current code version.', label: 'Run now' },
-    { re: /^Materialize/, many: true, title: (n) => `Build ${n}?`, body: 'Starts one run per asset. Parents that are out of date are built first.', label: 'Build' },
-    { re: /^Pause/, many: true, title: (n) => `Pause ${n}?`, body: 'Schedules stop. Runs in flight finish. Resume at any time.', label: 'Pause',
+    { re: /^Terminate/, danger: true, reason: true, title: (n) => `Terminate ${n}?`, body: 'Stops runs at once. No cleanup; only finally hooks run. Irreversible.', label: 'Terminate' },
+    { re: /^Cancel/, danger: true, reason: true, title: (n) => `Cancel ${n}?`, body: 'Stops runs at next safe point. Finished work is kept.', label: 'Cancel' },
+    { re: /^Roll back/, danger: true, reason: true, title: () => 'Roll back to v42?', body: 'New runs go to v42. In-flight runs finish on v43.', label: 'Roll back' },
+    { re: /^Turn off/, danger: true, title: (n) => `Turn off ${n}?`, body: 'Matching alerts stop until the rule is turned on.', label: 'Turn off' },
+    { re: /^Approve and apply/, danger: true, reason: true, title: (n) => `Delete rows for ${n}?`, body: 'Deletes rows listed in the dry run. Irreversible.', label: 'Delete rows' },
+    { re: /^Ramp to/, confirm: true, reason: true, title: () => 'Ramp v43 to 50%?', body: '50% of new runs go to v43. In-flight runs keep their version.', label: 'Ramp up' },
+    { re: /^Re-run from failed step/, many: true, title: (n) => `Re-run ${n} from the failed step?`, body: 'New run resumes at failed step. Finished steps are skipped.', label: 'Re-run' },
+    { re: /^Run now/, confirm: true, title: (n) => `Run ${n} now?`, body: 'One run outside schedule, on current code version.', label: 'Run now' },
+    { re: /^Materialize/, many: true, title: (n) => `Build ${n}?`, body: 'One run per asset. Stale parents build first.', label: 'Build' },
+    { re: /^Pause/, many: true, title: (n) => `Pause ${n}?`, body: 'Schedules stop. In-flight runs finish. Resume any time.', label: 'Pause',
       run: (c) => { c.ids.forEach((id) => { O.jobs[id] = { k: 'idle', status: 'Paused', next: 'Paused' }; }); return 'Paused ' + c.what + '.'; } },
     { re: /^Resume/, run: (c) => { c.ids.forEach((id) => { delete O.jobs[id]; }); return 'Resumed ' + c.what + '.'; } },
     { re: /^Acknowledge/, run: (c) => { c.ids.forEach((id) => { O.alerts[id] = { k: 'warn', status: 'Acknowledged' }; }); return 'Acknowledged ' + c.what + '. Paging stops.'; } },
     { re: /^Approve$/, run: (c) => { c.ids.forEach((id) => O.att.add(String(id))); return 'Approved. The run continues.'; } },
-    { re: /^Reject/, danger: true, reason: true, title: (n) => `Reject ${n}?`, body: 'The run stops and is marked failed. Nothing waiting on it continues.', label: 'Reject', run: (c) => { c.ids.forEach((id) => O.att.add(String(id))); return 'Rejected. The run was stopped.'; } },
-    { re: /^Discard/, danger: true, reason: true, title: (n) => `Discard records of ${n}?`, body: 'Deletes the parked records for good. They cannot be replayed afterwards.', label: 'Discard' },
-    { re: /^Replay/, confirm: true, reason: true, title: (n) => `Replay records of ${n}?`, body: 'Sends the parked records again in small batches. Records that fail again stay parked.', label: 'Replay' },
+    { re: /^Reject/, danger: true, reason: true, title: (n) => `Reject ${n}?`, body: 'Run stops as failed. Dependents do not continue.', label: 'Reject', run: (c) => { c.ids.forEach((id) => O.att.add(String(id))); return 'Rejected. The run was stopped.'; } },
+    { re: /^Discard/, danger: true, reason: true, title: (n) => `Discard records of ${n}?`, body: 'Deletes parked records. Cannot be replayed. Irreversible.', label: 'Discard' },
+    { re: /^Replay/, confirm: true, reason: true, title: (n) => `Replay records of ${n}?`, body: 'Resends parked records in small batches. Failures stay parked.', label: 'Replay' },
     { re: /^Snooze/, run: (c) => { c.ids.forEach((id) => O.att.add(String(id))); return 'Snoozed for 4 hours.'; } },
   ];
   const FORMS = {
     'New backfill': { title: 'New backfill', body: 'One run per partition. Finished partitions can be skipped.', label: 'Start backfill', reason: true, done: 'Backfill started.',
       fields: [['asset', 'Asset', 'select', 'SEMANTIC.CUSTOMER.CUSTOMER_360', ['SEMANTIC.CUSTOMER.CUSTOMER_360', 'SEMANTIC.REVENUE.ARR_DAILY', 'CLEAN.SALESFORCE.ACCOUNT', 'CLEAN.GAINSIGHT_PX.EVENTS']], ['par', 'Parallel runs', 'number', 4], ['from', 'From', 'date', '2026-09-18'], ['to', 'To', 'date', '2026-12-16']] },
-    'Add source': { title: 'Add a source', body: 'Creates an ingestion job on the standard structure. Data lands in RAW exactly as loaded.', label: 'Create job', done: 'Job created.',
+    'Add source': { title: 'Add a source', body: 'New ingestion job. Loads into RAW as is.', label: 'Create job', done: 'Job created.',
       fields: [['name', 'Source name', 'text', ''], ['kind', 'Loader', 'select', 'dlt', ['dlt', 'Custom on the base class']], ['when', 'Schedule', 'select', 'Hourly', ['Every 15 min', 'Hourly', 'Daily', 'On new files']], ['dbt', 'Run dbt after load', 'select', 'Yes', ['Yes', 'No']]] },
-    'New retention policy': { title: 'New retention policy', body: 'The first run is always a dry run. Nothing is deleted until you approve it.', label: 'Create policy', done: 'Policy created. A dry run is queued.',
+    'New retention policy': { title: 'New retention policy', body: 'First run is a dry run. Nothing deleted until approved.', label: 'Create policy', done: 'Policy created. A dry run is queued.',
       fields: [['table', 'Table', 'text', 'RAW.'], ['keep', 'Keep for', 'select', '13 months', ['90 days', '13 months', '2 years', '7 years']], ['by', 'Measured by column', 'text', 'loaded_at']] },
   };
-  FORMS['Run with config…'] = { title: 'Run with config', body: 'Starts one run now with the settings below. The job’s defaults are filled in.', label: 'Run now', reason: true, done: 'Run started.',
+  FORMS['Run with config…'] = { title: 'Run with config', body: 'One run now. Job defaults prefilled.', label: 'Run now', reason: true, done: 'Run started.',
     fields: [['mode', 'Load mode', 'select', 'Incremental', ['Incremental', 'Full refresh']], ['tables', 'Tables', 'text', 'All tables'], ['from', 'Reload from', 'date', ''], ['limit', 'Row limit per table', 'number', ''], ['prio', 'Priority', 'select', 'Normal', ['Low', 'Normal', 'High']], ['code', 'Code version', 'select', 'v42 (current)', ['v42 (current)', 'v43 (ramping)']]] };
-  FORMS['Edit limits…'] = { title: 'Runtime limits', body: 'Each limit becomes a Temporal timeout or a framework rule. New runs only.', label: 'Save', reason: true, done: 'Limits saved.',
+  FORMS['Edit limits…'] = { title: 'Runtime limits', body: 'Limits map to Temporal timeouts or framework rules. New runs only.', label: 'Save', reason: true, done: 'Limits saved.',
     fields: [['start', 'Must start within', 'select', '10 minutes', ['5 minutes', '10 minutes', '30 minutes']], ['max', 'Maximum run time', 'select', '30 minutes', ['10 minutes', '30 minutes', '2 hours', '6 hours']], ['sla', 'Must finish by (UTC)', 'text', '06:00'], ['overlap', 'If still running', 'select', 'Skip the tick', ['Skip the tick', 'Queue one', 'Run in parallel', 'Cancel the old run']], ['pause', 'Pause after failed runs', 'number', 3], ['prio', 'Priority', 'select', 'Normal', ['Low', 'Normal', 'High']]] };
-  FORMS['Reset watermark…'] = { title: 'Reset watermark', body: 'The next run reloads from the point you pick. Merge keys keep the reload free of duplicates.', label: 'Reset', reason: true, done: 'Watermark reset.',
+  FORMS['Reset watermark…'] = { title: 'Reset watermark', body: 'Next run reloads from the chosen point. Merge keys prevent duplicates.', label: 'Reset', reason: true, done: 'Watermark reset.',
     fields: [['tables', 'Tables', 'text', 'All tables'], ['to', 'Reload from', 'select', '1 day ago', ['1 day ago', '7 days ago', 'The beginning']]] };
-  FORMS['New schedule'] = { title: 'New schedule', body: 'Starts one job on a repeating time, following a calendar.', label: 'Create schedule', done: 'Schedule created.',
+  FORMS['New schedule'] = { title: 'New schedule', body: 'Runs one job on a recurring time, per calendar.', label: 'Create schedule', done: 'Schedule created.',
     fields: [['job', 'Job', 'select', 'ingest_salesforce', D.jobs.slice(0, 12).map((j) => j.name)], ['cron', 'Cron', 'text', '0 * * * *'], ['cal', 'Calendar', 'select', '24x7', ['24x7', 'Business days', 'Month start', 'Month end']], ['overlap', 'If still running', 'select', 'Skip the tick', ['Skip the tick', 'Queue one', 'Run in parallel']]] };
   FORMS['Run job'] = { title: 'Run a job', body: 'Starts one run now, outside the schedule.', label: 'Run now', done: 'Run started.', fields: [['job', 'Job', 'select', 'ingest_salesforce', D.jobs.slice(0, 12).map((j) => j.name)], ['code', 'Code version', 'select', 'v42 (current)', ['v42 (current)', 'v43 (ramping)']]] };
   const parseFacts = (root) => $$('dl.kv', root).flatMap((d) => $$('dt', d).map((t) => [t.textContent, t.nextElementSibling ? t.nextElementSibling.textContent : '']));
@@ -91,11 +91,11 @@
     if (form) { const v = await BX.dialog(form); if (v) BX.toast(form.done + SAMPLE); return; }
     if (/^Edit\b|^Edit /.test(label) && ctx.drawer) {
       const facts = parseFacts(ctx.drawer).filter(([k]) => k.length);
-      if (facts.length) { const v = await BX.dialog({ title: label + ': ' + what, body: 'Changes apply to new runs. Runs in flight are not touched.', label: 'Save', fields: facts.map(([k, val], i) => ['f' + i, k, 'text', val]), reason: true }); if (v) BX.toast('Saved ' + what + '.' + SAMPLE); return; }
+      if (facts.length) { const v = await BX.dialog({ title: label + ': ' + what, body: 'Applies to new runs. In-flight runs unchanged.', label: 'Save', fields: facts.map(([k, val], i) => ['f' + i, k, 'text', val]), reason: true }); if (v) BX.toast('Saved ' + what + '.' + SAMPLE); return; }
     }
     const rule = RULES.find((r) => r.re.test(label));
     if (rule && (rule.danger || rule.confirm || (rule.many && n > 1))) {
-      const v = await BX.dialog({ title: rule.title(n > 1 ? plural(n, ctx.noun || 'item') : what), body: rule.body + (n > 1 ? ' This is a Temporal batch operation: you see the list before anything changes.' : ''), items: names.slice(0, 200).map((x) => [x]), danger: rule.danger, reason: rule.reason, label: rule.label });
+      const v = await BX.dialog({ title: rule.title(n > 1 ? plural(n, ctx.noun || 'item') : what), body: rule.body + (n > 1 ? ' Temporal batch operation. List shown before changes.' : ''), items: names.slice(0, 200).map((x) => [x]), danger: rule.danger, reason: rule.reason, label: rule.label });
       if (!v) return;
     }
     if (rule && rule.run) { BX.toast(rule.run(c)); BX.render(); return; }
@@ -104,7 +104,7 @@
 
   document.addEventListener('click', (e) => {
     const x = e.target.closest('a.ext');
-    if (x && x.getAttribute('href') === '#') { e.preventDefault(); BX.toast('Temporal UI opens from the address set in Settings, Connections.'); return; }
+    if (x && x.getAttribute('href') === '#') { e.preventDefault(); BX.toast('Temporal UI address: Settings › Connections.'); return; }
     const b = e.target.closest('button.btn');
     if (!b || b.disabled || b.hasAttribute('data-keep') || b.closest('.modal')) return;
     const label = b.textContent.replace(/\s+/g, ' ').trim();
@@ -148,7 +148,7 @@
       hits = find(q.value); on = Math.min(on, Math.max(hits.length - 1, 0));
       let last = '', h = '';
       hits.forEach((e, i) => { const g = e.page ? 'Pages' : e.s.split(' · ')[0]; if (g !== last) { h += `<h6>${esc(g)}</h6>`; last = g; } h += `<div class="res ${i === on ? 'on' : ''}" role="option" data-h="${i}"><span class="nm">${esc(e.t)}</span><span class="pn">${esc(e.page ? 'Open' : e.s.split(' · ')[1] || '')}</span></div>`; });
-      box.innerHTML = (h || '<div class="none">Nothing found. Try a job name, an asset or a run ID.</div>') + (hits.length ? '<div class="hint">↑ ↓ to move, Enter to open, Esc to close</div>' : '');
+      box.innerHTML = (h || '<div class="none">No results. Try a job, asset or run ID.</div>') + (hits.length ? '<div class="hint">↑↓ move · Enter open · Esc close</div>' : '');
       box.hidden = false; q.setAttribute('aria-expanded', 'true');
       const cur = box.querySelector('.res.on'); if (cur) cur.scrollIntoView({ block: 'nearest' });
     };

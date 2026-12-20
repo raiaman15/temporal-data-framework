@@ -8,3 +8,7 @@ The plan was to rebuild `ui/` on TailAdmin free (MIT). Instead `ui/` runs the de
 
 ## 20 Dec 2026: `ui/src` is imported from `design/canvas` (superseded the same day, see below)
 `npm run import` in `ui/` rebuilds `ui/src` from the canvas files, so a design change reaches the coded UI in one command. When screens start reading the API, stop importing those screens and edit them directly.
+
+## 20 Dec 2026: UI copy is terse, not sentences
+Aman: descriptions and subheadings should be less wordy and "robotic"; full sentences are not needed when space is tight. Rules (`ui/.interface-design/system.md`): noun phrases and `Key: value` over sentences; one idea per line; no filler (every, the, a, which); numbers as digits; detail on hover (tab tooltips, drawers). All ledes, notes, dialog text, drawer text and sample data were rewritten to this rule (PR for this thread).
+UX changes in the same pass: tabbed lists no longer repeat the tab name as a heading (note moves to the tab tooltip); the list counter shows only while filtering ("3 of 132") since tabs and pager already carry totals; the page head keeps its action button top right when the summary line wraps; Task queues drops two columns on phones so cells are not unlabeled numbers.

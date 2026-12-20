@@ -52,7 +52,7 @@
   function runlog() {
     const r = C.run, dry = r.mode === 'dry', fin = r.n >= r.steps.length;
     return `<div class="runlog"><div class="lab">${dry ? 'Dry run' : 'Rotating'}</div>${r.steps.map((s, i) => `<div class="item">${lamp(i < r.n ? 'ok' : i === r.n ? 'run' : 'idle', '', true)}<span>${dry ? 'Would ' + s.charAt(0).toLowerCase() + s.slice(1) : s}</span><span class="pn">${i < r.n ? (dry ? 'checked' : 'done') : i === r.n ? 'now' : ''}</span></div>`).join('')}
-      ${fin ? `<p class="say done-note" style="--c:var(--lamp-go);margin-top:10px">${dry ? 'Dry run finished. Nothing was written.' : 'Rotated. The previous value stays readable until the test has passed.'}</p><div class="acts" style="flex-direction:column;margin-top:8px"><button class="btn pri" data-keep data-again>${dry ? 'Back to the form' : 'Rotate another'}</button></div>` : '<p class="pn" style="margin-top:8px">Leave this page open. If a step fails, the previous versions are restored.</p>'}</div>`;
+      ${fin ? `<p class="say done-note" style="--c:var(--lamp-go);margin-top:10px">${dry ? 'Dry run finished. Nothing was written.' : 'Rotated. Previous value stays readable until test passes.'}</p><div class="acts" style="flex-direction:column;margin-top:8px"><button class="btn pri" data-keep data-again>${dry ? 'Back to the form' : 'Rotate another'}</button></div>` : '<p class="pn" style="margin-top:8px">Keep page open. On failure, previous versions are restored.</p>'}</div>`;
   }
   function start(mode) {
     const steps = plan(); C.run = { mode, steps, n: 0 };
@@ -90,7 +90,7 @@
       ${HIST.map(([w, n, by, wh, k, r]) => `<div class="row" style="${g};cursor:default"><span class="mono">${w}</span><span class="nm">${n}</span><span>${by}</span><span class="meta">${wh}</span>${lamp(k, r)}</div>`).join('')}<div class="pager"><span>6 of 48, newest first</span></div></section>`;
   }
   window.BX.V.cred = () => shell('<a href="#utilities">Utilities</a> / Credential rotation',
-    head('Credential rotation', 'Rotate any credential in 1Password and AWS Secrets Manager DEV and PROD. Runs on your machine with your own sign-ins; values are never shown.', '', window.BX.runin(['<b>126</b> credentials, 9 due in 14 days', 'this one <b>' + CREDS[C.cred][1] + ' of ' + CREDS[C.cred][2] + ' days</b>', '<b>3</b> stores connected'])) +
+    head('Credential rotation', 'Rotate credentials in 1Password and AWS Secrets Manager (DEV, PROD). Local only. Values never shown.', '', window.BX.runin(['<b>126</b> credentials, 9 due in 14 days', 'this one <b>' + CREDS[C.cred][1] + ' of ' + CREDS[C.cred][2] + ' days</b>', '<b>3</b> stores connected'])) +
     `<div class="seg tabsrow"><button data-ct="rotate" data-keep class="${C.tab === 'rotate' ? 'on' : ''}">Rotate</button><button data-ct="history" data-keep class="${C.tab === 'history' ? 'on' : ''}">History<span class="n">48</span></button></div>` + (C.tab === 'rotate' ? body() : history()));
   BIND.cred = ($) => {
     $('[data-ct]').forEach((b) => b.onclick = () => { C.tab = b.dataset.ct; render(); });

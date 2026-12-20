@@ -7,7 +7,7 @@ window.DF = {
   hourly: [[118,1],[121,0],[130,0],[126,1],[119,0],[112,0],[104,2],[132,0],[148,0],[156,1],[151,0],[149,0],
            [144,0],[152,0],[158,1],[150,0],[147,0],[143,0],[139,0],[141,0],[136,0],[129,0],[133,0],[96,0]],
   attention: [
-    { k: 'wait', status: 'Waiting for you', title: 'ingest_salesforce wants your OK', meta: 'Run 1d77b2e0 paused before loading 2.3M rows, 10 times the usual', go: 'runs' },
+    { k: 'wait', status: 'Waiting for you', title: 'ingest_salesforce wants your OK', meta: 'Run 1d77b2e0 paused: 2.3M rows, 10× usual', go: 'runs' },
     { k: 'warn', status: 'At risk', title: 'SEMANTIC.REVENUE.ARR_DAILY may be late', meta: 'Freshness check: ready by 12:00, predicted 12:20', go: 'asset' },
     { k: 'fail', status: 'Failed', title: 'CLEAN.CXSMAPI.SUBSCRIPTIONS', meta: 'Check arr_non_negative failed at 10:18', go: 'asset' },
     { k: 'run', status: 'Retrying', title: 'RAW.INTERCOM.CONVERSATIONS', meta: 'Run 7c41e09a is on attempt 3 of 5', go: 'run' },
@@ -15,16 +15,16 @@ window.DF = {
     { k: 'warn', status: 'Due now', title: 'OpenMetadata ingestion bot token', meta: 'Credential rotation was due on 14 Dec', go: 'jobs' },
   ],
   jobs: [
-    { name: 'ingest_cxsmapi',      kind: 'Ingestion',  k: 'fail', status: 'Failed',    last: '10:18', next: '12:00', queue: 'ingest-api', tier: 1, credits: 22, trigger: 'Hourly', writes: 'RAW.CXSMAPI',      note: 'Loaded RAW, then the CLEAN check arr_non_negative failed on 12 rows.' },
+    { name: 'ingest_cxsmapi',      kind: 'Ingestion',  k: 'fail', status: 'Failed',    last: '10:18', next: '12:00', queue: 'ingest-api', tier: 1, credits: 22, trigger: 'Hourly', writes: 'RAW.CXSMAPI',      note: 'RAW loaded. CLEAN check arr_non_negative failed on 12 rows.' },
     { name: 'ingest_gainsight_px', kind: 'Ingestion',  k: 'warn', status: 'Late',      last: '06:31', next: 'On new files', queue: 'ingest-files', tier: 2, credits: 9, trigger: 'Sensor: new files in S3', writes: 'RAW.GAINSIGHT_PX', note: 'No new Gainsight files since 06:31.' },
-    { name: 'ingest_intercom',     kind: 'Ingestion',  k: 'run',  status: 'Retrying',  last: '11:02', next: '11:00', queue: 'ingest-api', tier: 2, credits: 17, trigger: 'Hourly', writes: 'RAW.INTERCOM',     note: 'Retrying after two Snowflake statement timeouts. Try 3 is running.' },
+    { name: 'ingest_intercom',     kind: 'Ingestion',  k: 'run',  status: 'Retrying',  last: '11:02', next: '11:00', queue: 'ingest-api', tier: 2, credits: 17, trigger: 'Hourly', writes: 'RAW.INTERCOM',     note: 'Retrying after 2 Snowflake timeouts. Try 3 running.' },
     { name: 'dbt_semantic',        kind: 'dbt',        k: 'run',  status: 'Running',   last: '11:09', next: 'After CLEAN', queue: 'dbt', tier: 1, credits: 44, trigger: 'After CLEAN updates', writes: 'SEMANTIC', note: 'Each model waits for all of its CLEAN parents.' },
     { name: 'ingest_clari',        kind: 'Ingestion',  k: 'idle', status: 'Paused',    last: '10:55', next: 'Paused', queue: 'ingest-api', tier: 2, credits: 4, trigger: 'Hourly', writes: 'RAW.CLARI',        note: 'Paused at 10:55 by Aman: Clari API outage.' },
     { name: 'ingest_salesforce',   kind: 'Ingestion',  k: 'ok',   status: 'Succeeded', last: '11:00', next: '12:00', queue: 'ingest-api', tier: 1, credits: 38, trigger: 'Hourly', writes: 'RAW.SALESFORCE',  note: 'Loads 14 tables with dlt, merge on Id.' },
     { name: 'ingest_cloud_api',    kind: 'Ingestion',  k: 'ok',   status: 'Succeeded', last: '11:15', next: '11:15', queue: 'ingest-api', tier: 2, credits: 61, trigger: 'Every 15 min', writes: 'RAW.CLOUD_API',  note: 'Replay test missing for v42.' },
     { name: 'ingest_toggl',        kind: 'Ingestion',  k: 'ok',   status: 'Succeeded', last: '03:00', next: 'Tomorrow 03:00', queue: 'ingest-api', tier: 3, credits: 2, trigger: 'Daily', writes: 'RAW.TOGGL', note: 'Business days only.' },
     { name: 'check_worker_health', kind: 'Operations', k: 'ok',   status: 'Succeeded', last: '11:15', next: '11:30', queue: 'ops', tier: 1, credits: 0, trigger: 'Every 15 min', writes: '—', note: 'Alerts if a task queue has no live workers.' },
-    { name: 'apply_retention',     kind: 'Operations', k: 'ok',   status: 'Succeeded', last: '1 Dec', next: '1 Jan', queue: 'ops', tier: 2, credits: 3, trigger: 'Monthly', writes: '—', note: 'Deletes rows past each retention policy. Dry run first.' },
+    { name: 'apply_retention',     kind: 'Operations', k: 'ok',   status: 'Succeeded', last: '1 Dec', next: '1 Jan', queue: 'ops', tier: 2, credits: 3, trigger: 'Monthly', writes: '—', note: 'Deletes rows past retention. Dry run first.' },
   ],
   run: {
     id: '7c41e09a', job: 'ingest_intercom', k: 'run', status: 'Retrying', started: '11:02:00', duration: '27m 14s',
@@ -40,12 +40,12 @@ window.DF = {
       { name: 'on_failure: alert',   type: 'Hook',     k: 'idle', status: 'If fails',    start: '—', dur: '—', tries: '—', seg: [] },
       { name: 'finally: release_slot', type: 'Hook',   k: 'idle', status: 'Always',      start: '—', dur: '—', tries: '—', seg: [] },
     ],
-    selected: { name: 'copy_into_snowflake', note: 'Tries 1 and 2 hit the Snowflake statement timeout. Try 3 is running.',
+    selected: { name: 'copy_into_snowflake', note: 'Tries 1–2: Snowflake timeout. Try 3 running.',
       facts: [['Retry policy', 'backoff 30 s to 5 min'], ['Last heartbeat', '11:28:52 · 2.1M of 4.2M rows'], ['Timeout per try', '4 minutes'], ['Warehouse', 'LOAD_M (from try 3)'], ['Worker', 'ingest-api-7f9c']],
       error: 'ActivityError: copy_into_snowflake failed (attempt 2): SnowflakeProgrammingError 000630: Statement reached its statement or warehouse timeout of 240 second(s) and was canceled.' },
   },
   asset: {
-    name: 'SEMANTIC.CUSTOMER.CUSTOMER_360', sub: 'Joins Salesforce accounts, CXSMAPI subscriptions, Cloud API organizations and Intercom contacts.',
+    name: 'SEMANTIC.CUSTOMER.CUSTOMER_360', sub: 'Joins Salesforce accounts, CXSMAPI subscriptions, Cloud API orgs, Intercom contacts.',
     k: 'run', status: 'Building', owner: 'data-platform', rows: '1.84M', built: '11:09', freshness: 'Ready by 07:00 · met today at 06:58',
     lineage: [
       { src: 'Salesforce', job: 'ingest_salesforce', raw: 'RAW.SALESFORCE.ACCOUNT', clean: 'CLEAN.SALESFORCE.ACCOUNT', k: 'ok' },
