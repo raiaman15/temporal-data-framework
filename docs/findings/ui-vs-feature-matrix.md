@@ -1,6 +1,6 @@
 # Dispatch Board UI vs feature matrix and Dagster inventory
 
-Checked 20 Dec 2026 against `ui/src/js` (merged in PR 6), the 51-row matrix in `site/index.html`, `design/feature-ui-plan.md` and the Dagster inventory (`context/dagster-custom-capabilities.md` in project files). Read from code, not run.
+Checked 20 Dec 2026 against `ui/src/js` (merged in PR 6), the 51-row matrix in `site/index.html`, `design/feature-ui-plan.md` and the Dagster inventory (`context/dagster-custom-capabilities.md` in project files). Read from code, not run. **Made against `ui/` before the Dagster parity work (PR 8) landed; later UI changes are not reflected. Re-check before acting on the missing list.**
 
 ## Result
 - 51 matrix rows: **20 covered, 14 partial, 13 missing, 4 need no UI** (rows 6, 18, 48, 50).

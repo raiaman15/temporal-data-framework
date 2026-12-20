@@ -8,7 +8,8 @@ Updated 20 Dec 2026 (evening).
 - Not started: Python framework (assets, jobs, workers), FastAPI control plane, CLI, integrations.
 
 ## Open
-- Feature gaps 1 to 11 (typed run form, standards, sources and watermarks, and so on) are mostly not in the Dispatch Board UI yet; see `docs/findings/ui-vs-feature-matrix.md`.
+- Dagster parity (`docs/plan/dagster-parity.md`): all four phases are prototyped in `ui/` on sample data, screenshots in `design/screenshots/parity/` (PR 8). Next: wire to the control plane.
+- Feature gaps 1 to 11: the check in `docs/findings/ui-vs-feature-matrix.md` was made before the parity work (PR 8) landed, so many of its "missing" rows may now be built. Re-run the check against current `ui/`.
 - Wire `ui/` to the FastAPI control plane once it exists.
 - Fonts load from Google Fonts (Newsreader, Instrument Sans, IBM Plex Mono); bundle them if the app must work fully offline.
 - Exploration (not adopted): two redesigns made with design skills, `design/explorations/README.md`.
