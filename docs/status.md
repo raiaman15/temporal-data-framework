@@ -11,3 +11,4 @@ Updated 20 Dec 2026.
 - Gap 4 (sources and watermarks) is in Aman's review. Gaps 5 to 11 are planned.
 - Wire `ui/` to the FastAPI control plane once it exists.
 - Final fonts: the design system uses stand-in Google Fonts.
+- Exploration (not adopted): two redesigns made with design skills, `design/explorations/README.md`.

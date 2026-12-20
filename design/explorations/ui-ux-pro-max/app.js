@@ -9,7 +9,8 @@
     ['Operate', [['workers', 'Workers', 'workers'], ['utils', 'Utilities', 'utilities']]],
     ['Admin', [['activity', 'Activity', 'activity'], ['settings', 'Settings', 'settings']]],
   ];
-  const S = { route: 'overview', sel: { overview: null, jobs: 'ingest_cxsmapi', run: 'copy_into_snowflake', asset: null }, jobFilter: 'all', q: '', tab: 'lin' };
+  const narrow = matchMedia('(max-width: 760px)').matches;
+  const S = { route: 'overview', sel: { overview: null, jobs: narrow ? null : 'ingest_cxsmapi', run: 'copy_into_snowflake', asset: null }, jobFilter: 'all', q: '', tab: 'lin' };
 
   const shell = (inner) => `
   <div class="shell">
