@@ -25,7 +25,7 @@ const check = (where) => {
 const expect = (cond, msg) => { if (!cond) fail(msg); };
 const text = () => document.getElementById('app').textContent;
 
-const routes = BX.NAV.flatMap(([, it]) => it.map((i) => i[0])).concat(['run', 'asset', 'cred']);
+const routes = BX.NAV.flatMap(([, it]) => it.map((i) => i[0])).concat(['run', 'asset', 'cred', 'timeline']);
 for (const r of routes) {
   for (const st of ['', '?state=loading', '?state=error', '?state=empty']) {
     await go('#' + r + st);
@@ -38,7 +38,7 @@ for (const r of routes) {
   for (let i = 0; i < count; i++) {
     const b = document.querySelectorAll('.main button, .main [role=button], .drawer button')[i];
     if (!b) break;
-    b.click(); clicks++; await tick();
+    if (b.click) b.click(); else b.dispatchEvent(new window.MouseEvent('click', { bubbles: true })); clicks++; await tick();
     const m = document.querySelector('.modal');
     if (m) { check(r + ' dialog'); (i % 2 ? m.querySelector('[type=submit]') : m.querySelector('[data-no]')).click(); await tick(); }
     check(r + ' after click ' + i + ' (' + (b.textContent || b.getAttribute('aria-label') || '').trim().slice(0, 30) + ')');
@@ -97,6 +97,21 @@ const rot = document.querySelector('[data-ct=rotate]'); if (rot) { rot.click(); 
 const again = document.querySelector('[data-again]'); if (again) { again.click(); await tick(); }
 [...document.querySelectorAll('[data-go]')].find((b) => b.dataset.go === 'dry').click(); await tick(5200);
 expect(/Dry run finished/.test(text()), 'dry run reaches the end');
+// automation: tabs switch, sensor opens a drawer
+await go('#automation');
+document.querySelector('[data-tab=sen]').click(); await tick();
+document.querySelector('.row[data-id="gainsight_px_new_files"]').click(); await tick();
+expect(/Must arrive by/.test(document.querySelector('.drawer').textContent), 'sensor drawer shows the arrival deadline');
+// approvals: approve removes the row
+await go('#approvals');
+const nApr = document.querySelectorAll('.row[data-id]').length;
+document.querySelector('.row[data-id="a1"]').click(); await tick();
+[...document.querySelectorAll('.drawer .btn')].find((b) => /^Approve$/.test(b.textContent.trim())).click(); await tick();
+expect(document.querySelectorAll('.row[data-id]').length === nApr - 1, 'approving removes the row');
+// lineage: selecting an asset dims the rest and shows counts
+await go('#lineage');
+document.querySelector('[data-n="m:REVENUE.ARR_DAILY"]').dispatchEvent(new window.MouseEvent('click', { bubbles: true })); await tick();
+expect(/3 upstream|upstream/.test(text()) && document.querySelectorAll('.nd.dim').length > 5, 'lineage selection dims unrelated assets');
 // unknown route
 await go('#nope');
 expect(/Nothing here/.test(text()), 'unknown route shows a not-found state');

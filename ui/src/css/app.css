@@ -277,3 +277,15 @@ pre.code { font-family: var(--mono); font-size: 11.5px; line-height: 1.55; backg
   .events { grid-template-columns: 76px 140px 1fr; }
   .grid2 { grid-template-columns: 1fr; }
 }
+
+/* Lineage graph (gap.js) */
+.map.lg .nd { cursor: pointer; } .map.lg .nd .st { font-size: 11.5px; } .map.lg .nd:hover .st, .map.lg .nd.sel .st { text-decoration: underline; text-underline-offset: 3px; }
+.map.lg .nd.sel .stn { fill: var(--ink); } .map.lg .nd:focus-visible { outline: none; } .map.lg .nd:focus-visible .stn { stroke-width: 4; }
+.map.lg .nd.dim, .map.lg .rail.dim { opacity: .22; } .map.lg .rail.on { stroke: var(--lamp-run); opacity: .8; }
+.selbar { display: flex; align-items: center; gap: 16px; min-height: 34px; margin-top: 8px; padding: 0 8px; border-bottom: 1px solid var(--rule-soft); font-size: 13px; color: var(--ink-2); flex-wrap: wrap; }
+.selbar.quiet { color: var(--pencil); } .selbar .btn:last-child { margin-left: auto; }
+.cal.multi { grid-template-rows: repeat(3, 16px); grid-auto-flow: row; grid-template-columns: 44px repeat(30, 16px); align-items: center; padding-top: 8px; }
+h3.sub { font: 500 13px var(--sans); color: var(--ink-2); margin: 24px 0 0; } h3.sub small { color: var(--pencil); font-weight: 400; margin-left: 6px; }
+.spark { display: flex; align-items: center; gap: 16px; padding: 8px 8px 12px; }
+.legend .acts { display: flex; gap: 8px; }
+@media (max-width: 900px) { .blk:has(.map.lg) { overflow-x: auto; } .map.lg { min-width: 760px; } }

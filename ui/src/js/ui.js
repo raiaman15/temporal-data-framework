@@ -58,6 +58,9 @@
     { re: /^Resume/, run: (c) => { c.ids.forEach((id) => { delete O.jobs[id]; }); return 'Resumed ' + c.what + '.'; } },
     { re: /^Acknowledge/, run: (c) => { c.ids.forEach((id) => { O.alerts[id] = { k: 'warn', status: 'Acknowledged' }; }); return 'Acknowledged ' + c.what + '. Paging stops.'; } },
     { re: /^Approve$/, run: (c) => { c.ids.forEach((id) => O.att.add(String(id))); return 'Approved. The run continues.'; } },
+    { re: /^Reject/, danger: true, reason: true, title: (n) => `Reject ${n}?`, body: 'The run stops and is marked failed. Nothing waiting on it continues.', label: 'Reject', run: (c) => { c.ids.forEach((id) => O.att.add(String(id))); return 'Rejected. The run was stopped.'; } },
+    { re: /^Discard/, danger: true, reason: true, title: (n) => `Discard records of ${n}?`, body: 'Deletes the parked records for good. They cannot be replayed afterwards.', label: 'Discard' },
+    { re: /^Replay/, confirm: true, reason: true, title: (n) => `Replay records of ${n}?`, body: 'Sends the parked records again in small batches. Records that fail again stay parked.', label: 'Replay' },
     { re: /^Snooze/, run: (c) => { c.ids.forEach((id) => O.att.add(String(id))); return 'Snoozed for 4 hours.'; } },
   ];
   const FORMS = {
@@ -68,6 +71,14 @@
     'New retention policy': { title: 'New retention policy', body: 'The first run is always a dry run. Nothing is deleted until you approve it.', label: 'Create policy', done: 'Policy created. A dry run is queued.',
       fields: [['table', 'Table', 'text', 'RAW.'], ['keep', 'Keep for', 'select', '13 months', ['90 days', '13 months', '2 years', '7 years']], ['by', 'Measured by column', 'text', 'loaded_at']] },
   };
+  FORMS['Run with config…'] = { title: 'Run with config', body: 'Starts one run now with the settings below. The job’s defaults are filled in.', label: 'Run now', reason: true, done: 'Run started.',
+    fields: [['mode', 'Load mode', 'select', 'Incremental', ['Incremental', 'Full refresh']], ['tables', 'Tables', 'text', 'All tables'], ['from', 'Reload from', 'date', ''], ['limit', 'Row limit per table', 'number', ''], ['prio', 'Priority', 'select', 'Normal', ['Low', 'Normal', 'High']], ['code', 'Code version', 'select', 'v42 (current)', ['v42 (current)', 'v43 (ramping)']]] };
+  FORMS['Edit limits…'] = { title: 'Runtime limits', body: 'Each limit becomes a Temporal timeout or a framework rule. New runs only.', label: 'Save', reason: true, done: 'Limits saved.',
+    fields: [['start', 'Must start within', 'select', '10 minutes', ['5 minutes', '10 minutes', '30 minutes']], ['max', 'Maximum run time', 'select', '30 minutes', ['10 minutes', '30 minutes', '2 hours', '6 hours']], ['sla', 'Must finish by (UTC)', 'text', '06:00'], ['overlap', 'If still running', 'select', 'Skip the tick', ['Skip the tick', 'Queue one', 'Run in parallel', 'Cancel the old run']], ['pause', 'Pause after failed runs', 'number', 3], ['prio', 'Priority', 'select', 'Normal', ['Low', 'Normal', 'High']]] };
+  FORMS['Reset watermark…'] = { title: 'Reset watermark', body: 'The next run reloads from the point you pick. Merge keys keep the reload free of duplicates.', label: 'Reset', reason: true, done: 'Watermark reset.',
+    fields: [['tables', 'Tables', 'text', 'All tables'], ['to', 'Reload from', 'select', '1 day ago', ['1 day ago', '7 days ago', 'The beginning']]] };
+  FORMS['New schedule'] = { title: 'New schedule', body: 'Starts one job on a repeating time, following a calendar.', label: 'Create schedule', done: 'Schedule created.',
+    fields: [['job', 'Job', 'select', 'ingest_salesforce', D.jobs.slice(0, 12).map((j) => j.name)], ['cron', 'Cron', 'text', '0 * * * *'], ['cal', 'Calendar', 'select', '24x7', ['24x7', 'Business days', 'Month start', 'Month end']], ['overlap', 'If still running', 'select', 'Skip the tick', ['Skip the tick', 'Queue one', 'Run in parallel']]] };
   FORMS['Run job'] = { title: 'Run a job', body: 'Starts one run now, outside the schedule.', label: 'Run now', done: 'Run started.', fields: [['job', 'Job', 'select', 'ingest_salesforce', D.jobs.slice(0, 12).map((j) => j.name)], ['code', 'Code version', 'select', 'v42 (current)', ['v42 (current)', 'v43 (ramping)']]] };
   const parseFacts = (root) => $$('dl.kv', root).flatMap((d) => $$('dt', d).map((t) => [t.textContent, t.nextElementSibling ? t.nextElementSibling.textContent : '']));
   const SAMPLE = ' Sample data, nothing was sent.';
