@@ -111,4 +111,4 @@ First 3-screen sketch with neutral styling, kept for reference.
 
 ## Coded UI
 
-The coded UI in [`ui/`](../ui/README.md) is a first Tailwind prototype. It will be rebuilt on TailAdmin's free version (MIT licence) using the current design.
+The coded UI is in [`ui/`](../ui/README.md). It runs the 14 screens of `canvas/` as they are, from sample data. Re-import after a design change with `npm run import` in `ui/`.
