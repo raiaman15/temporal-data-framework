@@ -14,6 +14,28 @@ Side-by-side test of two Claude design skills on the same job: redesign the fram
 
 Both use the same sample data (`shared/data.js`, copied from the coded UI) and the same hand-drawn icons (`shared/icons.js`), so differences are design, not content.
 
+## Update 20 Dec: Design B is now the full prototype
+
+Aman chose Design B (tokens included). `interface-design/` now has all 14 screens of the current nav, on the same sample data as the coded UI, and the click-through works: tabs, filters, search, row drawers, bulk select, the credential-rotation form. Buttons that would change something show "Prototype only. Nothing is sent." Design A stays as the comparison.
+
+Open `interface-design/index.html` in a browser (no build). Screens: Overview, Runs (with Backfills), Run detail, Alerts (with Rules), Jobs, Assets, Asset detail, Quality (with Schema changes), Governance (Retention, Personal data), Workers (Task queues, Deployments, Limits), Utilities, Credential rotation (Rotate, History), Activity, Settings (route `#setup`).
+
+How it is built: `app.js` (shell, routes, Overview, Jobs, Run, Asset), `screens/list.js` (one generic ledger screen: header, tabs, filters, search, bulk bar, rows, pager, docked drawer), `screens/lists.js` (config for each list screen), `screens/credential.js` (the rotation form). Tokens and decisions: `interface-design/.interface-design/system.md`.
+
+Phone: tables scroll sideways inside their section, navigation is a scrolling bar, the drawer becomes a bottom sheet. Usable, not polished.
+
+All 14 screens (`screenshots/full-*.png`, drawers open where a row is selected):
+
+| | | |
+|---|---|---|
+| ![](screenshots/full-overview.png) | ![](screenshots/full-runs.png) | ![](screenshots/full-run.png) |
+| ![](screenshots/full-alerts.png) | ![](screenshots/full-jobs.png) | ![](screenshots/full-assets.png) |
+| ![](screenshots/full-asset.png) | ![](screenshots/full-quality.png) | ![](screenshots/full-governance.png) |
+| ![](screenshots/full-workers.png) | ![](screenshots/full-utilities.png) | ![](screenshots/full-cred.png) |
+| ![](screenshots/full-activity.png) | ![](screenshots/full-setup.png) | |
+
+Known gaps: light theme only, 24-run strips are generated from a fixed hash (the real UI needs a per-job run history), no real paging, search box in the top bar does nothing, the framework name is a placeholder.
+
 ## Look at them
 
 Open `ui-ux-pro-max/index.html` or `interface-design/index.html` in a browser. No build, no server. Screens: Overview, Jobs, Run detail (`#run`), Asset detail (`#asset`). Other nav items show a stub. Fonts load from Google Fonts when online.

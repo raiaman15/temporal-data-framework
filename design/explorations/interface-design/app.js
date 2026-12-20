@@ -4,12 +4,13 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const lamp = (k, t, q) => `<span class="lamp ${q ? 'q' : ''}" data-k="${k}">${esc(t)}</span>`;
   const NAV = [
-    ['Monitor', [['overview', 'Overview', 'overview'], ['run', 'Runs', 'runs'], ['alerts', 'Alerts', 'alerts', 3]]],
-    ['Data', [['jobs', 'Jobs', 'jobs', 132], ['asset', 'Assets', 'assets'], ['quality', 'Quality', 'quality'], ['gov', 'Governance', 'governance']]],
-    ['Operate', [['workers', 'Workers', 'workers'], ['utils', 'Utilities', 'utilities']]],
-    ['Admin', [['activity', 'Activity', 'activity'], ['settings', 'Settings', 'settings']]],
+    ['Monitor', [['overview', 'Overview', 'overview'], ['runs', 'Runs', 'runs'], ['alerts', 'Alerts', 'alerts', 3]]],
+    ['Data', [['jobs', 'Jobs', 'jobs', 132], ['assets', 'Assets', 'assets'], ['quality', 'Quality', 'quality'], ['governance', 'Governance', 'governance']]],
+    ['Operate', [['workers', 'Workers', 'workers'], ['utilities', 'Utilities', 'utilities']]],
+    ['Admin', [['activity', 'Activity', 'activity'], ['setup', 'Settings', 'settings']]],
   ];
   const narrow = matchMedia('(max-width: 900px)').matches;
+  const PARENT = { run: 'runs', asset: 'assets', cred: 'utilities' };
   const S = { route: 'overview', sel: { overview: null, jobs: narrow ? null : 'ingest_cxsmapi', run: narrow ? null : 'copy_into_snowflake', asset: null }, filter: 'all', q: '' };
 
   // Last 24 outcomes per job, deterministic, ending in the job's current state.
@@ -28,7 +29,7 @@
   const shell = (crumb, inner, drawer = '') => `
   <div class="shell ${drawer ? 'docked' : ''}">
     <aside class="side"><div class="brand"><i></i>Data Framework</div>
-      <nav>${NAV.map(([g, it]) => `<h6>${g}</h6>` + it.map(([r, l, ic, c]) => `<a href="#${r}" class="${S.route === r ? 'on' : ''}">${I(ic, 16)}${l}${c ? `<span class="c">${c}</span>` : ''}</a>`).join('')).join('')}</nav>
+      <nav>${NAV.map(([g, it]) => `<h6>${g}</h6>` + it.map(([r, l, ic, c]) => `<a href="#${r}" class="${PARENT[S.route] === r || S.route === r ? 'on' : ''}">${I(ic, 16)}${l}${c ? `<span class="c">${c}</span>` : ''}</a>`).join('')).join('')}</nav>
       <div class="foot"><div>${lamp('ok', D.env.name, true)} <span class="mono" style="color:var(--pencil);font-size:11px;margin-left:6px">Temporal ${D.env.temporal}</span></div><div>${D.env.user} · ${D.env.team}</div></div></aside>
     <div class="main"><div class="bar"><div class="crumb">${crumb}</div><label class="find">${I('search', 14)}<input placeholder="Search assets, jobs, runs" aria-label="Search"><kbd>⌘K</kbd></label><a class="ext" href="#" onclick="return false">Temporal UI ${I('external', 13)}</a></div>${inner}</div>
     ${drawer}
@@ -70,7 +71,7 @@
     </section>`;
     const dr = sel ? drawer(sel.name, sel.kind + ' · ' + sel.trigger, sel.k, sel.status,
       `<div><div class="lab">Last 24 runs</div>${stripHtml(strip(sel))}</div><p class="say" style="--c:var(--${colour[sel.k]})">${esc(sel.note)}</p>${kv([['Writes', sel.writes], ['Task queue', sel.queue], ['Owner', 'data-platform · tier ' + sel.tier], ['Retries', '3, backoff 30 s to 5 min'], ['Credits, 7 days', sel.credits]])}`,
-      `<button class="btn pri">${I('play', 13)} Run now…</button><button class="btn">${I('pause', 13)} Pause</button><a class="btn" href="#run">Runs</a>`) : '';
+      `<button class="btn pri">${I('play', 13)} Run now…</button><button class="btn">${I('pause', 13)} Pause</button><a class="btn" href="#runs">Runs</a>`) : '';
     return shell('Jobs', inner, dr);
   }
 
@@ -99,7 +100,7 @@
         live ? `<p class="say" style="--c:var(--lamp-run)">${esc(r.selected.note)}</p>${kv(r.selected.facts)}<div><div class="lab">Last error</div><div class="err">${esc(r.selected.error)}</div></div>` : `<p class="say">${esc(sel.status)}. Nothing to show yet.</p>`,
         live ? `<button class="btn">${I('copy', 13)} Copy error</button><a class="btn" href="#" onclick="return false">Open in Temporal ${I('external', 13)}</a>` : '');
     }
-    return shell(`<a href="#run">Runs</a> / <a href="#jobs">${r.job}</a> / ${r.id}`, inner, dr);
+    return shell(`<a href="#runs">Runs</a> / <a href="#jobs">${r.job}</a> / ${r.id}`, inner, dr);
   }
 
   /* ---------- Asset ---------- */
@@ -130,14 +131,15 @@
       <div class="legend">${[['ok', 'Built'], ['run', 'Running'], ['fail', 'Failed']].map(([k, l]) => lamp(k, l, true)).join('')}<span class="lamp q" style="--c:var(--faint)"><span style="width:10px;height:10px;border:1px solid var(--faint);border-radius:3px;display:inline-block"></span>Missing</span></div></section>
     <section class="blk" id="chk"><h2>Checks <small>2 blocking, 1 freshness</small></h2>${a.checks.map((c) => `<div class="row" style="grid-template-columns:132px minmax(0,1fr) minmax(0,1.6fr)">${lamp(c.k, c.status)}<span class="nm">${c.name}</span><span class="meta">${esc(c.meta)}</span></div>`).join('')}</section>
     <section class="blk" id="col"><h2>Columns <small>5 of 24 shown</small></h2>${a.columns.map(([n, t, gv]) => `<div class="row" style="grid-template-columns:minmax(0,1fr) 180px 200px"><span class="nm">${n}</span><span class="meta">${t}</span><span class="meta">${gv}</span></div>`).join('')}</section>`;
-    return shell(`<a href="#asset">Assets</a> / ${a.name.split('.')[0]}`, inner);
+    return shell(`<a href="#assets">Assets</a> / ${a.name.split('.')[0]}`, inner);
   }
 
-  const stub = (t) => shell(t, `<div class="head"><div><h1>${t}</h1><p class="lede">Not part of this exploration. The coded UI has this screen.</p></div></div>`);
   const V = { overview, jobs, run, asset };
+  const BIND = {};
   function render() {
-    const r = (location.hash || '#overview').slice(1); S.route = V[r] ? r : (r === 'runs' ? 'run' : r);
-    document.getElementById('app').innerHTML = (V[S.route] || (() => stub(S.route[0].toUpperCase() + S.route.slice(1))))();
+    const r = (location.hash || '#overview').slice(1); S.route = r;
+    const f = V[r];
+    document.getElementById('app').innerHTML = f ? f() : shell(r, '<div class="head"><div><h1>Not found</h1></div></div>');
     bind();
   }
   function bind() {
@@ -151,7 +153,14 @@
     }
     if (S.route === 'run') $('.lane').forEach((r) => r.onclick = () => { S.sel.run = r.dataset.s; render(); });
     if (S.route === 'asset') $('[data-sc]').forEach((a) => a.onclick = (e) => { e.preventDefault(); document.getElementById(a.dataset.sc).scrollIntoView({ behavior: 'smooth' }); });
+    if (BIND[S.route]) BIND[S.route]($);
+    $('button.btn:not([data-keep])').forEach((b) => { if (!b.onclick) b.onclick = () => toast('Prototype only. Nothing is sent.'); });
   }
-  addEventListener('hashchange', render);
-  render();
+  function toast(t) {
+    let el = document.getElementById('toast');
+    if (!el) { el = document.createElement('div'); el.id = 'toast'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
+    el.textContent = t; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+  const head = (title, lede, acts = '', runin = '') => `<div class="head"><div><h1>${title}</h1>${lede ? `<p class="lede">${lede}</p>` : ''}${runin}</div><div class="acts">${acts}</div></div>`;
+  window.BX = { D, I, esc, lamp, shell, drawer, kv, colour, strip, stripHtml, S, V, BIND, render, bind, toast, head };
 })();
