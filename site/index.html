@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orchestrators compared, and how we bring them to Temporal</title>
+<meta name="claude:search" content="A research site comparing data orchestration tools such as Airflow, Dagster, Prefect, Kestra and enterprise schedulers across data and ingestion features. It has a filterable feature matrix, tool cards, pattern diagrams and a proposed state database design for building these features on Temporal. Clean light dashboard layout with a sidebar and side panels.">
+<style>
+:root{
+  --bg:#f7f8fa;--card:#fff;--ink:#0f172a;--ink2:#475569;--ink3:#94a3b8;--line:#e2e8f0;--line2:#f1f5f9;
+  --acc:#4f46e5;--acc2:#eef2ff;--y:#059669;--yb:#d1fae5;--p:#b45309;--pb:#fef3c7;--n:#94a3b8;--nb:#f1f5f9;
+  --t:#2563eb;--tb:#dbeafe;--b:#7c3aed;--bb:#ede9fe;--x:#0f766e;--xb:#ccfbf1;--r:10px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+code{font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--line2);padding:1px 4px;border-radius:4px}
+h1{font-size:22px;margin:0 0 4px;letter-spacing:-.01em}
+h2{font-size:16px;margin:0 0 10px}
+h3{font-size:14px;margin:0 0 6px}
+p{margin:0 0 10px}
+.muted{color:var(--ink2)}.small{font-size:12px}
+/* layout */
+.app{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
+.side{background:var(--card);border-right:1px solid var(--line);padding:18px 12px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{font-weight:650;font-size:14px;padding:0 8px 14px;display:flex;gap:8px;align-items:center}
+.logo{width:22px;height:22px;border-radius:6px;background:var(--acc);display:grid;place-items:center;color:#fff;font-size:12px;font-weight:700}
+.nav a{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;color:var(--ink2);font-weight:500}
+.nav a:hover{background:var(--line2);text-decoration:none}
+.nav a.on{background:var(--acc2);color:var(--acc)}
+.nav .n{margin-left:auto;font-size:11px;color:var(--ink3)}
+.navfoot{margin-top:18px;padding:10px;border-top:1px solid var(--line);font-size:11px;color:var(--ink3)}
+main{padding:24px 28px 60px;max-width:1280px;width:100%;min-width:0}
+.head{margin-bottom:18px}
+.top{display:none}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.card.click{cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.card.click:hover{border-color:#c7d2fe;box-shadow:0 2px 10px rgba(79,70,229,.08)}
+.stat b{display:block;font-size:24px;letter-spacing:-.02em}
+.stat span{color:var(--ink2);font-size:12px}
+.sec{margin-top:22px}
+/* chips and badges */
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 10px;font-size:12px;color:var(--ink2);cursor:pointer;user-select:none}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.bd{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:999px;white-space:nowrap}
+.bd.adopt{background:var(--yb);color:var(--y)}.bd.adapt{background:var(--pb);color:var(--p)}.bd.skip{background:var(--nb);color:var(--ink2)}
+.bd.T{background:var(--tb);color:var(--t)}.bd.B{background:var(--bb);color:var(--b)}.bd.X{background:var(--xb);color:var(--x)}
+.bd.ph{background:var(--acc2);color:var(--acc)}
+.bd.gen{background:var(--nb);color:var(--ink2);font-weight:500}
+.bd.ver{background:var(--yb);color:var(--y);font-weight:500}
+input.search{border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit;min-width:220px;background:var(--card)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+/* matrix */
+.mwrap{overflow:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--card);max-height:calc(100vh - 190px)}
+table{border-collapse:separate;border-spacing:0;width:100%}
+.mx th,.mx td{border-bottom:1px solid var(--line2);padding:6px 6px;text-align:center;font-size:12px;white-space:nowrap}
+.mx thead th{position:sticky;top:0;background:var(--card);z-index:2;font-weight:600;color:var(--ink2);border-bottom:1px solid var(--line);vertical-align:bottom;height:118px}
+.mx thead th .v{writing-mode:vertical-rl;transform:rotate(180deg);display:inline-block;max-height:112px;overflow:hidden}
+.mx th.f,.mx td.f{position:sticky;left:0;background:var(--card);text-align:left;z-index:1;min-width:260px;max-width:300px;white-space:normal}
+.mx thead th.f{z-index:3;vertical-align:bottom}
+.mx tr.cat td{background:var(--line2);text-align:left;font-weight:600;color:var(--ink2);font-size:11px;text-transform:uppercase;letter-spacing:.04em;position:sticky;left:0}
+.mx tbody tr.row{cursor:pointer}
+.mx tbody tr.row:hover td{background:#fafbff}
+.mx td.us,.mx th.us{background:#f5f3ff}
+.mx tr.row:hover td.us{background:#ede9fe}
+.c{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;font-weight:700;font-size:11px}
+.c.Y{background:var(--yb);color:var(--y)}.c.P{background:var(--pb);color:var(--p)}.c.N{background:transparent;color:#cbd5e1}.c.plus{background:var(--yb);color:var(--y);outline:1px dashed var(--y)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:12px;color:var(--ink2)}
+.legend span{display:inline-flex;gap:5px;align-items:center}
+.dia{font-size:10px;color:var(--y)}
+/* bars */
+.hbar{display:flex;align-items:center;gap:8px;font-size:12px;margin:4px 0}
+.hbar .lbl{width:130px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hbar .trk{flex:1;height:8px;background:var(--line2);border-radius:99px;overflow:hidden;display:flex}
+.hbar .trk i{display:block;height:100%}
+.hbar .val{width:34px;text-align:right;color:var(--ink2);font-variant-numeric:tabular-nums}
+/* flow diagrams */
+.flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin:6px 0 2px}
+.node{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 10px;font-size:12px;min-width:110px;flex:1}
+.node b{display:block;font-size:12px}
+.node.t{border-color:#bfdbfe;background:#f8fbff}.node.b{border-color:#ddd6fe;background:#faf8ff}.node.x{border-color:#99f6e4;background:#f6fffd}
+.arr{display:grid;place-items:center;color:var(--ink3);padding:0 6px;font-size:14px}
+/* architecture */
+.arch{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:14px;align-items:stretch}
+.lane{border:1px dashed var(--line);border-radius:var(--r);padding:12px;background:#fcfcfd}
+.lane h3{font-size:12px;color:var(--ink2);text-transform:uppercase;letter-spacing:.05em}
+.box{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:8px 10px;margin:8px 0;font-size:12px}
+.box.t{border-left:3px solid var(--t)}.box.b{border-left:3px solid var(--b)}.box.x{border-left:3px solid var(--x)}.box.d{border-left:3px solid var(--p)}
+.box b{display:block}
+/* plain tables */
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink2);border-bottom:1px solid var(--line);padding:8px 8px}
+.tbl td{border-bottom:1px solid var(--line2);padding:8px;vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tw{overflow-x:auto}
+ul.tight{margin:0;padding-left:18px}ul.tight li{margin:3px 0}
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(15,23,42,.25);opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100vh;width:440px;max-width:100%;background:var(--card);border-left:1px solid var(--line);box-shadow:-8px 0 30px rgba(15,23,42,.08);transform:translateX(100%);transition:transform .22s;z-index:21;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dh{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:flex-start}
+.dh .x{margin-left:auto;border:0;background:var(--line2);border-radius:8px;width:28px;height:28px;cursor:pointer;font-size:16px;color:var(--ink2)}
+.db{padding:16px 18px;overflow:auto}
+.db h3{margin-top:14px;font-size:12px;color:var(--ink2);text-transform:uppercase;letter-spacing:.05em}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px}
+.kv div{display:flex;gap:6px;align-items:center;font-size:12px;border:1px solid var(--line2);border-radius:6px;padding:4px 6px}
+.tip{position:fixed;z-index:30;background:var(--ink);color:#fff;font-size:12px;padding:6px 8px;border-radius:6px;pointer-events:none;max-width:260px;display:none}
+@media (max-width:1100px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.arch{grid-template-columns:1fr}}
+@media (max-width:760px){
+  .app{grid-template-columns:1fr}
+  .side{display:none}
+  .top{display:flex;position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line);padding:10px 14px;gap:10px;align-items:center}
+  .top select{margin-left:auto;font:inherit;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--card);max-width:60%}
+  main{padding:16px 14px 50px}
+  .g2,.g3{grid-template-columns:1fr}.g4{grid-template-columns:1fr 1fr}
+  .stat b{font-size:20px}
+  .mx th.f,.mx td.f{min-width:170px;max-width:190px}
+  .mwrap{max-height:none}
+  .drawer{top:auto;bottom:0;height:85vh;width:100%;border-left:0;border-top:1px solid var(--line);border-radius:14px 14px 0 0;transform:translateY(100%)}
+  .flow{flex-direction:column}.arr{transform:rotate(90deg);padding:2px}
+  input.search{min-width:0;width:100%}
+  .hbar .lbl{width:100px}
+}
+</style>
+</head>
+<body>
+<div class="top"><div class="logo">T</div><b>Orchestrators on Temporal</b><select id="mnav" aria-label="Section"></select></div>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><div class="logo">T</div>Orchestrators on Temporal</div>
+    <nav class="nav" id="nav"></nav>
+    <div class="navfoot">Research as of 18 Dec 2026.<br>Source files live in the repo under <code>docs/</code>.</div>
+  </aside>
+  <main id="main"></main>
+</div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true"><div class="dh"><div id="dtitle"></div><button class="x" id="dclose" aria-label="Close">×</button></div><div class="db" id="dbody"></div></aside>
+<div class="tip" id="tip"></div>
+
+<script>
+/* ============================================================
+   DATA. This file is the single source for the feature matrix.
+   Cell codes: Y built in, P partial or custom code, N not built in,
+   + built in only in a paid or enterprise edition.
+   ============================================================ */
+const COLS = [
+  {id:'af', name:'Airflow 3.4'},
+  {id:'dg', name:'Dagster'},
+  {id:'pf', name:'Prefect 3'},
+  {id:'ks', name:'Kestra'},
+  {id:'ar', name:'Argo Workflows'},
+  {id:'lf', name:'Lakeflow'},
+  {id:'adf',name:'Data Factory'},
+  {id:'sfn',name:'Step Functions'},
+  {id:'cm', name:'Control-M'},
+  {id:'as', name:'AutoSys'},
+  {id:'tp', name:'Temporal alone'},
+  {id:'us', name:'Our framework'}
+];
+/* layer: T = Temporal primitive, B = framework builds it, X = external system does it */
+const CATS = [
+ {id:'model', name:'Data model'},
+ {id:'ingest',name:'Ingestion'},
+ {id:'trig',  name:'Schedules and triggers'},
+ {id:'exec',  name:'Execution control'},
+ {id:'qual',  name:'Quality and contracts'},
+ {id:'gov',   name:'Governance and lineage'},
+ {id:'obs',   name:'Observability and cost'},
+ {id:'dev',   name:'Developer experience'}
+];
+/* v: one code per column, in COLS order. ver: true when the row came from the 16 Dec sourced research. */
+const ROWS = [
+ // Data model
+ {c:'model',f:'Data assets as first-class objects',v:'YY++NPNNNNNY',L:'B',ph:1,
+  d:'Code declares the tables and files a job produces, not only the tasks it runs.',
+  how:'<code>@asset</code> on the framework base classes. Each asset becomes a Temporal workflow type; the asset registry lives in the framework DB.',
+  note:'Airflow 3 defines assets with <code>@asset</code>, added partitions in 3.2 and an asset state store in 3.3. Prefect assets (<code>@materialize</code>, Jun 2025) are documented for Prefect Cloud. Kestra assets (Jan 2026) are Enterprise only.'},
+ {c:'model',f:'Partitions (time, static, dynamic)',v:'YYNNNNPNNNNY',L:'B',ph:1,
+  d:'Split an asset into slices (one per day, per region) that run, fail and backfill on their own.',
+  how:'<code>PartitionsDef</code> in code; partition status table in the framework DB; workflow ID <code>asset:partition</code> so a slice never runs twice at once.',
+  note:'Airflow 3.2 (Apr 2026) added partitioned assets and partition-aware backfills; 3.3 (Jul 2026) added more partition mappers and wait policies.'},
+ {c:'model',f:'Backfill from the UI',v:'YYPYNYYNPPYY',L:'T',ph:1,ver:1,
+  d:'Run past dates or missing partitions on demand.',
+  how:'Backfill workflow fans out child workflows for missing or failed partitions only, capped parallelism, low priority key. Schedule backfill API for time-only jobs.'},
+ {c:'model',f:'Incremental state and watermarks',v:'YPNPNYPNNNNY',L:'X',ph:1,
+  d:'Remember where the last load stopped so the next run loads only new data.',
+  how:'dlt keeps incremental state in the destination. The framework enforces idempotent writes (staging and swap, or <code>MERGE</code> on the partition).',
+  note:'Airflow 3.3 (Jul 2026) added a task and asset state store for cursors and watermarks.'},
+ {c:'model',f:'Opt-in step result cache',v:'NPYYYNNNNNNP',L:'B',ph:3,
+  d:'Skip an expensive pure step when inputs did not change.',
+  how:'Opt-in cache key with an explicit cache version (Flyte idea), stored in the framework DB. Off by default: ingestion should be idempotent, not cached.'},
+ // Ingestion
+ {c:'ingest',f:'Built-in source connectors',v:'YYPYNYYPPPNY',L:'X',ph:1,
+  d:'Ready-made extractors for APIs and databases.',
+  how:'dlt sources (REST, SQL, files) run inside activities on our base classes. No connector catalog of our own.'},
+ {c:'ingest',f:'Metadata-driven ingestion (control table)',v:'PPPPPPYPNNNY',L:'B',ph:1,
+  d:'One generic pipeline driven by a table of sources, instead of one pipeline per source.',
+  how:'A <code>sources</code> control table in the framework DB drives one generic dlt job class. Adding a source is a row plus a PR, not new code.'},
+ {c:'ingest',f:'Schema drift handling',v:'NPNNNYYNNNNY',L:'X',ph:2,
+  d:'Decide what happens when a source adds, drops or changes columns.',
+  how:'Per-asset policy <code>evolve | freeze | discard_row | discard_value</code> using dlt schema contracts, plus an alert and a <code>schema_changes</code> record.'},
+ {c:'ingest',f:'File arrival trigger with "must arrive by"',v:'YYPPPPPPYYNY',L:'B',ph:2,ver:1,
+  d:'Start when a file lands; alert if it has not arrived by a deadline.',
+  how:'Sensor workflow lists the stage or bucket, then signal-with-start on the job. A timer raises the "not arrived by" alert.'},
+ {c:'ingest',f:'Fan-out map over many items',v:'YYYYYYYYPNPY',L:'T',ph:1,
+  d:'Run one step for each of N inputs with a batch size and a tolerated failure rate.',
+  how:'Child workflows with a concurrency cap and a tolerated-failure percent (Step Functions Distributed Map idea), built into the base class.'},
+ // Triggers
+ {c:'trig',f:'Cron and interval schedules with time zone',v:'YYYYYYYPYYYY',L:'T',ph:1,ver:1,
+  d:'Run on a clock in a named time zone.',
+  how:'Temporal Schedules: calendar and interval specs, time zone, jitter.'},
+ {c:'trig',f:'Business calendars and holiday exclusions',v:'PPPPPNNNYYYY',L:'T',ph:1,ver:1,
+  d:'Skip holidays; run on business days only.',
+  how:'Schedule <code>exclude</code> calendar specs (SDK only, not in the Temporal UI or CLI), plus an "upcoming runs" calendar in our UI.'},
+ {c:'trig',f:'Data-aware trigger (table or asset updated)',v:'YYYYYYPPYPPY',L:'B',ph:2,ver:1,
+  d:'Run when an upstream table or asset changes.',
+  how:'Asset automation (<code>eager</code>, <code>on_cron</code>, <code>freshness_missed</code>) via a reconciler workflow; Snowflake stream or watermark checks for external tables.'},
+ {c:'trig',f:'Event trigger (message, webhook, other job outcome)',v:'YYYYYPYYYPPY',L:'T',ph:2,
+  d:'Run on a queue message, webhook, or when another job succeeds or fails.',
+  how:'FastAPI webhook or Kafka sensor calls signal-with-start. Outcome triggers fire from the finishing job\'s <code>finally</code> hook.'},
+ {c:'trig',f:'Overlap policy per job',v:'PPYYYPPNPPYY',L:'T',ph:1,ver:1,
+  d:'What to do when a run is still going and the next one is due.',
+  how:'Schedule overlap policy: Skip, BufferOne, BufferAll, CancelOther, TerminateOther, AllowAll.'},
+ {c:'trig',f:'Auto-pause schedule on repeated failure',v:'YNP?YNNNNNYY',L:'T',ph:1,ver:1,
+  d:'Stop scheduling a job that keeps failing.',
+  how:'Schedule pause-on-failure, with the pause note shown in the UI.',
+  note:'Airflow: <code>max_consecutive_failed_dag_runs</code> (experimental).'},
+ // Execution control
+ {c:'exec',f:'Re-run only from the failure point',v:'YYPYYYYYYPYY',L:'T',ph:1,ver:1,
+  d:'Repair a run without repeating steps that already succeeded.',
+  how:'Workflow Reset to the failed step; activity reset and unpause; change retry policy or timeouts while running.'},
+ {c:'exec',f:'Durable state inside the code',v:'PNPNNNNYNNYY',L:'T',ph:1,
+  d:'A run survives a worker crash mid-function and can wait days for a signal at no cost.',
+  how:'Native to Temporal workflows: event history replay. This is the main reason to build on Temporal.'},
+ {c:'exec',f:'Shared resource pools and locks',v:'YYYPYPPNYYPY',L:'B',ph:2,ver:1,
+  d:'Limit how many jobs use a warehouse or API at once; stop two jobs writing one table.',
+  how:'Semaphore workflow per pool (signals to acquire and release) and workflow-ID mutex for asset write locks. Task queue limits for coarse control.'},
+ {c:'exec',f:'Priority',v:'YPY?YNNNYPYY',L:'T',ph:1,ver:1,
+  d:'Urgent work goes first; backfills wait.',
+  how:'Priority keys 1 to 5 on workflows and activities. Backfills default to low.'},
+ {c:'exec',f:'Rate limits and fair share',v:'PPYNPNNNNNYY',L:'T',ph:2,ver:1,
+  d:'Keep one team or source from starving the rest.',
+  how:'Task queue RPS limits and fairness keys with weights (needs <code>matching.enableFairness</code> on self-hosted).'},
+ {c:'exec',f:'SLA and deadline alerts',v:'Y+PPPPPPYYPY',L:'B',ph:1,ver:1,
+  d:'Alert on late start, "must finish by", too long or too short.',
+  how:'Timers in the base workflow fire an alert activity. Temporal timeouts alone end a run but send no alert.'},
+ {c:'exec',f:'Predicted completion time',v:'PNNNPNNNYPNP',L:'B',ph:3,ver:1,
+  d:'Estimate when the morning batch will finish.',
+  how:'p90 run time per job from the runs table, summed along the dependency path. No ML.'},
+ {c:'exec',f:'Critical path view',v:'NNNNNNNNPYNP',L:'B',ph:3,ver:1,
+  d:'Show which chain of jobs decides the finish time.',
+  how:'Derived from the asset graph plus p90 durations. Later phase.'},
+ {c:'exec',f:'Hold or pause one job without deleting it',v:'PPYPYPPPYYYY',L:'T',ph:1,ver:1,
+  d:'Stop a job for now, with a reason.',
+  how:'Pause the schedule with a note; Activity Pause (public preview) for one failing step.'},
+ {c:'exec',f:'Human approval or input gate',v:'YNYYYNPPYPYY',L:'T',ph:2,ver:1,
+  d:'A run waits for a person to approve or fill in a form.',
+  how:'Workflow Update with a validator; typed form generated from pydantic; "Needs action" inbox in the UI.'},
+ {c:'exec',f:'Bulk actions by filter',v:'PPPYPN?NYPYY',L:'T',ph:1,ver:1,
+  d:'Cancel, rerun or signal every run that matches a filter.',
+  how:'Batch operations on a visibility query, with a dry-run count first.'},
+ {c:'exec',f:'Exit hooks (on success, on failure, finally)',v:'YPYYYPYYYPPY',L:'B',ph:1,
+  d:'Always run clean-up or notify, whatever the outcome.',
+  how:'<code>on_success</code>, <code>on_failure</code>, <code>finally</code> and <code>run_if</code> on the base workflow class.'},
+ {c:'exec',f:'Code versioning (run pinned to its version)',v:'YPPPPPPYYNYY',L:'T',ph:1,ver:1,
+  d:'A running job keeps the code it started with when you deploy.',
+  how:'Worker Versioning: pinned or auto-upgrade, ramp, drain. <code>tdf deploy</code> wraps it.'},
+ // Quality
+ {c:'qual',f:'Blocking data quality checks',v:'PYNPNYNNNNNY',L:'B',ph:1,
+  d:'Fail before publishing bad data, so downstream jobs do not run.',
+  how:'<code>@check</code> activities, blocking or warn. Results go to the framework DB and OpenMetadata. dbt tests are ingested as checks.'},
+ {c:'qual',f:'Data contracts',v:'NPNNNPNNNNNY',L:'B',ph:2,
+  d:'A versioned promise about schema, meaning and quality of an asset.',
+  how:'Open Data Contract Standard (ODCS) YAML next to the asset, checked at registration and at run time.'},
+ {c:'qual',f:'Freshness policies',v:'NYPNN?NNNNNY',L:'B',ph:1,ver:1,
+  d:'Flag data older than its promised age.',
+  how:'Per-asset freshness in code; a timer workflow marks assets late and alerts.',
+  note:'Dagster freshness policies are open source but in preview and off by default.'},
+ {c:'qual',f:'Volume checks and simple anomalies',v:'NPNNNPNNNNNY',L:'B',ph:3,
+  d:'Alert when row counts jump or drop.',
+  how:'p10 to p90 band from materialization history in the framework DB. No ML.'},
+ {c:'qual',f:'One health status per asset',v:'N+NNN?NNPNNY',L:'B',ph:1,ver:1,
+  d:'Healthy, warning, degraded or unknown, rolled up from runs, checks and freshness.',
+  how:'Computed in the framework DB from latest materialization, checks and freshness.',
+  note:'Dagster asset health status is a Dagster+ feature.'},
+ // Governance
+ {c:'gov',f:'Asset lineage graph across pipelines',v:'YY++NYPNNNNY',L:'B',ph:1,
+  d:'See which assets feed which, across jobs.',
+  how:'Graph from code and the dbt manifest, stored in the framework DB and pushed to OpenMetadata.',
+  note:'Prefect assets (Prefect Cloud) and Kestra assets (Enterprise) show cross-flow lineage. Dagster shows column lineage in the UI only in Dagster+.'},
+ {c:'gov',f:'Column-level lineage',v:'P+NNNYPNNNNP',L:'X',ph:1,
+  d:'Which source column feeds which target column.',
+  how:'OpenMetadata builds it from dbt and Snowflake query history. We link to it, not rebuild it.'},
+ {c:'gov',f:'OpenLineage events',v:'YPN+NPNNNNNY',L:'B',ph:1,
+  d:'Standard START, COMPLETE, FAIL events for any lineage backend.',
+  how:'Activity interceptor emits OpenLineage events per asset run.'},
+ {c:'gov',f:'Tags, owners and tiers synced to a catalog',v:'PYPPPYPPPNPY',L:'B',ph:1,
+  d:'Governance metadata declared once and visible in the catalog.',
+  how:'Required fields on every asset (owner, tier, domain); synced to OpenMetadata on deploy. Search attributes on runs.'},
+ {c:'gov',f:'PII detection, classification and masking',v:'NNNNNPPNNNNY',L:'X',ph:3,
+  d:'Find personal data and mask it.',
+  how:'Declare PII in code; detection by the catalog and Snowflake classification; diff declared vs detected; masking policies applied from code tags.'},
+ {c:'gov',f:'Retention policies with dry run',v:'NNNNNNNNNNNY',L:'B',ph:3,
+  d:'Delete data past its retention, after a preview of what would go.',
+  how:'Per-asset retention in code; dry run reports row counts; execute needs approval (Update).'},
+ {c:'gov',f:'Global audit log of operator actions',v:'YPP+NYYYYPPY',L:'B',ph:1,ver:1,
+  d:'Who did what, when and why, across all jobs.',
+  how:'Every control-plane action writes the audit table; Temporal keeps identity and reason per run.'},
+ {c:'gov',f:'Site standards (required fields, naming)',v:'PNNNPNNNYNNY',L:'B',ph:1,ver:1,
+  d:'Reject jobs that miss owners, SLAs or naming rules.',
+  how:'<code>tdf check</code> in CI and at registration.'},
+ // Observability
+ {c:'obs',f:'Cost per job, asset and run',v:'N+NNNYNNNNNY',L:'B',ph:2,ver:1,
+  d:'Warehouse credits per pipeline.',
+  how:'<code>QUERY_TAG</code> = run ID on every Snowflake session; join <code>QUERY_HISTORY</code> into the costs table.'},
+ {c:'obs',f:'OpenTelemetry metrics, logs and traces',v:'YPPYP?NP?NYY',L:'T',ph:1,
+  d:'Standard telemetry for any backend.',
+  how:'Temporal SDK OpenTelemetry interceptors plus framework spans for asset, partition and check.'},
+ {c:'obs',f:'Alert routing rules per job',v:'Y+YYPYYPYYNY',L:'B',ph:1,ver:1,
+  d:'Send failures to the right place by owner and severity.',
+  how:'Alert activity routes to Slack, PagerDuty or Jira using owner and tier from code.'},
+ {c:'obs',f:'Calendar, Gantt or timeline views',v:'YPPPPPPPPPPY',L:'B',ph:2,ver:1,
+  d:'See what ran when, and what is coming.',
+  how:'Upcoming runs from Schedule describe; per-run Gantt from history; deep link to the Temporal UI timeline.'},
+ {c:'obs',f:'Long-term run archive',v:'PPNPYPPPYPPP',L:'T',ph:3,ver:1,
+  d:'Keep run history and logs for years.',
+  how:'Temporal archival (experimental, off by default); our runs table keeps summaries. Link out rather than rebuild.'},
+ {c:'obs',f:'What-if simulation',v:'NNNNNNNNYPNN',L:'B',ph:0,ver:1,
+  d:'Simulate downtime or priority changes before they happen.',
+  how:'Skipped. Pays off at thousands of jobs, not dozens.'},
+ // Dev
+ {c:'dev',f:'Typed parameters with auto-generated run form',v:'YPYYPPPNPNNY',L:'B',ph:1,
+  d:'Start a run from a form built from the job\'s typed inputs.',
+  how:'Pydantic config on the job becomes a form in the UI (Windmill idea).'},
+ {c:'dev',f:'Local dev mode and test harness',v:'PYYPNPNPPNYY',L:'T',ph:1,
+  d:'Run and test jobs on a laptop.',
+  how:'<code>temporal server start-dev</code> plus <code>tdf dev</code>; time-skipping test env, fake resources, replay tests in CI.'},
+ {c:'dev',f:'Post-deploy smoke tests',v:'NNNNNNNNNNNY',L:'B',ph:3,
+  d:'Check a new deploy end to end before trusting it.',
+  how:'Smoke job per task queue runs after each Worker Versioning ramp step.'}
+];
+
+const TOOLS = [
+ {n:'Dagster',k:'Data orchestrator',m:'Assets in Python; part of Prefect since Jul 2026',b:'Software-defined assets, partitions, asset checks, freshness, automation conditions, resources',t:'Asset decorator generates workflows; partition registry in the framework DB; reconciler workflow',e:'L',v:'Adopt'},
+ {n:'Airflow 3.4',k:'Data orchestrator',m:'Python DAGs',b:'Asset-aware scheduling, partitioned assets (3.2), task and asset state store (3.3), Deadline Alerts, human-in-the-loop operators, pools, DAG versioning',t:'Deadlines = timer + alert activity; pools = semaphore workflow; versioning = Worker Versioning',e:'M',v:'Adapt'},
+ {n:'Managed Airflow',k:'Cloud service',m:'Hosted Airflow',b:'One-command deploy, environment promotion, CI checks on deploy',t:'tdf deploy + Worker Versioning ramp',e:'S',v:'Adapt'},
+ {n:'Prefect 3',k:'Data orchestrator',m:'Python flows',b:'wait_for_input with typed forms, automations, global concurrency and rate limits with slot decay, assets for lineage (Prefect Cloud)',t:'Update + pydantic form; semaphore workflow; fairness keys',e:'S/M',v:'Adapt'},
+ {n:'Kestra',k:'Data orchestrator',m:'YAML flows',b:'Namespace tree where config, secrets and policies cascade; triggers on other flows\' outcomes; asset write locks; assets with OpenLineage export (Enterprise)',t:'Namespace tree in framework config; outcome trigger = signal-with-start; lock = workflow-ID mutex',e:'S/M',v:'Adapt'},
+ {n:'Windmill',k:'Developer platform',m:'Scripts to flows',b:'Run forms generated from typed parameters; typed resource types for connections; approval steps with forms',t:'Pydantic params to UI form; approval = Update + inbox',e:'S',v:'Adopt'},
+ {n:'Luigi',k:'Data orchestrator',m:'Target-based tasks',b:'complete(): output already exists, so skip',t:'Pre-check activity before materialize',e:'S',v:'Adopt'},
+ {n:'Argo Workflows',k:'General workflow',m:'Containers on Kubernetes',b:'Exit handlers, mutexes and semaphores, retry strategies, GitOps',t:'on_success, on_failure, finally hooks in the base class',e:'S',v:'Adapt'},
+ {n:'Flyte',k:'Data and ML orchestrator',m:'Typed Python tasks (Flyte 2 in preview)',b:'Typed inputs and outputs checked at registration; opt-in cache with explicit version; immutable registrations',t:'Pydantic IO types; cache key in the framework DB; Worker Versioning',e:'M',v:'Adapt'},
+ {n:'Temporal',k:'Durable execution',m:'Workflows as code',b:'Signals, updates, reset, schedules, priority and fairness, batch operations, Worker Versioning',t:'Base layer',e:'n/a',v:'Adopt'},
+ {n:'Orchestra',k:'Control plane',m:'Orchestrates other tools',b:'External systems (dbt, warehouse, SaaS) as first-class, async-polled tasks with unified alerts and lineage',t:'Async activity completion and polling activities',e:'S',v:'Adopt'},
+ {n:'Step Functions',k:'Cloud service',m:'State machines',b:'Distributed Map with batch size and tolerated failure percent; redrive from failure; callback tokens',t:'Child workflows with caps; Reset; async activity completion',e:'S',v:'Adopt'},
+ {n:'Data Factory / Fabric',k:'Cloud service',m:'Low-code pipelines',b:'Metadata-driven ingestion: one generic pipeline driven by a control table of sources',t:'Control table in the framework DB, one generic dlt job per source row',e:'M',v:'Adopt'},
+ {n:'Lakeflow',k:'Cloud service',m:'Lakehouse jobs, connectors and pipelines',b:'Table-update and file-arrival triggers, run_if conditions, for-each task, repair run',t:'Sensor workflows on a stream or watermark column; stage listing for files; run_if in the base class',e:'M',v:'Adopt'},
+ {n:'Snowflake Tasks',k:'In-warehouse',m:'SQL tasks',b:'Triggered tasks on stream data, finalizer task, serverless sizing',t:'Pure SQL may stay in the warehouse and be observed as assets; skip-if-no-new-data guard',e:'S',v:'Adapt'},
+ {n:'dbt platform',k:'Transformation',m:'dbt jobs',b:'Skip unchanged models, rebuild only on new source data, lag tolerance',t:'dbt Core state:modified+ and source_status:fresher+, deferred state',e:'M',v:'Adapt'},
+ {n:'Control-M',k:'Enterprise scheduler',m:'Job scheduler',b:'SLA management, expected run time, if-actions, site standards, forecast',t:'Deadline timers + alert routing; tdf check for standards',e:'S/M',v:'Adapt'},
+ {n:'AutoSys',k:'Enterprise scheduler',m:'Job scheduler (JIL)',b:'ON_HOLD and ON_ICE, business calendars, runtime alarms, file watcher with deadline, critical path',t:'Schedule pause with note; exclude calendars; timer alarms',e:'S',v:'Adapt'},
+ {n:'Nextflow',k:'Scientific pipelines',m:'Dataflow',b:'Resume by content hash; automatic run report (timeline, trace, resources)',t:'Reset; run report from history + OpenTelemetry',e:'S',v:'Adapt'},
+ {n:'Kafka / Confluent',k:'Streaming',m:'Event streams',b:'Schema Registry compatibility rules; event triggers',t:'Kafka sensor to signal-with-start; contracts borrow compatibility modes',e:'S',v:'Adapt'},
+ {n:'Enterprise data suites',k:'Ingestion suites',m:'Low-code ingestion',b:'Data-drift handling, data products with contracts, metrics and scenarios',t:'Schema-change policy + contracts + checks',e:'M',v:'Adapt'},
+ {n:'Meltano',k:'Ingestion',m:'Singer EL + CLI',b:'Plugin lockfiles, per-environment config, state bookmarks',t:'Already covered by dlt',e:'n/a',v:'Skip'},
+ {n:'dlt',k:'Ingestion library',m:'Python library',b:'Sources, incremental state in the destination, schema contracts, normalisation',t:'Runs inside activities; the standard for new ingestion jobs',e:'S',v:'Adopt'}
+];
+
+const PRIMS = [
+ ['Workflows and activities','Every job. Workflows hold the plan; activities do all I/O.','GA'],
+ ['Schedules','Cron and calendar specs, time zone, jitter, exclusions, overlap policy, pause with note, backfill.','GA'],
+ ['Signal-with-start','Sensors and asset automation: "make sure the coordinator runs and give it this event".','GA'],
+ ['Updates','Approvals and inputs, validated, with a result returned to the caller.','GA'],
+ ['Queries','Live progress text for the UI.','GA'],
+ ['Workflow ID policies','One run per asset partition (<code>asset:partition</code>); join or restart on re-trigger.','GA'],
+ ['Child workflows and timers','Fan-out, backfills, deadlines, freshness alarms.','GA'],
+ ['Reset','Re-run from the failed step.','GA'],
+ ['Activity pause, unpause, reset','Hold one failing step while upstream is fixed.','Preview'],
+ ['Batch operations','Bulk cancel, terminate, signal, reset by filter.','GA for workflows'],
+ ['Search attributes and user metadata','Filter runs by asset, partition, job; readable one-line summaries.','GA; metadata not stated'],
+ ['Priority and fairness keys','Backfills low; fair share per team or source.','GA; fairness needs a flag'],
+ ['Task queue describe and config','Workers page, backlog, rate limits.','Config: not stated'],
+ ['Worker Versioning','Safe deploys; a run stays on the code it started with.','GA'],
+ ['Interceptors and OpenTelemetry','Traces, metrics, and the hook that writes framework state.','GA'],
+ ['Namespaces, retention, archival','Environment switcher, run history retention.','Archival experimental'],
+ ['Test environment and replayer','Time-skipping tests, replay tests in CI.','In the SDK']
+];
+
+const RECIPES = [
+ {n:'Materialize one asset partition',s:[['Schedule or sensor','t','starts workflow'],['Workflow ID asset:partition','t','reject duplicate'],['Activity: dlt load','x','staging then MERGE'],['Activity: checks','b','blocking checks'],['Activity: record','b','DB + OpenLineage']]},
+ {n:'Sensor on file or table',s:[['Sensor workflow','b','polls stage or stream'],['New data?','b','compare watermark'],['Signal-with-start','t','job workflow'],['Timer','t','"not arrived by" alert']]},
+ {n:'Deadline (SLA) alert',s:[['Job starts','t','base workflow'],['Timer: must finish by','t','in the same workflow'],['Fires first?','b','check status'],['Alert activity','b','Slack, PagerDuty, Jira']]},
+ {n:'Approval gate',s:[['Job reaches gate','b','wait_condition'],['Inbox row','b','framework DB'],['Person approves','b','UI form'],['Workflow Update','t','validated, audited'],['Job continues','t','']]},
+ {n:'Backfill',s:[['Pick range','b','missing or failed only'],['Backfill workflow','t','low priority key'],['Child per partition','t','capped parallelism'],['Status rows','b','partition grid updates']]}
+];
+
+const STORE = [
+ ['runs, run_tags','Temporal visibility (List Filter, search attributes)','runs cache table for fast joins with assets; reconciled from Temporal'],
+ ['event_logs (materializations, observations, step events)','materializations, check_results, run_events tables','Written by framework activities, never by workflow code'],
+ ['asset_keys, secondary indexes','assets, asset_deps, partition_status','Registry built on deploy; status per partition'],
+ ['dynamic_partitions','partitions table','Same idea'],
+ ['jobs, instigators, job_ticks (schedules, sensors)','Temporal Schedules + sensor workflows','Tick history = Schedule recent actions; sensor decisions in run_events'],
+ ['bulk_actions (backfills)','Backfill workflow + backfills table','Progress from child workflows'],
+ ['concurrency_limits, concurrency_slots','Semaphore workflow per pool','Optional pools table for limits'],
+ ['asset_check_executions','check_results','Also pushed to OpenMetadata'],
+ ['daemon_heartbeats','Task queue describe (pollers)','From the SDK, not a table']
+];
+
+const TABLES = [
+ ['assets','Key, owner, tier, domain, freshness, PII flag, retention, contract version'],
+ ['asset_deps','Edges of the asset graph (from code and the dbt manifest)'],
+ ['partition_status','Asset, partition key, status, last run, rows, materialized at'],
+ ['materializations','Event log: asset, partition, workflow and run ID, rows, bytes, metadata'],
+ ['check_results','Check, asset, partition, pass or fail, severity, details'],
+ ['runs','Cache of Temporal runs: workflow ID, run ID, job, status, trigger, times'],
+ ['run_events','Step events the UI needs that Temporal history does not show cleanly'],
+ ['sources','Control table for metadata-driven ingestion'],
+ ['schema_changes','Detected drift and the policy action taken'],
+ ['approvals','Open and closed gates, who answered, when'],
+ ['audit_log','Every control-plane action: who, what, why'],
+ ['costs','Credits and bytes per run from QUERY_HISTORY'],
+ ['retention_runs','Dry runs and executions with row counts']
+];
+
+const STANDARDS = [
+ ['Every asset has owner, description, tier, freshness, PII flag, retention, contract','Governance by default'],
+ ['Idempotent write path (staging and swap, or MERGE)','Safe retries, re-runs, backfills'],
+ ['Deterministic workflow IDs per asset partition','No duplicate runs'],
+ ['No I/O, files or secrets at import; secrets resolved on the worker only','Determinism; secrets kept out of history'],
+ ['Only references (URIs, IDs) in payloads; payload size limit','Data never passes through Temporal'],
+ ['Explicit timeouts, retry policy and heartbeats on long activities','No hung or endless runs'],
+ ['Naming rules for jobs, assets, task queues; QUERY_TAG set automatically','Consistency, cost tracing'],
+ ['Unit test and workflow replay test per job','Safe code changes'],
+ ['Breaking workflow changes ship as a new worker version','Running workflows stay correct']
+];
+
+const SKIPS = [
+ ['Streaming execution','Use a stream tool; we only trigger on events'],
+ ['Pod per step and artifact repository','Workers already run on Kubernetes'],
+ ['Own connector catalog','dlt covers ingestion'],
+ ['YAML flow language or drag-and-drop editor','Python is the only DSL; one source of truth in git'],
+ ['What-if forecast simulation','Pays off at thousands of jobs; ETA + calendar cover most of it'],
+ ['Rebuilding the Temporal history viewer','Link to the Temporal UI from every run'],
+ ['ML anomaly detection','p10 to p90 bands get most of the value'],
+ ['Full catalog or column lineage UI','OpenMetadata owns it; deep-link instead']
+];
+
+const PHASES = [
+ ['1. Core','Base classes, schedules, retries, deadlines, idempotent writes, partitions, backfills, checks, dlt and metadata-driven ingestion, dbt, OpenLineage to the catalog, audit log, alerts, tdf check, test harness'],
+ ['2. Automation','Sensors (file, table, event, job outcome), asset automation with skip-if-fresh, pools and locks, approvals inbox, contracts and schema-change policy, cost per run'],
+ ['3. Governance','PII declared vs detected, masking from code, retention with dry run, volume anomalies, run reports, smoke tests']
+];
+
+const SOURCES = [
+ ['Repo research: UI feature comparison (16 Dec 2026)','docs/research/orchestrator-comparison.md'],
+ ['Repo research: Temporal capabilities (16 Dec 2026)','docs/research/temporal-capabilities.md'],
+ ['Repo findings: orchestrator landscape (18 Dec 2026)','docs/findings/orchestrator-landscape.md'],
+ ['Airflow 3.2.0 release (7 Apr 2026)','https://airflow.apache.org/blog/airflow-3.2.0/'],
+ ['Airflow 3.3.0 release (6 Jul 2026)','https://airflow.apache.org/blog/airflow-3.3.0/'],
+ ['Airflow 3.4.0 release (6 Nov 2026)','https://airflow.apache.org/blog/airflow-3.4.0/'],
+ ['Airflow DAG source: max_consecutive_failed_dag_runs','https://airflow.apache.org/docs/apache-airflow/3.0.2/_modules/airflow/models/dag.html'],
+ ['Prefect acquires Dagster (13 Jul 2026)','https://www.prefect.io/prefect-acquires-dagster'],
+ ['Dagster asset health status (Dagster+)','https://dagster.io/docs/guides/observe/asset-health-status'],
+ ['Dagster freshness policies','https://dagster.io/docs/guides/observe/asset-freshness-policies'],
+ ['Dagster column-level lineage','https://dagster.io/docs/guides/build/assets/metadata-and-tags/column-level-lineage'],
+ ['Dagster data contracts','https://dagster.io/docs/guides/test/data-contracts'],
+ ['Dagster storage schema (table names)','https://github.com/dagster-io/dagster/tree/master/python_modules/dagster/dagster/_core/storage'],
+ ['Prefect assets blog (12 Jun 2025)','https://www.prefect.io/blog/introducing-assets-from-task-to-materialize'],
+ ['Kestra assets blog (20 Jan 2026)','https://kestra.io/blogs/hello-assets'],
+ ['Kestra SLAs','https://kestra.io/docs/workflow-components/sla'],
+ ['Kestra task cache','https://kestra.io/docs/workflow-components/task-cache'],
+ ['Kestra PublicHoliday condition','https://kestra.io/plugins/core/condition/io.kestra.plugin.core.condition.PublicHoliday'],
+ ['Argo Workflows synchronization','https://argo-workflows.readthedocs.io/en/latest/synchronization/'],
+ ['Lakeflow Jobs backfills','https://learn.microsoft.com/en-in/Azure/databricks/jobs/backfill-jobs'],
+ ['Prefect assets','https://www.prefect.io/docs/v3/concepts/assets'],
+ ['Kestra assets (Enterprise)','https://kestra.io/docs/enterprise/governance/assets'],
+ ['Kestra 2.0 release','https://kestra.io/blogs/release-2-0'],
+ ['Windmill approval steps','https://www.windmill.dev/docs/flows/flow_approval'],
+ ['Flyte 2.0','https://www.union.ai/flyte/2-0-announcement'],
+ ['Lakeflow Jobs triggers','https://docs.databricks.com/aws/en/jobs/triggers.md'],
+ ['Snowflake triggered tasks','https://docs.snowflake.com/en/user-guide/tasks-triggered'],
+ ['dbt State','https://docs.getdbt.com/docs/deploy/state-aware-about'],
+ ['Temporal Python SDK','https://pypi.org/project/temporalio/'],
+ ['Temporal API protos','https://github.com/temporalio/api']
+];
+
+/* ============================================================ */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LNAME={T:'Temporal primitive',B:'Framework builds it',X:'External system does it'};
+const PNAME=p=>p?('Phase '+p):'Skipped';
+const cell=(ch)=>ch==='?'?'<span class="c N" title="Not assessed" style="color:#94a3b8;font-weight:500">?</span>':ch==='+'?'<span class="c plus" title="Paid or enterprise edition only">$</span>':`<span class="c ${ch}">${ch==='N'?'·':ch}</span>`;
+const score=ch=>ch==='Y'?1:ch==='+'?0.75:ch==='P'?0.5:0;
+const DESC={Y:'built in',P:'partial, or needs configuration or extra code','+':'paid or enterprise edition only',N:'not built in','?':'not assessed'};
+
+const PAGES=[
+ {id:'overview',name:'Overview'},
+ {id:'matrix',name:'Feature matrix',n:ROWS.length},
+ {id:'tools',name:'Tools',n:TOOLS.length},
+ {id:'temporal',name:'Bringing it to Temporal'},
+ {id:'state',name:'State DB and UI'},
+ {id:'plan',name:'Standards and plan'},
+ {id:'sources',name:'Sources'}
+];
+function renderNav(cur){
+  $('#nav').innerHTML=PAGES.map(p=>`<a href="#${p.id}" class="${p.id===cur?'on':''}">${p.name}${p.n?`<span class="n">${p.n}</span>`:''}</a>`).join('');
+  $('#mnav').innerHTML=PAGES.map(p=>`<option value="${p.id}" ${p.id===cur?'selected':''}>${p.name}</option>`).join('');
+}
+$('#mnav').onchange=e=>location.hash=e.target.value;
+
+/* ---------- overview ---------- */
+function overview(){
+  const ci=COLS.length-1, ti=COLS.length-2;
+  const tpN=ROWS.filter(r=>r.v[ti]==='N').length;
+  const byL={T:0,B:0,X:0};ROWS.filter(r=>r.ph).forEach(r=>byL[r.L]++);
+  const cov=COLS.slice(0,-1).map((c,i)=>{const rs=ROWS.filter(r=>r.v[i]!=='?');return {n:c.name,s:rs.reduce((a,r)=>a+score(r.v[i]),0)/rs.length};});
+  const bars=cov.map(c=>`<div class="hbar"><div class="lbl">${c.n}</div><div class="trk"><i style="width:${(c.s*100).toFixed(0)}%;background:${c.n==='Our framework'?'var(--acc)':c.n==='Temporal alone'?'var(--t)':'#94a3b8'}"></i></div><div class="val">${(c.s*100).toFixed(0)}%</div></div>`).join('');
+  return `
+  <div class="head"><h1>Orchestrators compared, and how we bring their best features to Temporal</h1>
+  <p class="muted">A study of ${TOOLS.length} orchestration tools and tool families across ${ROWS.length} features, focused on data and ingestion pipelines. Jobs stay plain Temporal workflows. A thin framework, using only the Temporal Python SDK, adds the data model, and keeps its own state in a database the UI can read.</p></div>
+  <div class="grid g4">
+    <div class="card stat"><b>${TOOLS.length}</b><span>tools and tool families studied</span></div>
+    <div class="card stat"><b>${ROWS.length}</b><span>features compared across ${COLS.length-1} tools</span></div>
+    <div class="card stat"><b>${tpN}</b><span>features Temporal alone does not have</span></div>
+    <div class="card stat"><b>${ROWS.filter(r=>r.ph).length}</b><span>features the framework plans to cover (${byL.T} Temporal, ${byL.B} built, ${byL.X} external)</span></div>
+  </div>
+  <div class="sec card"><h2>The idea in one picture</h2>
+    ${archDiagram()}
+    <p class="small muted" style="margin-top:10px">Temporal owns execution and run history. The framework owns the data model and writes its state to its own database. Specialised tools own what they do best. Definitions flow one way, from git outwards.</p>
+  </div>
+  <div class="grid g2 sec">
+    <div class="card"><h2>Feature coverage</h2><p class="small muted">Share of the ${ROWS.length} features each tool has built in. Partial counts half, paid-edition-only three quarters; features not assessed are left out.</p>${bars}</div>
+    <div class="card"><h2>What this means</h2>
+      <ul class="tight">
+        <li><b>Temporal alone</b> is strong on execution control (reset, priority, versioning, bulk actions) and weak on data: no assets, partitions, checks, lineage or freshness.</li>
+        <li><b>Dagster</b> leads on the data model. <b>Airflow 3</b> caught up on partitions (3.2) and state (3.3). <b>Prefect</b> (Cloud) and <b>Kestra</b> (Enterprise) added assets in 2025 and 2026.</li>
+        <li><b>Prefect acquired Dagster</b> in July 2026; both say Dagster OSS and Dagster+ continue.</li>
+        <li><b>Enterprise schedulers</b> (Control-M, AutoSys) lead on SLAs, calendars and operations, not on data.</li>
+        <li>Most gaps are closed by a <b>small set of framework parts</b>: asset registry, partition status, checks, sensors, deadlines, and a state DB.</li>
+        <li>Nothing needs Temporal internals: every feature uses the <b>Temporal SDK</b>, the framework DB, or an external tool.</li>
+      </ul>
+      <p style="margin-top:10px"><a href="#matrix">Open the feature matrix →</a></p>
+    </div>
+  </div>`;
+}
+function archDiagram(){
+  return `<div class="arch">
+   <div class="lane"><h3>Define (git)</h3>
+     <div class="box b"><b>Python jobs and assets</b>@asset, @job, @check, partitions, schedules, typed config</div>
+     <div class="box x"><b>dbt project</b>models and tests, read from manifest</div>
+     <div class="box b"><b>Sources table</b>metadata-driven ingestion</div>
+   </div>
+   <div class="lane"><h3>Run</h3>
+     <div class="box t"><b>Temporal server</b>schedules, durable execution, retries, history, versioning</div>
+     <div class="box b"><b>Workers (framework base classes)</b>plain Temporal workflows; activities do dlt loads, dbt, checks and write framework state</div>
+     <div class="box b"><b>Control plane (FastAPI) + UI + CLI</b>talks to Temporal through the SDK only; reads and writes the framework DB</div>
+   </div>
+   <div class="lane"><h3>Store and see</h3>
+     <div class="box d"><b>Framework DB (Postgres)</b>assets, partitions, materializations, checks, approvals, audit, cost</div>
+     <div class="box x"><b>Warehouse</b>data, masking and tag policies, query cost</div>
+     <div class="box x"><b>Catalog (OpenMetadata)</b>lineage view, glossary, PII tags, via OpenLineage</div>
+   </div>
+  </div>`;
+}
+
+/* ---------- matrix ---------- */
+let mState={cat:'all',q:'',gap:false};
+function matrix(){
+  return `<div class="head"><h1>Feature matrix</h1><p class="muted">Data and ingestion features across ${COLS.length-1} tools, and how the framework covers each on Temporal. Click a row for detail.</p></div>
+  <div class="bar"><div class="chips" id="mcats">${[{id:'all',name:'All'}].concat(CATS).map(c=>`<span class="chip ${mState.cat===c.id?'on':''}" data-c="${c.id}">${c.name}</span>`).join('')}
+    <span class="chip ${mState.gap?'on':''}" id="mgap" title="Rows where Temporal alone has nothing built in">Temporal gaps only</span></div>
+    <input class="search" id="mq" placeholder="Search features" value="${esc(mState.q)}"></div>
+  <div class="legend" style="margin-bottom:10px"><span>${cell('Y')} built in</span><span>${cell('P')} partial, or needs configuration or code</span><span>${cell('N')} not built in</span><span>${cell('+')} paid or enterprise only</span><span>${cell('?')} not assessed</span><span><span class="dia">◆</span> from the sourced 16 Dec research</span></div>
+  <div class="mwrap"><table class="mx"><thead><tr><th class="f">Feature</th>${COLS.map(c=>`<th class="${c.id==='us'?'us':''}"><span class="v">${c.name}</span></th>`).join('')}</tr></thead><tbody id="mbody"></tbody></table></div>
+  <p class="small muted" style="margin-top:10px">Rows marked ◆ were checked in primary sources on 16 Dec 2026 for Airflow, AutoSys, Control-M, Prefect, Dagster, Argo and Temporal. On 18 Dec the cells that changed recently (Airflow 3.2 to 3.4, Dagster, Prefect, Kestra, Lakeflow) were re-checked in official docs. Other cells are our assessment from product documentation as of Dec 2026; "partial" is a judgment where a feature needs configuration or extra code. "Our framework" is the plan, not shipped software.</p>`;
+}
+function fillMatrix(){
+  const q=mState.q.toLowerCase();const ti=COLS.length-2;
+  let html='';
+  CATS.forEach(cat=>{
+    if(mState.cat!=='all'&&mState.cat!==cat.id)return;
+    const rs=ROWS.map((r,i)=>[r,i]).filter(([r])=>r.c===cat.id&&(!q||(r.f+' '+r.d+' '+r.how).toLowerCase().includes(q))&&(!mState.gap||r.v[ti]==='N'));
+    if(!rs.length)return;
+    html+=`<tr class="cat"><td class="f" colspan="${COLS.length+1}">${cat.name}</td></tr>`;
+    rs.forEach(([r,i])=>{
+      html+=`<tr class="row" data-i="${i}"><td class="f">${r.ver?'<span class="dia">◆</span> ':''}${esc(r.f)}</td>${COLS.map((c,j)=>`<td class="${c.id==='us'?'us':''}" data-t="${esc(c.name)}">${cell(r.v[j])}</td>`).join('')}</tr>`;
+    });
+  });
+  $('#mbody').innerHTML=html||`<tr><td class="f" colspan="${COLS.length+1}" style="padding:20px">No features match.</td></tr>`;
+}
+function bindMatrix(){
+  fillMatrix();
+  $('#mcats').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;
+    if(c.id==='mgap'){mState.gap=!mState.gap;c.classList.toggle('on');}
+    else{mState.cat=c.dataset.c;document.querySelectorAll('#mcats .chip[data-c]').forEach(x=>x.classList.toggle('on',x===c));}
+    fillMatrix();};
+  $('#mq').oninput=e=>{mState.q=e.target.value;fillMatrix();};
+  $('#mbody').onclick=e=>{const tr=e.target.closest('tr.row');if(tr)openRow(+tr.dataset.i);};
+  $('#mbody').onmousemove=e=>{const td=e.target.closest('td[data-t]');const t=$('#tip');
+    if(!td||matchMedia('(max-width:760px)').matches){t.style.display='none';return;}
+    const r=ROWS[+td.parentNode.dataset.i];const j=[...td.parentNode.children].indexOf(td)-1;const ch=r.v[j];
+    t.innerHTML=`<b>${esc(COLS[j].name)}</b>: ${DESC[ch]}`;
+    t.style.display='block';t.style.left=Math.min(e.clientX+12,innerWidth-270)+'px';t.style.top=(e.clientY+14)+'px';};
+  $('#mbody').onmouseleave=()=>$('#tip').style.display='none';
+}
+function openRow(i){
+  const r=ROWS[i];
+  const best=COLS.slice(0,-1).filter((c,j)=>r.v[j]==='Y'||r.v[j]==='+').map(c=>c.name);
+  openDrawer(`<h2 style="margin:0">${esc(r.f)}</h2><div class="chips" style="margin-top:6px"><span class="bd ${r.L}">${LNAME[r.L]}</span><span class="bd ph">${PNAME(r.ph)}</span>${r.ver?'<span class="bd ver">Sourced research</span>':'<span class="bd gen">General knowledge</span>'}</div>`,
+   `<p>${r.d}</p>
+    <h3>How we bring it to Temporal</h3><p>${r.how}</p>
+    ${r.note?`<h3>Note</h3><p>${r.note}</p>`:''}
+    <h3>Built in today</h3><p>${best.length?best.join(', '):'No tool in the matrix has this built in.'}</p>
+    <h3>All tools</h3><div class="kv">${COLS.map((c,j)=>`<div>${cell(r.v[j])}${esc(c.name)}</div>`).join('')}</div>`);
+}
+
+/* ---------- tools ---------- */
+let tState='all';
+function tools(){
+  return `<div class="head"><h1>Tools</h1><p class="muted">The best idea from each tool, how it maps to Temporal, and our verdict. Click a card for detail.</p></div>
+  <div class="bar"><div class="chips" id="tchips">${['all','Adopt','Adapt','Skip'].map(v=>`<span class="chip ${tState===v?'on':''}" data-v="${v}">${v==='all'?'All':v}</span>`).join('')}</div>
+  <div class="legend"><span>Effort: S = days, M = 1 to 3 weeks, L = more</span></div></div>
+  <div class="grid g3" id="tgrid"></div>`;
+}
+function fillTools(){
+  $('#tgrid').innerHTML=TOOLS.map((t,i)=>[t,i]).filter(([t])=>tState==='all'||t.v===tState).map(([t,i])=>`
+   <div class="card click" data-i="${i}"><div style="display:flex;gap:8px;align-items:center"><h3 style="margin:0">${esc(t.n)}</h3><span class="bd ${t.v.toLowerCase()}" style="margin-left:auto">${t.v}</span></div>
+   <div class="small muted" style="margin:2px 0 8px">${esc(t.k)} · ${esc(t.m)}</div>
+   <p class="small" style="margin:0">${esc(t.b)}</p></div>`).join('');
+}
+function bindTools(){
+  fillTools();
+  $('#tchips').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;tState=c.dataset.v;document.querySelectorAll('#tchips .chip').forEach(x=>x.classList.toggle('on',x===c));fillTools();};
+  $('#tgrid').onclick=e=>{const c=e.target.closest('.card');if(!c)return;const t=TOOLS[+c.dataset.i];
+    const col=COLS.find(x=>t.n.startsWith(x.name.split(' ')[0]));let cov='';
+    if(col){const j=COLS.indexOf(col);const yes=ROWS.filter(r=>r.v[j]==='Y'||r.v[j]==='+').length;cov=`<h3>In the matrix</h3><p>${yes} of ${ROWS.length} features built in. <a href="#matrix">Open matrix</a></p>`;}
+    openDrawer(`<h2 style="margin:0">${esc(t.n)}</h2><div class="chips" style="margin-top:6px"><span class="bd ${t.v.toLowerCase()}">${t.v}</span><span class="bd gen">Effort ${t.e}</span></div>`,
+     `<h3>Kind</h3><p>${esc(t.k)} · ${esc(t.m)}</p><h3>Best idea to borrow</h3><p>${esc(t.b)}</p><h3>On Temporal</h3><p>${esc(t.t)}</p>${cov}`);};
+}
+
+/* ---------- temporal ---------- */
+function temporal(){
+  return `<div class="head"><h1>Bringing it to Temporal</h1><p class="muted">Jobs are plain Temporal workflows. The framework only uses the Temporal Python SDK: no raw HTTP or gRPC, no reads of Temporal's own database.</p></div>
+  <div class="card"><h2>Three ways a feature lands</h2>
+   <div class="grid g3">
+    <div><span class="bd T">Temporal primitive</span><p class="small" style="margin-top:6px">Temporal has it. The framework sets good defaults and shows it in the UI. ${ROWS.filter(r=>r.L==='T'&&r.ph).length} features.</p></div>
+    <div><span class="bd B">Framework builds it</span><p class="small" style="margin-top:6px">Built on SDK primitives plus the framework DB. ${ROWS.filter(r=>r.L==='B'&&r.ph).length} features.</p></div>
+    <div><span class="bd X">External system</span><p class="small" style="margin-top:6px">dlt, dbt, the warehouse or the catalog does it; we wire it in. ${ROWS.filter(r=>r.L==='X'&&r.ph).length} features.</p></div>
+   </div></div>
+  <div class="sec card"><h2>Patterns</h2><p class="small muted">How common orchestrator features are built from SDK primitives. <span class="bd T">blue</span> Temporal, <span class="bd B">purple</span> framework, <span class="bd X">green</span> external.</p>
+   ${RECIPES.map(r=>`<h3 style="margin-top:14px">${r.n}</h3><div class="flow">${r.s.map((s,i)=>`${i?'<div class="arr">→</div>':''}<div class="node ${s[1]}"><b>${s[0]}</b><span class="muted">${s[2]}</span></div>`).join('')}</div>`).join('')}
+  </div>
+  <div class="sec card"><h2>Temporal capabilities the framework uses</h2>
+   <div class="tw"><table class="tbl"><thead><tr><th>Capability</th><th>What the framework does with it</th><th>Status</th></tr></thead><tbody>
+   ${PRIMS.map(p=>`<tr><td><b>${p[0]}</b></td><td>${p[1]}</td><td><span class="bd ${p[2].startsWith('GA')||p[2]==='In the SDK'?'adopt':'adapt'}">${p[2]}</span></td></tr>`).join('')}
+   </tbody></table></div>
+   <p class="small muted" style="margin-top:10px">Reset, batch operations, pause and task queue config are not on the high-level <code>WorkflowHandle</code>; they use the SDK's raw service calls (<code>client.workflow_service</code>), which are still the SDK. Some need a dynamic config flag on a self-hosted server; the UI greys out actions the server does not support. Checked against Server 1.32.3 and Python SDK 1.38.0.</p>
+  </div>`;
+}
+
+/* ---------- state ---------- */
+function state(){
+  return `<div class="head"><h1>State DB and UI</h1><p class="muted">Like the Dagster UI on its Postgres database: jobs stay fully Temporal, and the framework writes what the data UI needs into its own database.</p></div>
+  <div class="card"><h2>Who owns what</h2>
+   <div class="flow">
+    <div class="node t"><b>Temporal</b><span class="muted">source of truth for runs: status, history, retries, schedules</span></div><div class="arr">+</div>
+    <div class="node b"><b>Framework DB</b><span class="muted">source of truth for data: assets, partitions, checks, approvals, audit, cost</span></div><div class="arr">→</div>
+    <div class="node b"><b>Control plane</b><span class="muted">joins both through the SDK and SQL</span></div><div class="arr">→</div>
+    <div class="node b"><b>Web UI and CLI</b><span class="muted">one view of jobs, assets, runs</span></div>
+   </div></div>
+  <div class="grid g2 sec">
+   <div class="card"><h2>How state is written</h2>
+    <ul class="tight">
+     <li><b>Never from workflow code.</b> Workflows must stay deterministic, so state is written by activities.</li>
+     <li>The load activity writes its <b>materialization</b> row in the same activity that loads the data, so rows and data agree.</li>
+     <li>The base workflow calls a short <b>record</b> local activity at run start, step end and run end.</li>
+     <li>Runs also carry <b>search attributes</b> (job, asset, partition), so Temporal can filter them on its own.</li>
+     <li>A <b>reconciler</b> in the control plane lists recent runs through the SDK and fixes the runs cache for anything that ended without writing (terminated, timed out).</li>
+    </ul></div>
+   <div class="card"><h2>Framework tables</h2>
+    <div class="tw"><table class="tbl"><tbody>${TABLES.map(t=>`<tr><td><code>${t[0]}</code></td><td class="small">${t[1]}</td></tr>`).join('')}</tbody></table></div>
+    <p class="small muted" style="margin-top:8px">Postgres recommended (JSONB, advisory locks; the open decision is Postgres vs MySQL). Access through SQLAlchemy so either works.</p></div>
+  </div>
+  <div class="sec card"><h2>Dagster storage mapped to ours</h2>
+   <div class="tw"><table class="tbl"><thead><tr><th>Dagster storage</th><th>Here</th><th>Note</th></tr></thead><tbody>
+   ${STORE.map(s=>`<tr><td>${s[0]}</td><td><b>${s[1]}</b></td><td class="muted">${s[2]}</td></tr>`).join('')}
+   </tbody></table></div></div>`;
+}
+
+/* ---------- plan ---------- */
+function plan(){
+  return `<div class="head"><h1>Standards and plan</h1><p class="muted">What every job must follow, what we skip, and the build order.</p></div>
+  <div class="card"><h2>Standards the framework enforces</h2><p class="small muted">A job fails <code>tdf check</code> or registration if it breaks one.</p>
+   <div class="tw"><table class="tbl"><thead><tr><th>Standard</th><th>Why</th></tr></thead><tbody>${STANDARDS.map(s=>`<tr><td>${s[0]}</td><td class="muted">${s[1]}</td></tr>`).join('')}</tbody></table></div></div>
+  <div class="grid g2 sec">
+   <div class="card"><h2>Build order</h2>${PHASES.map(p=>`<div class="box b"><b>${p[0]}</b>${p[1]}</div>`).join('')}</div>
+   <div class="card"><h2>Skipped on purpose</h2><div class="tw"><table class="tbl"><tbody>${SKIPS.map(s=>`<tr><td><b>${s[0]}</b></td><td class="muted small">${s[1]}</td></tr>`).join('')}</tbody></table></div></div>
+  </div>
+  <div class="sec card"><h2>Light and not locked in</h2><ul class="tight">
+   <li>Only hard dependency: Temporal. Warehouse, catalog, database, secrets and alerts sit behind small adapters.</li>
+   <li>Open standards at every edge: OpenLineage, OpenTelemetry, ODCS, dbt, dlt, SQL, cron.</li>
+   <li>Python is the only DSL. Conditions are Python predicates.</li>
+   <li>Target: a new job in about 20 lines, with every standard on by default.</li></ul></div>`;
+}
+function sources(){
+  return `<div class="head"><h1>Sources</h1><p class="muted">Repo files hold the full research with per-claim sources. Links below were used for this site's additions.</p></div>
+  <div class="card"><div class="tw"><table class="tbl"><tbody>${SOURCES.map(s=>`<tr><td>${s[0]}</td><td class="small">${s[1].startsWith('http')?`<a href="${s[1]}" target="_blank" rel="noopener">${s[1].replace(/^https?:\/\//,'')}</a>`:`<code>${s[1]}</code>`}</td></tr>`).join('')}</tbody></table></div></div>`;
+}
+
+/* ---------- drawer + router ---------- */
+function openDrawer(h,b){$('#dtitle').innerHTML=h;$('#dbody').innerHTML=b;$('#drawer').classList.add('on');$('#scrim').classList.add('on');$('#drawer').setAttribute('aria-hidden','false');}
+function closeDrawer(){$('#drawer').classList.remove('on');$('#scrim').classList.remove('on');$('#drawer').setAttribute('aria-hidden','true');}
+$('#dclose').onclick=closeDrawer;$('#scrim').onclick=closeDrawer;document.onkeydown=e=>{if(e.key==='Escape')closeDrawer();};
+const VIEWS={overview,matrix,tools,temporal,state,plan,sources};
+function route(){
+  const id=(location.hash||'#overview').slice(1);const v=VIEWS[id]?id:'overview';
+  closeDrawer();renderNav(v);$('#main').innerHTML=VIEWS[v]();window.scrollTo(0,0);
+  if(v==='matrix')bindMatrix();if(v==='tools')bindTools();
+}
+addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>

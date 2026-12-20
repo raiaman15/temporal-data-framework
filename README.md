@@ -42,6 +42,7 @@ flowchart LR
 ## Repository layout
 
 - `docs/migration-plan.md`: the Dagster to Temporal migration plan (first user of the framework)
+- `docs/findings/orchestrator-landscape.md`: what to borrow from 20 orchestrators, the framework feature plan and the standards it enforces
 - `design/canvas/`: current UI design from Claude design (14 desktop screens; one simple layout on every screen, own design-system colours, details in side panels, own logo); the earlier Dagster-style design is in `design/archive/`
 - `design/mockup/`: first UI sketch from Claude design (3 screens), kept for reference
 - `ui/`: the coded UI, built from `design/canvas/` (plain JavaScript, no third-party UI code, sample data for now)
@@ -54,3 +55,7 @@ flowchart LR
 ## Status
 
 Planning, design and a coded UI on sample data. See `docs/status.md`. No framework code yet.
+
+## Orchestrator comparison site
+
+`site/index.html` compares 23 orchestration tools and tool families, with 51 data and ingestion features in a matrix of 11 tools, and shows how each lands on Temporal. Open the file in any browser, or the live copy: [Orchestrator comparison](https://claude.ai/artifact/MteG7pxWQkb8wSTkGA1wDB). Notes: [docs/findings/orchestrator-site.md](docs/findings/orchestrator-site.md).
