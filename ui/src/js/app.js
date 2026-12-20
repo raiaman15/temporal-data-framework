@@ -4,9 +4,9 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const lamp = (k, t, q) => `<span class="lamp ${q ? 'q' : ''}" data-k="${k}">${esc(t)}</span>`;
   const NAV = [
-    ['Monitor', [['overview', 'Overview', 'overview'], ['runs', 'Runs', 'runs'], ['alerts', 'Alerts', 'alerts', 3]]],
-    ['Data', [['jobs', 'Jobs', 'jobs', D.jobs.length], ['assets', 'Assets', 'assets'], ['quality', 'Quality', 'quality'], ['governance', 'Governance', 'governance']]],
-    ['Operate', [['workers', 'Workers', 'workers'], ['utilities', 'Utilities', 'utilities']]],
+    ['Monitor', [['overview', 'Overview', 'overview'], ['runs', 'Runs', 'runs'], ['approvals', 'Approvals', 'check', 4], ['alerts', 'Alerts', 'alerts', 3]]],
+    ['Data', [['jobs', 'Jobs', 'jobs', D.jobs.length], ['automation', 'Automation', 'clock'], ['sources', 'Sources', 'assets'], ['assets', 'Assets', 'assets'], ['lineage', 'Lineage', 'assets'], ['quality', 'Quality', 'quality'], ['governance', 'Governance', 'governance']]],
+    ['Operate', [['workers', 'Workers', 'workers'], ['dlq', 'Dead-letter queue', 'alerts'], ['utilities', 'Utilities', 'utilities']]],
     ['Admin', [['activity', 'Activity', 'activity'], ['setup', 'Settings', 'settings']]],
   ];
   const narrow = matchMedia('(max-width: 900px)').matches;
@@ -110,11 +110,19 @@
     <div class="head"><div><h1 style="font-size:22px;word-break:break-all">${a.name}</h1><div style="margin-top:8px">${lamp(a.k, a.status)}</div><p class="lede">${a.sub}</p>
       <p class="runin"><span>Rows <b>${a.rows}</b></span><span>Last built <b>${a.built}</b></span><span>Owner <b>${a.owner}</b></span><span><b>${esc(a.freshness)}</b></span></p></div>
       <div class="acts"><button class="btn pri">Materialize</button></div></div>
-    <nav class="index"><a href="#asset" data-sc="lin">Lineage</a><a href="#asset" data-sc="par">Partitions<span class="n">90</span></a><a href="#asset" data-sc="chk">Checks<span class="n">3</span></a><a href="#asset" data-sc="col">Columns<span class="n">24</span></a></nav>
+    <nav class="index"><a href="#asset" data-sc="lin">Lineage</a><a href="#asset" data-sc="par">Partitions<span class="n">90</span></a><a href="#asset" data-sc="mat">Materializations<span class="n">30</span></a><a href="#asset" data-sc="chk">Checks<span class="n">3</span></a><a href="#asset" data-sc="col">Columns<span class="n">24</span></a></nav>
     <section class="blk" id="lin"><h2>Lineage <small>table level, 2 hops up</small></h2>${map()}</section>
     <section class="blk" id="par"><h2>Daily partitions <small>18 Sep to 16 Dec · 37 built, 4 running, 2 failed, 47 missing</small></h2>
       <div class="cal">${days.map((k, i) => `<i data-k="${k}" title="${k}"></i>`).join('')}</div>
-      <div class="legend">${[['ok', 'Built'], ['run', 'Running'], ['fail', 'Failed']].map(([k, l]) => lamp(k, l, true)).join('')}<span class="lamp q" style="--c:var(--faint)"><span style="width:10px;height:10px;border:1px solid var(--faint);border-radius:3px;display:inline-block"></span>Missing</span></div></section>
+      <div class="legend">${[['ok', 'Built'], ['run', 'Running'], ['fail', 'Failed']].map(([k, l]) => lamp(k, l, true)).join('')}<span class="lamp q" style="--c:var(--faint)"><span style="width:10px;height:10px;border:1px solid var(--faint);border-radius:3px;display:inline-block"></span>Missing</span><span class="acts" style="margin-left:auto"><button class="btn sm">Retry failed partitions</button><button class="btn sm">Materialize missing…</button></span></div>
+      <h3 class="sub">By region <small>last 30 days, a second partition dimension</small></h3>
+      <div class="cal multi">${['AMER', 'EMEA', 'APAC'].map((rg, r) => `<span class="meta">${rg}</span>` + Array.from({ length: 30 }, (_, i) => `<i data-k="${(i * 7 + r * 11) % 29 === 0 ? 'fail' : i > 27 ? 'run' : (i * 5 + r * 3) % 23 === 0 ? 'idle' : 'ok'}" title="${rg}, day ${i + 1}"></i>`).join('')).join('')}</div></section>
+    <section class="blk" id="mat"><h2>Materializations <small>each build of this asset, newest first</small></h2>
+      ${(() => { const rows = [['11:09', '3fd0a8c1', 'ok', 1841220, 3, '3m 12s', 'all checks passed'], ['10:09', 'a41c77d2', 'ok', 1838977, 2243, '3m 04s', 'all checks passed'], ['09:09', '9be07310', 'ok', 1836734, 2301, '3m 20s', 'all checks passed'], ['08:09', '1c5aa3e8', 'warn', 1834433, 2198, '3m 41s', 'volume 12% under the usual'], ['07:09', 'e02d9b14', 'ok', 1832235, 2250, '3m 09s', 'all checks passed'], ['06:09', '77a0c3f5', 'fail', 1829985, 0, '0m 52s', 'arr_non_negative failed']];
+        const pts = [1.62, 1.64, 1.66, 1.67, 1.7, 1.71, 1.73, 1.75, 1.77, 1.78, 1.79, 1.8, 1.8, 1.81, 1.82, 1.83, 1.83, 1.84].map((v, i, a) => `${i * 14},${42 - (v - 1.6) * 170}`).join(' ');
+        return `<div class="spark"><svg viewBox="0 0 238 48" width="238" height="48" role="img" aria-label="Row count over the last 18 builds, rising from 1.62M to 1.84M"><polyline points="${pts}" fill="none" stroke="var(--lamp-run)" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="meta">Rows, last 18 builds: 1.62M to 1.84M</span></div>`
+          + `<div class="row hd" style="grid-template-columns:132px 70px 92px 110px 90px minmax(0,1fr)"><span>Built</span><span>Run</span><span class="r">Rows</span><span class="r">Added</span><span class="r">Took</span><span>Checks</span></div>`
+          + rows.map(([t, id, k, n, add, took, chk]) => `<div class="row" style="grid-template-columns:132px 70px 92px 110px 90px minmax(0,1fr)">${lamp(k, 'Today ' + t)}<a class="mn" href="#run">${id.slice(0, 6)}</a><span class="r">${(n / 1e6).toFixed(2)}M</span><span class="r">${add ? '+' + add.toLocaleString('en-US') : '—'}</span><span class="r">${took}</span><span class="meta">${chk}</span></div>`).join(''); })()}</section>
     <section class="blk" id="chk"><h2>Checks <small>2 blocking, 1 freshness</small></h2>${a.checks.map((c) => `<div class="row" style="grid-template-columns:132px minmax(0,1fr) minmax(0,1.6fr)">${lamp(c.k, c.status)}<span class="nm">${c.name}</span><span class="meta">${esc(c.meta)}</span></div>`).join('')}</section>
     <section class="blk" id="col"><h2>Columns <small>5 of 24 shown</small></h2>${a.columns.map(([n, t, gv]) => `<div class="row" style="grid-template-columns:minmax(0,1fr) 180px 200px"><span class="nm">${n}</span><span class="meta">${t}</span><span class="meta">${gv}</span></div>`).join('')}</section>`;
     return shell(`<a href="#assets">Assets</a> / ${a.name.split('.')[0]}`, inner);
@@ -123,7 +131,7 @@
   const V = { overview, run, asset };
   const BIND = {};
   const parse = () => { const [r, q] = (location.hash || '#overview').slice(1).split('?'); const st = new URLSearchParams(q || '').get('state') || ''; return [r || 'overview', STATES.includes(st) ? st : '']; };
-  const TITLES = { overview: 'Overview', runs: 'Runs', run: 'Run', alerts: 'Alerts', jobs: 'Jobs', assets: 'Assets', asset: 'Asset', quality: 'Quality', governance: 'Governance', workers: 'Workers', utilities: 'Utilities', cred: 'Credential rotation', activity: 'Activity', setup: 'Settings' };
+  const TITLES = { overview: 'Overview', runs: 'Runs', run: 'Run', alerts: 'Alerts', jobs: 'Jobs', assets: 'Assets', asset: 'Asset', quality: 'Quality', governance: 'Governance', workers: 'Workers', automation: 'Automation', sources: 'Sources', approvals: 'Approvals', lineage: 'Lineage', dlq: 'Dead-letter queue', utilities: 'Utilities', cred: 'Credential rotation', activity: 'Activity', setup: 'Settings' };
   const skeleton = (n = 8) => Array.from({ length: n }, (_, i) => `<div class="skel" aria-hidden="true"><i style="width:${70 + (i * 37) % 40}px"></i><i style="width:${160 + (i * 53) % 120}px"></i><i style="flex:1;max-width:${200 + (i * 29) % 160}px"></i></div>`).join('');
   const stateBlock = (kind, what) => kind === 'loading'
     ? `<div role="status" aria-live="polite" aria-label="Loading">${skeleton(8)}</div>`

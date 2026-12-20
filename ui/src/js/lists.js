@@ -15,8 +15,9 @@
     return { id: j.name, k: j.k, q: [j.name, j.kind, j.trigger, j.writes, j.queue].join(' '), f: { kind: j.kind, tier: 'Tier ' + j.tier },
       c: [lamp(j.k, j.status), nm(j.name), window.BX.stripHtml(window.BX.strip(base)), mt(j.trigger), j.last, mt(j.next), j.credits],
       d: { title: j.name, sub: j.kind + ' · ' + j.trigger, k: j.k, status: j.status, say: paused && O.jobs[j.name] ? 'Paused by you. Runs in flight finish, no new runs start.' : j.note,
-        html: `<div><div class="lab">Last 24 runs</div>${window.BX.stripHtml(window.BX.strip(base))}</div>`, facts: [['Writes', j.writes], ['Task queue', j.queue], ['Owner', 'data-platform · tier ' + j.tier], ['Retries', '3, backoff 30 s to 5 min'], ['Credits, 7 days', String(j.credits)]],
-        acts: B(I('play', 13) + ' Run now…', 'btn pri') + (paused ? B(I('play', 13) + ' Resume') : B(I('pause', 13) + ' Pause')) + A('runs', 'Runs') } };
+        html: `<div><div class="lab">Last 24 runs</div>${window.BX.stripHtml(window.BX.strip(base))}</div>`, facts: [['Writes', j.writes], ['Task queue', j.queue], ['Owner', 'data-platform · tier ' + j.tier], ['Retries', '3, backoff 30 s to 5 min'], ['Credits, 7 days', String(j.credits)],
+          ['Must start within', '10 minutes'], ['Maximum run time', j.tier === 1 ? '30 minutes' : '2 hours'], ['Must finish by', j.tier === 1 ? '06:00 UTC' : '—'], ['If still running', 'Skip the tick'], ['Pause after', '3 failed runs'], ['Priority', j.tier === 1 ? 'High' : 'Normal']],
+        acts: B(I('play', 13) + ' Run with config…', 'btn pri') + (paused ? B(I('play', 13) + ' Resume') : B(I('pause', 13) + ' Pause')) + B('Edit limits…') + A('runs', 'Runs') } };
   });
   const jobCols = [['Status', '110px'], ['Job', 'minmax(0,1.6fr)'], ['Last 24 runs', '160px'], ['Trigger', 'minmax(0,1fr)', '', '', 'd'], ['Last', '56px', 'r'], ['Next', '110px', 'r', 'meta', 'p'], ['Credits', '60px', 'r', '', 'p']];
   const jobFilters = [{ k: 'kind', l: 'Kind', o: all(['Ingestion', 'dbt', 'Operations']) }, { k: 'tier', l: 'Tier', o: all(['Tier 1', 'Tier 2', 'Tier 3']) }];
