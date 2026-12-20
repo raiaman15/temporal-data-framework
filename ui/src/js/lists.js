@@ -45,7 +45,7 @@
       acts: A('run', 'Open run', 'btn pri') + (k === 'fail' ? B('Re-run from failed step') : k === 'run' ? B('Cancel run') : '') + '<a class="ext" href="#" onclick="return false">Temporal ' + window.BX.I('external', 13) + '</a>' } }));
   const BF = [['bf-1042', 'SEMANTIC.CUSTOMER.CUSTOMER_360', 'run', 'Running', 37, 90, 'Today, 08:40', '4', 'Aman'], ['bf-1041', 'SEMANTIC.REVENUE.ARR_DAILY', 'ok', 'Completed', 30, 30, 'Yesterday, 17:05', '8', 'Aman'],
     ['bf-1040', 'CLEAN.GAINSIGHT_PX.EVENTS', 'idle', 'Canceled', 7, 60, '14 Dec, 10:12', '2', 'Data platform team'], ['bf-1039', 'CLEAN.SALESFORCE.ACCOUNT', 'ok', 'Completed', 14, 14, '12 Dec, 09:30', '4', 'Aman']];
-  list('runs', { title: 'Runs', lede: 'Every run is a Temporal workflow. Filter, open one, or act on many at once with a batch operation.', acts: B('New backfill', 'btn pri'),
+  list('runs', { title: 'Runs', lede: 'Every run is a Temporal workflow. Filter, open one, or act on many at once with a batch operation.', acts: A('timeline', 'Timeline') + B('New backfill', 'btn pri'),
     runin: ['<b>3,412</b> runs in 24 h', '<b>7</b> failed, latest at 10:18', '<b>18</b> running now, 4 from backfill bf-1042'], tabs: [['runs', 'Runs'], ['bf', 'Backfills', 1]],
     views: {
       runs: { title: 'Runs', note: 'newest problems first', select: true, bulk: ['Re-run from failed step', 'Cancel', 'Terminate'], search: 'Search by job, asset or run ID',

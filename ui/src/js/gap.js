@@ -1,7 +1,7 @@
 /* Screens that close the Dagster gaps (docs/plan/dagster-parity.md): Automation, Sources, Approvals, Dead-letter queue, Lineage.
    Sample data only. Uses the same ledger engine as every other list screen. */
 (() => {
-  const { lamp, list, esc, I, shell, head, colour, S, BIND, V, strip, stripHtml } = window.BX;
+  const { lamp, list, esc, I, shell, head, colour, S, BIND, V, strip, stripHtml, D } = window.BX;
   const nm = (t) => `<span class="nm">${esc(t)}</span>`, mt = (t) => `<span class="meta">${esc(t)}</span>`, mn = (t) => `<span class="mn">${esc(t)}</span>`;
   const B = (t, cls = 'btn') => `<button class="${cls}">${t}</button>`;
   const A = (h, t, cls = 'btn') => `<a class="${cls}" href="#${h}">${t}</a>`;
@@ -165,4 +165,56 @@
     $('[data-lclear]').forEach((b) => b.onclick = () => { LS.sel = ''; window.BX.render(); });
     $('#lgq').forEach((i) => i.oninput = () => { LS.q = i.value; const p = i.selectionStart; window.BX.render(); const n = document.getElementById('lgq'); if (n) { n.focus(); n.setSelectionRange(p, p); } });
   };
+
+  /* ---------------- Phase 3 and 4: Runs timeline, Run archive, Cost, Integrations, Forecast ---------------- */
+  const hash = (t) => { let h = 2166136261; for (const c of t) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; return h; };
+  // Runs timeline: one lane per job, window 08:45 to 11:45, 'now' is 11:29. Minutes are counted from 08:45.
+  const W0 = 180, NOW = 164, hm = (m) => { const t = 8 * 60 + 45 + Math.round(m); return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'); };
+  const cadence = (t) => { if (t === 'Hourly') return 60; let m = /^Every (\d+) min/.exec(t); if (m) return +m[1]; m = /^Every (\d+) hours?/.exec(t); return m ? +m[1] * 60 : 0; };
+  function laneRuns(j) {
+    const h = hash(j.name), step = cadence(j.trigger) || (j.trigger.startsWith('Sensor') || j.trigger.startsWith('After') ? 60 : 0), out = [];
+    if (!step) return j.name === 'ingest_toggl' || j.name === 'apply_retention' ? [] : [[(h % 40) + 20, (h % 40) + 24, 'ok']];
+    for (let t = (h % step); t < NOW; t += step) { const d = Math.min(step - 2, 2 + (hash(j.name + t) % 6)); out.push([t, t + d, 'ok']); }
+    const last = out[out.length - 1];
+    if (last && (j.k === 'fail' || j.k === 'warn')) last[2] = j.k === 'fail' ? 'fail' : 'warn';
+    if (j.k === 'run') out.push([NOW - 18, NOW, 'run']);
+    return out;
+  }
+  V.timeline = () => {
+    const jobs = D.jobs.filter((j) => laneRuns(j).length).slice(0, 24);
+    const lanes = jobs.map((j) => `<div class="lane" data-j="${esc(j.name)}"><span class="nm">${lamp(j.k, '', true)}${esc(j.name)}<small>${esc(j.trigger)}</small></span><div class="track">${laneRuns(j).map(([a, b, k]) => `<span class="att" data-k="${k}" data-r title="${esc(j.name)} ${hm(a)} to ${hm(b)}" style="left:${(a / W0 * 100).toFixed(2)}%;width:${Math.max((b - a) / W0 * 100, .7).toFixed(2)}%"></span>`).join('')}</div><span class="out">${laneRuns(j).length} ${laneRuns(j).length === 1 ? 'run' : 'runs'}</span></div>`).join('');
+    const inner = head('Runs timeline', 'Every job on one clock, the last three hours. Overlaps show where runs compete for slots; gaps show idle time.', A('runs', 'Back to Runs'),
+      `<p class="runin"><span><b>${jobs.length}</b> of 132 jobs shown, problems first</span><span><b>3</b> failed or skipped</span><span>busiest <b>10:00 to 10:30</b>, 14 runs at once</span></p>`) +
+      `<section class="blk"><h2>Last 3 hours <small>08:45 to 11:45 UTC · click a bar to open the run</small></h2><div class="disp"><div class="dhead"><span></span><div class="t"><span>08:45</span><span>09:45</span><span>10:45</span><span>11:45</span></div><span></span></div>${lanes}
+      <div class="now" style="left:calc(232px + 8px + 12px + (100% - 232px - 150px - 16px - 24px) * ${(NOW / W0).toFixed(3)})"><b>11:29</b></div></div></section>`;
+    return shell('<a href="#runs">Runs</a> / Timeline', inner);
+  };
+  BIND.timeline = ($) => { $('[data-r]').forEach((b) => b.onclick = () => { location.hash = 'run'; }); };
+
+  // Run archive: a tab on Runs. Runs older than 30 days leave Temporal's visibility store and are searched here.
+  const ARCH = [['9a3e51c0', 'ingest_salesforce', 'ok', 'Succeeded', '12 Nov 11:00', '4m 51s'], ['5be12d77', 'ingest_cxsmapi', 'fail', 'Failed', '9 Nov 10:18', '2m 02s'], ['c20a9f14', 'dbt_semantic', 'ok', 'Succeeded', '2 Nov 11:09', '3m 08s'], ['77de0a31', 'apply_retention', 'ok', 'Succeeded', '1 Nov 06:00', '41m 12s'], ['1f84bb92', 'ingest_clari', 'fail', 'Failed', '28 Oct 18:00', '0m 39s'], ['e3c1760a', 'ingest_intercom', 'ok', 'Succeeded', '21 Oct 11:00', '5m 40s']];
+  BX_add('runs', 'arch', ['arch', 'Run archive', ARCH.length], { title: 'Run archive', note: 'runs older than 30 days, kept 365 days, read-only', search: 'Search by job or run ID',
+    filters: [{ k: 'status', l: 'Status', o: all(['Succeeded', 'Failed']) }],
+    cols: [['Status', '124px'], ['Job', 'minmax(0,1fr)'], ['Started', '150px'], ['Duration', '90px', 'r', '', 'p'], ['Run', '90px', 'r', '', 'dp']],
+    rows: ARCH.map(([id, job, k, s, at, took]) => ({ id, k, q: job + ' ' + id, f: { status: s }, c: [lamp(k, s), nm(job), mt(at), took, mn(id)],
+      d: { title: 'Run ' + id, sub: job + ' · archived', k, status: s, say: 'Kept as a Parquet file on S3 with its full event history. It cannot be re-run, only read.', facts: [['Started', at], ['Duration', took], ['Kept until', 'Oct 2027']], acts: B('Open event history', 'btn pri') + B('Download…') } })) });
+
+  // Cost: a tab on Governance. Credits per job from Snowflake query tags.
+  const COST = D.jobs.slice().sort((a, b) => b.credits - a.credits).filter((j) => j.credits).map((j, i) => [j.name, j.credits, [+12, -3, +40, +5, -8, +2, +1, 0, -2][i % 9], j.tier === 1 ? 50 : 20]);
+  BX_add('governance', 'cost', ['cost', 'Cost', ''], { title: 'Cost per job', note: 'Snowflake credits, last 7 days, from query tags', search: 'Search jobs',
+    filters: [{ k: 'b', l: 'Budget', o: all(['Over budget', 'Within budget']) }],
+    cols: [['Status', '130px'], ['Job', 'minmax(0,1.2fr)'], ['Credits, 7 days', '120px', 'r'], ['vs last week', '110px', 'r', '', 'p'], ['Budget, 7 days', '120px', 'r', '', 'dp']],
+    rows: COST.map(([n, c, d, budget]) => { const over = c > budget, k = over ? 'warn' : 'ok'; return { id: n, k, q: n, f: { b: over ? 'Over budget' : 'Within budget' }, c: [lamp(k, over ? 'Over budget' : 'Within budget'), nm(n), c, (d > 0 ? '+' : '') + d + '%', budget],
+      d: { title: n, sub: 'Cost, last 7 days', k, status: over ? 'Over budget' : 'Within budget', say: over ? c + ' credits against a budget of ' + budget + '. The alert goes to the job owner.' : '', facts: [['Credits, 7 days', String(c)], ['Change', (d > 0 ? '+' : '') + d + '% vs last week'], ['Budget', budget + ' credits a week'], ['Warehouse', 'LOAD_M'], ['Most expensive run', 'Tue 03:00, ' + Math.max(1, Math.round(c / 9)) + ' credits']], acts: B('Edit budget…', 'btn pri') + A('jobs', 'Job') } }; }) });
+
+  // Integrations: a tab on Settings.
+  const INT = [['OpenLineage', 'Events to OpenMetadata, namespace data-prod, table and column level', 'ok', 'Emitting', [['Transport', 'HTTP to openmetadata:8585'], ['Namespace', 'data-prod'], ['Last event', '11:30'], ['Column lineage', 'On']]],
+    ['OpenTelemetry', 'Traces, metrics and logs to the collector, 10% of traces sampled', 'ok', 'Connected', [['Collector', 'otel-collector:4317'], ['Sampling', '10% of runs, all failures'], ['Trace link', 'tempo/trace/{trace_id}']]],
+    ['dbt', 'Project data-models, target prod, manifest read at 11:30', 'ok', 'Synced', [['Project', 'data-models'], ['Target', 'prod'], ['Per-source models', '29 of 29 mapped'], ['Semantic models', '14']]],
+    ['OpenMetadata', 'Tags, owners and lineage synced every 10 minutes', 'warn', 'Token due', [['Sync', 'Every 10 minutes'], ['Bot token', 'Rotation due 14 Dec']]],
+    ['Alert routing', 'Per-job Slack, PagerDuty and Jira switches, routes kept in AWS Secrets Manager', 'ok', 'In use', [['Default', 'Slack #data-alerts'], ['Tier 1', 'Slack and PagerDuty'], ['Jira', 'One issue per failed job']]]];
+  BX_add('setup', 'int', ['int', 'Integrations', INT.length], { title: 'Integrations', note: 'what the framework talks to besides Temporal and Snowflake', cols: [['Status', '120px'], ['Integration', '180px'], ['Detail', 'minmax(0,1fr)', '', '', 'dp']],
+    rows: INT.map(([n, dtl, k, s, facts]) => ({ id: n, k, q: n + ' ' + dtl, f: {}, c: [lamp(k, s), nm(n), mt(dtl)], d: { title: n, sub: 'Integration', k, status: s, facts: facts.concat([['Secrets', 'From 1Password, resolved on the worker']]), acts: B('Edit', 'btn pri') + B('Test connection') } })) });
+
+  function BX_add(name, key, tab, view) { const cfg = window.BX.lists[name]; cfg.views[key] = view; cfg.tabs = (cfg.tabs || []).concat([tab]); }
 })();

@@ -50,6 +50,10 @@ Sensors add cursor and last-evaluated time. Calendars list business-day sets and
 - Each new screen is added to the smoke test (`ui/test/smoke.mjs` clicks every route).
 
 ## Status (20 Dec)
-Prototyped in `ui/` on sample data, screenshots in `design/screenshots/parity/`:
-Automation (Schedules, Sensors, Calendars), Sources, Approvals, Dead-letter queue, Lineage (global, click to follow, column list), Asset > Partitions (second dimension, retry failed) and Materializations, Run with config, Runtime limits (Jobs drawer, Edit limits).
-Not yet: Runs timeline, Forecast, Critical path, Cache, Cost, Run archive, Integrations page, multi-asset column lineage.
+All four phases are prototyped in `ui/` on sample data (screenshots in `design/screenshots/parity/`):
+- Phase 1: Automation (Schedules, Sensors, Calendars), Run with config, Runtime limits.
+- Phase 2: Lineage (global, follow up and down, column list), asset Partitions (second dimension, retry failed) and Materializations, Sources with watermarks.
+- Phase 3: Approvals, Dead-letter queue, Runs timeline.
+- Phase 4: Forecast, Critical path and Step cache (Run page), Cost (Governance tab), Run archive (Runs tab), Integrations (Settings tab).
+
+Next: wire to the FastAPI control plane; typed Run with config fields come from each job's config model; real Forecast needs run history in the state DB.

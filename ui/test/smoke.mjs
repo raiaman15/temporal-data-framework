@@ -25,7 +25,7 @@ const check = (where) => {
 const expect = (cond, msg) => { if (!cond) fail(msg); };
 const text = () => document.getElementById('app').textContent;
 
-const routes = BX.NAV.flatMap(([, it]) => it.map((i) => i[0])).concat(['run', 'asset', 'cred']);
+const routes = BX.NAV.flatMap(([, it]) => it.map((i) => i[0])).concat(['run', 'asset', 'cred', 'timeline']);
 for (const r of routes) {
   for (const st of ['', '?state=loading', '?state=error', '?state=empty']) {
     await go('#' + r + st);

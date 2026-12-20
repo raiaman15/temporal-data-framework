@@ -11,7 +11,7 @@
   ];
   const narrow = matchMedia('(max-width: 900px)').matches;
   const STATES = ['loading', 'error', 'empty'];
-  const PARENT = { run: 'runs', asset: 'assets', cred: 'utilities' };
+  const PARENT = { run: 'runs', timeline: 'runs', asset: 'assets', cred: 'utilities' };
   const S = { route: 'overview', sel: { overview: null, jobs: narrow ? null : 'ingest_cxsmapi', run: narrow ? null : 'copy_into_snowflake', asset: null }, filter: 'all', q: '', state: '', subject: '', navOpen: false, searching: false };
 
   // Last 24 outcomes per job, deterministic, ending in the job's current state.
@@ -77,6 +77,10 @@
     <section class="blk"><h2>Dispatch diagram <small>each lane is a step · ${r.started} → now · ${r.duration}</small></h2>
       <div class="disp"><div class="dhead"><span></span><div class="t"><span>11:00</span><span>11:10</span><span>11:20</span><span>11:30</span></div><span></span></div>${lanes}
         <div class="now" style="left:calc(232px + 8px + 12px + (100% - 232px - 150px - 16px - 24px) * .9667)"><b>11:29</b></div></div></section>
+    <section class="blk"><h2>Forecast <small>from the last 30 runs of this job</small></h2>
+      <div class="row" style="grid-template-columns:150px minmax(0,1fr)">${lamp('warn', 'Predicted finish')}<span>11:41, usually 11:38 (give or take 6 minutes). Try 3 adds about 3 minutes.</span></div>
+      <div class="row" style="grid-template-columns:150px minmax(0,1fr)"><span class="meta">Critical path</span><span>4 of 5 steps, 22 of 27 minutes. Slowest: <span class="mn">copy_into_snowflake</span></span></div>
+      <div class="row" style="grid-template-columns:150px minmax(0,1fr)"><span class="meta">Step cache</span><span>0 of 5 steps reused. A step is reused when its inputs, source cursor and code version match a finished run.</span></div></section>
     <section class="blk"><h2>Event history <small>6 of 6, straight from Temporal</small><span class="r"><a class="ext" href="#" onclick="return false">All events ${I('external', 13)}</a></span></h2><div class="events">${events.map(([t, e, m]) => `<div class="t">${t}</div><div class="e">${e}</div><div>${esc(m)}</div>`).join('')}</div></section>`;
     let dr = '';
     if (sel) {
@@ -131,7 +135,7 @@
   const V = { overview, run, asset };
   const BIND = {};
   const parse = () => { const [r, q] = (location.hash || '#overview').slice(1).split('?'); const st = new URLSearchParams(q || '').get('state') || ''; return [r || 'overview', STATES.includes(st) ? st : '']; };
-  const TITLES = { overview: 'Overview', runs: 'Runs', run: 'Run', alerts: 'Alerts', jobs: 'Jobs', assets: 'Assets', asset: 'Asset', quality: 'Quality', governance: 'Governance', workers: 'Workers', automation: 'Automation', sources: 'Sources', approvals: 'Approvals', lineage: 'Lineage', dlq: 'Dead-letter queue', utilities: 'Utilities', cred: 'Credential rotation', activity: 'Activity', setup: 'Settings' };
+  const TITLES = { overview: 'Overview', runs: 'Runs', run: 'Run', alerts: 'Alerts', jobs: 'Jobs', assets: 'Assets', asset: 'Asset', quality: 'Quality', governance: 'Governance', workers: 'Workers', automation: 'Automation', sources: 'Sources', approvals: 'Approvals', timeline: 'Runs timeline', lineage: 'Lineage', dlq: 'Dead-letter queue', utilities: 'Utilities', cred: 'Credential rotation', activity: 'Activity', setup: 'Settings' };
   const skeleton = (n = 8) => Array.from({ length: n }, (_, i) => `<div class="skel" aria-hidden="true"><i style="width:${70 + (i * 37) % 40}px"></i><i style="width:${160 + (i * 53) % 120}px"></i><i style="flex:1;max-width:${200 + (i * 29) % 160}px"></i></div>`).join('');
   const stateBlock = (kind, what) => kind === 'loading'
     ? `<div role="status" aria-live="polite" aria-label="Loading">${skeleton(8)}</div>`
