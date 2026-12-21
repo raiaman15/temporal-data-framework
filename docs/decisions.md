@@ -1,5 +1,11 @@
 # Decisions
 
+## 21 Dec 2026: deployment answers (Aman)
+- State store: one SQL database per team, MySQL 8 now, Postgres possible later. Framework stays database-agnostic via SQLAlchemy 2.x + Alembic; prefixed tables on MySQL, own schema on Postgres. Details: `docs/architecture/deployment.md` section 5a.
+- Temporal is assumed to exist; the framework ships no Temporal server deploy.
+- One control plane per team, in the same Kubernetes namespace as the workers.
+- Internal jobs run in a separate local FastAPI app, `utility`, on `localhost:8080`. The UI in this repo is the reference until its screens move there.
+
 ## 21 Dec 2026: deployment docs are vendor-neutral
 Aman: the repo is meant to be open source for any company on a similar architecture, so docs carry no company, team or repo names. Deployment reference: `docs/architecture/deployment.md`.
 

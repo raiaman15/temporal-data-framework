@@ -1,6 +1,6 @@
 # Deployment architecture
 
-Generic reference for running this framework (and plain Temporal workloads) in a company or on your own. No vendor or team specifics. Status: draft v1, open questions at the end.
+Generic reference for running this framework (and plain Temporal workloads) in a company or on your own. No vendor or team specifics. Status: draft v2. Decisions of 21 Dec applied; open questions at the end.
 
 ## 1. What runs where
 
@@ -18,7 +18,7 @@ flowchart LR
   end
   subgraph A[Application layer: per team or project]
     W["Workers<br/>run your code"]
-    CP["Control plane<br/>FastAPI + web UI"]
+    CP["Control plane<br/>FastAPI + web UI, one per team"]
     SCH["Schedule reconciler<br/>job after deploy"]
   end
   subgraph D[Data layer: yours]
@@ -51,9 +51,10 @@ flowchart LR
 | Archive (optional) | Long-term workflow history after retention expires. | Platform |
 | Temporal Web UI | Workflow-level view. No data concepts (assets, partitions). | Platform |
 | Workers | Long-running processes. Poll a task queue, run workflows and activities. | App |
-| Control plane | FastAPI service, web UI, CLI. Data-aware layer over Temporal. | App |
+| Control plane | FastAPI service, web UI, CLI. Data-aware layer over Temporal. One per team. | App |
+| Local utility | Separate FastAPI app on the engineer's machine (`localhost:8080`). Runs internal jobs. | Engineer |
 | Schedule reconciler | Syncs registry definitions to Temporal Schedules. Idempotent. | App |
-| State store | Framework tables: partition status, run history, audit log. | App |
+| State store | Framework tables in one SQL database, MySQL 8 or Postgres (section 5a). | App |
 | Secrets, identity, observability | Secret manager, OIDC provider, OpenTelemetry/Prometheus. | Platform or App |
 
 Rule: the server only stores state and hands out tasks. Everything that touches data or secrets runs in the app layer.
@@ -75,14 +76,14 @@ Temporal is a durable execution engine. It does not know what an asset or partit
 
 ## 3. Topologies
 
-How many Temporal servers? Pick by isolation and ops cost. Isolation inside a server is by **Temporal namespace**.
+**The framework assumes Temporal already exists.** It ships no charts or compose files for the Temporal server. Any of the topologies below works; the framework only needs an address, a namespace and credentials. Isolation inside a server is by **Temporal namespace**.
 
 | Topology | Description | When |
 |---|---|---|
 | A. Shared cluster, namespace per team and env | One cluster per environment (or per region). Each team gets its own namespace. Authorizer blocks cross-namespace access. | Default for companies with a platform team |
 | B. Dedicated cluster per app | Your own server and DB. | No platform team, strict isolation, or very high volume |
 | C. Managed service | Hosted Temporal. You run only workers and control plane. | Least ops, accepts external dependency |
-| D. Local dev | `temporal server start-dev` + local control plane. | Development, demos, internal jobs |
+| D. Local dev | `temporal server start-dev` (Temporal CLI) + local control plane. | Development and demos |
 
 ```mermaid
 flowchart TB
@@ -153,9 +154,44 @@ Framework side (target packages, names provisional):
 | core | assets, jobs, partitions, base classes, checks |
 | worker | worker bootstrap, interceptors (lineage, audit, metrics), pools |
 | control-plane | FastAPI service, state-store access, Temporal SDK client |
-| ui | web UI |
+| ui | web UI of the control plane |
+| utility | local FastAPI app (`localhost:8080`) for internal jobs; its screens start as the reference UI in this repo |
 | cli | command line |
 | integrations | dlt, dbt, Snowflake, OpenMetadata, alerting, each a plug-in |
+
+## 5a. State store: one database, MySQL or Postgres
+
+One SQL database per team. The framework creates its own objects in it:
+- **MySQL 8**: tables with a fixed prefix (e.g. `tdf_`), in the database you point it at. In MySQL a schema and a database are the same thing.
+- **Postgres**: a schema (e.g. `tdf`) holding the same tables.
+
+```mermaid
+flowchart LR
+  CODE["Framework code<br/>repositories / queries"] --> SA["SQLAlchemy 2.x<br/>Core + typed models"]
+  SA --> MY[(MySQL 8<br/>prefixed tables)]
+  SA --> PG[(Postgres<br/>own schema)]
+  AL["Alembic migrations<br/>one set, run per dialect"] --> MY
+  AL --> PG
+```
+
+How it stays database-agnostic:
+- **SQLAlchemy 2.x** (Core plus typed ORM models) for all access. One URL setting picks the database: `mysql+pymysql://...` or `postgresql+psycopg://...`.
+- **Alembic** for migrations. One migration history serves both.
+- **One small adapter module** for the few spots where dialects differ. Nothing else may use raw SQL.
+- **CI runs the state-store tests on both MySQL and Postgres.**
+
+Is being agnostic a problem? Mostly no, if a few rules hold:
+
+| Difference | Rule |
+|---|---|
+| Upsert syntax differs (`ON DUPLICATE KEY` vs `ON CONFLICT`) | One `upsert()` helper in the adapter, both dialects covered |
+| JSON: MySQL `JSON`, Postgres `JSONB` | Use the generic JSON type; no JSON-path queries in hot paths |
+| MySQL `DATETIME` has no time zone | Store UTC everywhere; convert in the API |
+| MySQL DDL is not transactional | Keep each migration small and re-runnable |
+| MySQL index key length limit | Keep indexed text columns short (e.g. `VARCHAR(255)`) |
+| Postgres-only features (partial indexes, arrays, `LISTEN/NOTIFY`) | Not used |
+
+Not stored here: Temporal's own database. The framework never reads it (SDK only).
 
 ## 6. Kubernetes runtime
 
@@ -184,14 +220,15 @@ flowchart LR
 | worker-small / medium / large | Deployments (optional autoscaling on queue depth, e.g. KEDA) | Poll task queues, run ingestion and dbt | scopes `worker` + `write` |
 | heavy-job pods | Kubernetes Jobs started by an activity | Isolation, large memory, only for the heaviest sources | none (started by a worker) |
 | schedule reconciler | Job after each deploy | Keep Temporal Schedules in sync with the registry | `write` |
-| control plane | Deployment + internal-only Service | UI + API. No inbound ingress; reach by port-forward or VPN | own identity, `read` + `write` |
+| control plane | Deployment + internal-only Service, same namespace as workers | UI + API. No inbound ingress; reach by port-forward or VPN | own identity, `read` + `write` |
 | Secrets | External Secrets operator | Temporal mTLS material, warehouse and source credentials, OAuth client | n/a |
 | Network rules | NetworkPolicies | Workers: outbound to Temporal, warehouse, sources. Control plane: no inbound except via the access path | n/a |
 | Service accounts + identities | per-component | Separate tokens for workers and control plane | n/a |
 
 Notes:
 - Worker pools differ only by size and task queue. One image.
-- Control plane can share the Kubernetes namespace with workers: one chart, one secret set, one deploy unit. Recommended default.
+- Control plane shares the Kubernetes namespace with workers: one chart, one secret set, one deploy unit.
+- The local utility is not deployed. It runs on the engineer's machine (section 9).
 - Task queue names include env and pool: `<app>-<env>-<pool>`.
 
 ## 7. One-time setup outside the repo
@@ -200,7 +237,8 @@ Notes:
 |---|---|
 | Register the Temporal namespace. Set retention. Add UI admins. | Platform (Temporal ops) |
 | Register custom search attributes (e.g. `asset`, `partition_key`, `backfill_id`, `triggered_by`) | Namespace admin call |
-| Create warehouse roles and the framework schema (unless managed by the repo) | Warehouse admin |
+| Create the state-store database and a user for it (framework migrations create tables / schema) | Database admin |
+| Create warehouse roles for workers | Warehouse admin |
 | Create an OIDC client for control plane login. Grant access groups. | Identity admin |
 | Create secret values in the secret manager | Secret owner |
 | Optional: enable archival on the namespace (URI is fixed at creation) | Platform |
@@ -221,11 +259,11 @@ Not yours: Temporal server, its database and archive, Temporal Web UI.
 | Mode | Temporal | Control plane | Workers | Secrets |
 |---|---|---|---|---|
 | Local dev | `start-dev` | local process | local process | env or local file |
-| Internal jobs | any | UI on engineer machine | local Python file on the engineer's machine | local secret manager (e.g. 1Password CLI) |
+| Local utility (internal jobs) | not needed for local-only jobs | separate FastAPI app, `localhost:8080` | local Python file on the engineer's machine | local secret manager (e.g. 1Password CLI) |
 | Single team | shared or managed | one deployment | pools per size | external secrets |
-| Multi team | shared cluster, namespace per team | one per team (default) | per team | per team |
+| Multi team | shared cluster, namespace per team | one per team | per team | per team |
 
-Open: one multi-tenant control plane for many namespaces vs one per team (question 3).
+One control plane per team (decided 21 Dec). No multi-tenant control plane.
 
 ## 10. Failure and scaling notes
 
@@ -235,8 +273,5 @@ Open: one multi-tenant control plane for many namespaces vs one per team (questi
 - Deploys: pin workflow code with versioning (Worker Versioning or patching) so in-flight runs survive releases.
 
 ## Open questions
-1. Persistence: Postgres or MySQL as default? (Postgres recommended.)
-2. Ship Helm charts and a docker-compose for Temporal itself, or assume Temporal already exists?
-3. Control plane per team or multi-tenant?
-4. Which identity provider(s) to support first (OIDC generic)?
-5. Which warehouse is the reference state store (Postgres, Snowflake, other)?
+1. Login to the control plane and local utility: which mode(s) to support first (see thread discussion; generic OIDC proposed).
+2. Does the local utility ever talk to Temporal, or only run local jobs?
