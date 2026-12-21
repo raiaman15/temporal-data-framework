@@ -1,6 +1,6 @@
 # Deployment architecture
 
-Generic reference for running this framework (and plain Temporal workloads) in a company or on your own. No vendor or team specifics. Status: draft v2. Decisions of 21 Dec applied; open questions at the end.
+Generic reference for running this framework (and plain Temporal workloads) in a company or on your own. No vendor or team specifics. Status: draft v3. Decisions of 21 Dec applied; open questions at the end.
 
 ## 1. What runs where
 
@@ -161,7 +161,7 @@ Framework side (target packages, names provisional):
 
 ## 5a. State store: one database, MySQL or Postgres
 
-One SQL database per team. The framework creates its own objects in it:
+One SQL database per team. **Default: MySQL 8.** Postgres is fully supported, and a team can switch between the two at any time. The framework creates its own objects in it:
 - **MySQL 8**: tables with a fixed prefix (e.g. `tdf_`), in the database you point it at. In MySQL a schema and a database are the same thing.
 - **Postgres**: a schema (e.g. `tdf`) holding the same tables.
 
@@ -190,6 +190,18 @@ Is being agnostic a problem? Mostly no, if a few rules hold:
 | MySQL DDL is not transactional | Keep each migration small and re-runnable |
 | MySQL index key length limit | Keep indexed text columns short (e.g. `VARCHAR(255)`) |
 | Postgres-only features (partial indexes, arrays, `LISTEN/NOTIFY`) | Not used |
+
+Switching database at any time:
+
+```mermaid
+flowchart LR
+  A["1. Create empty target DB<br/>(MySQL or Postgres)"] --> B["2. tdf db migrate<br/>creates tables / schema"]
+  B --> C["3. tdf db copy --from OLD --to NEW<br/>table by table, verifies row counts"]
+  C --> D["4. Change TDF_DATABASE_URL<br/>restart control plane + workers"]
+```
+
+- Works because both databases have the same migrations and the rules above keep data portable (UTC times, generic types, no dialect-only features).
+- `tdf db migrate` and `tdf db copy` are framework CLI commands (planned). Copy runs while writers are stopped, so no rows are lost.
 
 Not stored here: Temporal's own database. The framework never reads it (SDK only).
 
@@ -249,10 +261,55 @@ Not yours: Temporal server, its database and archive, Temporal Web UI.
 
 - **Server auth.** mTLS between workers/control plane and Temporal. Without an authorizer configured Temporal allows everything, so require one outside local dev.
 - **Claims.** Permissions are per namespace: `read`, `write`, `worker`, `admin`. Give workers `worker`+`write`; give the control plane `read`+`write`; no component needs `admin`.
-- **Human access.** The control plane authenticates people via OIDC, enforces an allowlist, offers a fixed action list (no arbitrary RPC) and writes every action to the audit log.
+- **Human access.** The control plane logs people in with generic OIDC (section 8a), enforces an allowlist, offers a fixed action list (no arbitrary RPC) and writes every action to the audit log.
 - **Secrets.** Resolved on the worker at run time. Never at import time. Never in workflow inputs, results or history.
 - **Payloads.** Data never travels through Temporal. Activities hand back URIs. Large payloads go to object storage. Encrypted payloads need a codec server shared by the UI and control plane.
 - **Retention.** Default namespace retention is short (72h on many installs). Control plane keeps its own run history in the state store so history survives.
+
+## 8a. Login with generic OIDC, in plain words
+
+Two separate logins exist. Do not mix them:
+
+| Who proves identity | To whom | How | Decided by |
+|---|---|---|---|
+| Services (workers, control plane, reconciler) | Temporal server | mTLS certificate or token | Temporal operator |
+| People | Control plane UI and API | **OIDC** | This framework |
+
+**What OIDC is.** OpenID Connect: one standard way for an app to ask a company login service "who is this person?". Google Workspace, Microsoft Entra ID, Okta, Auth0, Keycloak and GitLab all speak it. The framework writes the login code once, against the standard, and works with any of them. Switching provider is a config change, not a code change.
+
+```mermaid
+sequenceDiagram
+  actor U as Engineer
+  participant CP as Control plane
+  participant IdP as Company login (any OIDC provider)
+  U->>CP: open UI
+  CP->>U: redirect to company login
+  U->>IdP: sign in (password, MFA, SSO)
+  IdP->>U: redirect back with one-time code
+  U->>CP: code
+  CP->>IdP: swap code for ID token
+  IdP->>CP: signed token: email, name, groups
+  CP->>CP: check signature, check allowlist or group
+  CP->>U: session cookie, UI loads
+  Note over CP: every action audit-logged with the email
+```
+
+Configuration (one block, any provider):
+
+| Setting | Example |
+|---|---|
+| `issuer` | URL of the login service; the framework reads the rest from its discovery document |
+| `client_id`, `client_secret` | Created once by the identity admin; secret comes from the secret manager |
+| `redirect_url` | `https://<control-plane>/auth/callback` (or the port-forward address) |
+| `allowed_emails` / `allowed_groups` | Who may sign in |
+| `role_map` | Group to role: `viewer` (read), `operator` (run, backfill, retry), `admin` (settings) |
+
+Why OIDC over the other options:
+- **No login:** simplest, but the audit log cannot say who did what.
+- **Trusted proxy header:** fine only when a gateway already logs people in; supported as an optional mode later.
+- **OIDC:** standard, works everywhere, names every action. Chosen.
+
+Local utility: listens on `127.0.0.1:8080` only, so it uses the engineer's own machine as the boundary. No login (proposed).
 
 ## 9. Deployment modes of the framework itself
 
@@ -273,5 +330,5 @@ One control plane per team (decided 21 Dec). No multi-tenant control plane.
 - Deploys: pin workflow code with versioning (Worker Versioning or patching) so in-flight runs survive releases.
 
 ## Open questions
-1. Login to the control plane and local utility: which mode(s) to support first (see thread discussion; generic OIDC proposed).
+1. Local utility: no login (localhost only) as proposed?
 2. Does the local utility ever talk to Temporal, or only run local jobs?
