@@ -1,5 +1,8 @@
 # Decisions
 
+## 21 Dec 2026: deployment docs are vendor-neutral
+Aman: the repo is meant to be open source for any company on a similar architecture, so docs carry no company, team or repo names. Deployment reference: `docs/architecture/deployment.md`.
+
 ## 20 Dec 2026: Dispatch Board is the UI; the code is the source of truth
 Aman chose Design B (interface-design skill, "Dispatch Board") over the Claude design canvas and asked for it in `ui/`. `ui/src` is now hand-written plain JavaScript, no template runtime and no canvas import (`design/canvas` moved to `design/archive/canvas`). Dark mode, paging, top search, phone layout, dialogs and the loading, empty and error states were added on top of the prototype. Sample data is generated (`js/gen.js`) so paging and search have realistic volume; it goes away when the control plane is wired in.
 
