@@ -1,5 +1,16 @@
 # Decisions
 
+## 21 Dec 2026: deployment answers (Aman)
+- State store: one SQL database per team. Default MySQL 8; switchable to Postgres and back at any time (`tdf db migrate` + `tdf db copy`). Framework stays database-agnostic via SQLAlchemy 2.x + Alembic; prefixed tables on MySQL, own schema on Postgres. Details: `docs/architecture/deployment.md` section 5a.
+- Temporal is assumed to exist; the framework ships no Temporal server deploy.
+- One control plane per team, in the same Kubernetes namespace as the workers.
+- People log in to the control plane with generic OIDC (any provider), allowlist plus group-to-role map. Explained in `docs/architecture/deployment.md` section 8a.
+- Repo carries no company names; checked 21 Dec (none found, `docs/migration-plan.md` included).
+- Internal jobs run in a separate local FastAPI app, `utility`, on `localhost:8080`. The UI in this repo is the reference until its screens move there. It runs local jobs only (no Temporal) and has no login, since it listens on localhost only.
+
+## 21 Dec 2026: deployment docs are vendor-neutral
+Aman: the repo is meant to be open source for any company on a similar architecture, so docs carry no company, team or repo names. Deployment reference: `docs/architecture/deployment.md`.
+
 ## 20 Dec 2026: Dispatch Board is the UI; the code is the source of truth
 Aman chose Design B (interface-design skill, "Dispatch Board") over the Claude design canvas and asked for it in `ui/`. `ui/src` is now hand-written plain JavaScript, no template runtime and no canvas import (`design/canvas` moved to `design/archive/canvas`). Dark mode, paging, top search, phone layout, dialogs and the loading, empty and error states were added on top of the prototype. Sample data is generated (`js/gen.js`) so paging and search have realistic volume; it goes away when the control plane is wired in.
 

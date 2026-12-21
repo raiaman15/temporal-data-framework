@@ -43,6 +43,7 @@ flowchart LR
 
 - `docs/migration-plan.md`: the Dagster to Temporal migration plan (first user of the framework)
 - `docs/findings/orchestrator-landscape.md`: what to borrow from 20 orchestrators, the framework feature plan and the standards it enforces
+- `docs/architecture/deployment.md`: generic deployment architecture (components, topologies, Kubernetes runtime, security)
 - `design/archive/canvas/`: earlier UI design from Claude design (superseded by the Dispatch Board in `ui/`)
 - `design/mockup/`: first UI sketch from Claude design (3 screens), kept for reference
 - `ui/`: the coded UI, Dispatch Board design (plain JavaScript, no third-party UI code, sample data for now)
