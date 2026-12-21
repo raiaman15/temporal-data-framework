@@ -1,6 +1,6 @@
 # Deployment architecture
 
-Generic reference for running this framework (and plain Temporal workloads) in a company or on your own. No vendor or team specifics. Status: draft v3. Decisions of 21 Dec applied; open questions at the end.
+Generic reference for running this framework (and plain Temporal workloads) in a company or on your own. No vendor or team specifics. Status: v1. Decisions of 21 Dec applied.
 
 ## 1. What runs where
 
@@ -52,7 +52,7 @@ flowchart LR
 | Temporal Web UI | Workflow-level view. No data concepts (assets, partitions). | Platform |
 | Workers | Long-running processes. Poll a task queue, run workflows and activities. | App |
 | Control plane | FastAPI service, web UI, CLI. Data-aware layer over Temporal. One per team. | App |
-| Local utility | Separate FastAPI app on the engineer's machine (`localhost:8080`). Runs internal jobs. | Engineer |
+| Local utility | Separate FastAPI app on the engineer's machine (`localhost:8080`). Runs local jobs only; no Temporal, no login. | Engineer |
 | Schedule reconciler | Syncs registry definitions to Temporal Schedules. Idempotent. | App |
 | State store | Framework tables in one SQL database, MySQL 8 or Postgres (section 5a). | App |
 | Secrets, identity, observability | Secret manager, OIDC provider, OpenTelemetry/Prometheus. | Platform or App |
@@ -309,14 +309,14 @@ Why OIDC over the other options:
 - **Trusted proxy header:** fine only when a gateway already logs people in; supported as an optional mode later.
 - **OIDC:** standard, works everywhere, names every action. Chosen.
 
-Local utility: listens on `127.0.0.1:8080` only, so it uses the engineer's own machine as the boundary. No login (proposed).
+Local utility: listens on `127.0.0.1:8080` only, so the engineer's own machine is the boundary. No login (decided).
 
 ## 9. Deployment modes of the framework itself
 
 | Mode | Temporal | Control plane | Workers | Secrets |
 |---|---|---|---|---|
 | Local dev | `start-dev` | local process | local process | env or local file |
-| Local utility (internal jobs) | not needed for local-only jobs | separate FastAPI app, `localhost:8080` | local Python file on the engineer's machine | local secret manager (e.g. 1Password CLI) |
+| Local utility (internal jobs) | none: runs local jobs only | separate FastAPI app, `localhost:8080` | local Python file on the engineer's machine | local secret manager (e.g. 1Password CLI) |
 | Single team | shared or managed | one deployment | pools per size | external secrets |
 | Multi team | shared cluster, namespace per team | one per team | per team | per team |
 
@@ -328,7 +328,3 @@ One control plane per team (decided 21 Dec). No multi-tenant control plane.
 - Temporal outage: running activities finish, new tasks wait. Control plane read views fall back to the state store.
 - Backlog: scale workers on task queue backlog and schedule-to-start latency, not CPU.
 - Deploys: pin workflow code with versioning (Worker Versioning or patching) so in-flight runs survive releases.
-
-## Open questions
-1. Local utility: no login (localhost only) as proposed?
-2. Does the local utility ever talk to Temporal, or only run local jobs?
